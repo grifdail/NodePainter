@@ -21,6 +21,7 @@ import { EDGE_LINE_WIDTH, NODE_HEADER_HEIGHT, NODE_WIDTH, PORT_HEIGHT_WITH_SPACI
 import { PairingLine } from "./PairingLine";
 import { SVGGridPattern } from "./SVGGridPattern";
 import { useCopyPasteGraph } from "./useCopyPasteGraph";
+import { isPortVisible } from "../../Utils/graph/view/isPortVisible";
 
 function AreaSelectionRect({ areaSelection, mousePosition }: { areaSelection: [number, number]; mousePosition: SpringValue<[number, number]> }) {
     return (
@@ -120,21 +121,36 @@ function useGraphEdge(nodes: NodeData[]) {
 
 function usePortPosition(nodes: NodeData[], nodePositionSpring: { xy: SpringValue<number[]> }[]) {
     return useMemo(
-        () =>
-            Object.fromEntries(
+        () => {
+
+            return Object.fromEntries(
                 nodes.map((node, i) => {
                     const outputCount = Object.values(node.dataOutputs).length;
                     var xy = nodePositionSpring[i].xy;
+                    const p: Record<string, any> = { "self-in": xy.to((x, y) => [x + NODE_WIDTH * 0.5, y + NODE_HEADER_HEIGHT * 0.5]) }
+                    let top_height = 0
+                    for (const portId in node.dataOutputs) {
+                        let height = top_height;
+                        p[`${portId}-out`] = xy.to((x, y) => [x + NODE_WIDTH, y + NODE_HEADER_HEIGHT - EDGE_LINE_WIDTH * 0.5 + PORT_HEIGHT_WITH_SPACING * 0.5 + PORT_HEIGHT_WITH_SPACING * height])
+                        top_height++
+                    }
+                    for (const portId in node.dataInputs) {
+                        let height = top_height;
+                        if (isPortVisible(node.dataInputs[portId])) {
+                            p[`${portId}-in`] = xy.to((x, y) => [x, y + NODE_HEADER_HEIGHT - EDGE_LINE_WIDTH * 0.5 + PORT_HEIGHT_WITH_SPACING * 0.5 + PORT_HEIGHT_WITH_SPACING * height])
+                            top_height++
+                        } else {
+                            p[`${portId}-in`] = xy.to((x, y) => [x + NODE_WIDTH * 0.5, y + NODE_HEADER_HEIGHT * 0.5])
+                        }
+                    }
                     return [
                         node.id,
-                        {
-                            "self-in": xy.to((x, y) => [x + NODE_WIDTH * 0.5, y + NODE_HEADER_HEIGHT * 0.5]),
-                            ...Object.fromEntries(Object.entries(node.dataInputs).map(([portId, port], i) => [`${portId}-in`, xy.to((x, y) => [x, y + NODE_HEADER_HEIGHT - EDGE_LINE_WIDTH * 0.5 + PORT_HEIGHT_WITH_SPACING * 0.5 + PORT_HEIGHT_WITH_SPACING * (i + outputCount)])])),
-                            ...Object.fromEntries(Object.entries(node.dataOutputs).map(([portId, port], i) => [`${portId}-out`, xy.to((x, y) => [x + NODE_WIDTH, y + NODE_HEADER_HEIGHT - EDGE_LINE_WIDTH * 0.5 + PORT_HEIGHT_WITH_SPACING * 0.5 + PORT_HEIGHT_WITH_SPACING * i])])),
-                        },
+                        p,
                     ];
                 })
-            ),
+            )
+        }
+        ,
         [nodePositionSpring, nodes]
     );
 }

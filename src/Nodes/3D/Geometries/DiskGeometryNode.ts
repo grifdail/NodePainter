@@ -11,7 +11,7 @@ export const DiskGeometryNode: NodeDefinition = {
     icon: IconTopologyFull,
     tags: [
         "3D",
-        "Mesh"
+        "Geometry"
     ],
     dataInputs: [
         {
@@ -42,6 +42,8 @@ export const DiskGeometryNode: NodeDefinition = {
                 }
             ]
         },
+        Port.Hidden.number("start-angle", 0),
+        Port.Hidden.number("angle", Math.PI * 2),
         Port.CacheId(),
         Port.Version(),
     ],
@@ -56,8 +58,10 @@ export const DiskGeometryNode: NodeDefinition = {
     getData(portId, node, context) {
         const side = context.getInputValueNumber(node, "side");
         const hole = context.getInputValueNumber(node, "hole");
+        const startAngle = context.getInputValueNumber(node, "start-angle");
+        const angle = context.getInputValueNumber(node, "angle");
         const geo = readFromCacheWithVersion(context, node, () => {
-            const self = new RingGeometry(hole, 1, side, 1);
+            const self = new RingGeometry(hole, 1, side, 1, startAngle, angle);
             return self;
         }, `${Math.floor(side)}-${Math.floor(hole * 1000)}`)
         return geo;

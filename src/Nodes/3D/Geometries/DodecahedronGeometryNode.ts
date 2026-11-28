@@ -3,6 +3,7 @@ import { DodecahedronGeometry } from "three";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
+import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const DodecahedronGeometryNode: NodeDefinition = {
     id: "3D/Geometry/DodecahedronGeometry",
@@ -11,24 +12,10 @@ export const DodecahedronGeometryNode: NodeDefinition = {
     icon: IconTopologyFull,
     tags: [
         "3D",
-        "Mesh"
+        "Geometry"
     ],
     dataInputs: [
-        {
-            id: "detail",
-            type: "number",
-            defaultValue: 0,
-            constrains: [
-                {
-                    id: "Integer",
-                    params: []
-                },
-                {
-                    id: "Positive",
-                    params: []
-                }
-            ]
-        },
+        Port.number("detail", 0, [Constraints.Integer(), Constraints.Positive()]),
         Port.CacheId(),
         Port.Version(),
     ],

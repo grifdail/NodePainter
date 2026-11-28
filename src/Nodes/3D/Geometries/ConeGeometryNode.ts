@@ -11,7 +11,7 @@ export const ConeGeometryNode: NodeDefinition = {
     icon: IconTopologyFull,
     tags: [
         "3D",
-        "Mesh"
+        "Geometry"
     ],
     dataInputs: [
         Port.CacheId(),

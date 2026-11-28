@@ -41,7 +41,7 @@ export function NumberInput({ onChange, value, className, constrains = [], disab
         onChange,
         (newValue: string): undefined | number => {
             try {
-                const parsed = limitedEvaluate(rawField);
+                const parsed = limitedEvaluate(rawField.toLowerCase());
                 if (rawField !== "" && !Number.isNaN(parsed)) {
                     return applyConstraint(parsed, value, constrains);
                 }

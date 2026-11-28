@@ -11,7 +11,7 @@ export const CylinderGeometryNode: NodeDefinition = {
     icon: IconTopologyFull,
     tags: [
         "3D",
-        "Mesh"
+        "Geometry"
     ],
     dataInputs: [
         {

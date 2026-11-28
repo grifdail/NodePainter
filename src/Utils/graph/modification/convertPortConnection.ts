@@ -11,19 +11,20 @@ import { canConvertCode, convertTypeValue } from "../execution/convertTypeValue"
  * @returns
  */
 export function convertPortConnection(port: PortConnection, newPort: PortDefinition, retrieveConnectedOutputPort?: (id: string | null, port: string | null) => PortType): PortConnection {
-  return {
-    ...convertPortConnectionType(port, newPort.type, retrieveConnectedOutputPort),
-    label: newPort.label,
-    constrains: newPort.constrains,
-    tooltip: newPort.tooltip,
-  };
+    return {
+        ...convertPortConnectionType(port, newPort.type, retrieveConnectedOutputPort),
+        label: newPort.label,
+        constrains: newPort.constrains,
+        tooltip: newPort.tooltip,
+        hidden: newPort.hidden
+    };
 }
 
 function convertPortConnectionType(port: PortConnection, newType: PortType, retrieveConnectedOutputPort?: (id: string | null, port: string | null) => PortType): PortConnection {
-  return {
-    ...port,
-    ownValue: convertTypeValue(port.ownValue, port.type, newType),
-    type: newType,
-    hasConnection: retrieveConnectedOutputPort && port.hasConnection ? canConvertCode(retrieveConnectedOutputPort(port.connectedNode, port.connectedPort), newType) : port.hasConnection,
-  };
+    return {
+        ...port,
+        ownValue: convertTypeValue(port.ownValue, port.type, newType),
+        type: newType,
+        hasConnection: retrieveConnectedOutputPort && port.hasConnection ? canConvertCode(retrieveConnectedOutputPort(port.connectedNode, port.connectedPort), newType) : port.hasConnection,
+    };
 }

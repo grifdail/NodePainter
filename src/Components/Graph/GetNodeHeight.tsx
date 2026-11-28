@@ -1,10 +1,12 @@
 import { NodeData } from "../../Types/NodeData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { isPortVisible } from "../../Utils/graph/view/isPortVisible";
 import { SettingComponents } from "../Settings/SettingsComponents";
 import { NODE_HEADER_HEIGHT, PORT_HEIGHT_WITH_SPACING, NODE_FOOTER_HEIGHT } from "./NodeVisualConst";
 
 export function GetNodeHeight(node: NodeData, typeDef: NodeDefinition, settingsValue?: Record<string, any>) {
-    var inputCount = Object.keys(node.dataInputs).length;
+
+    var inputCount = Object.values(node.dataInputs).filter(isPortVisible).length;
     var outputCount = Object.keys(node.dataOutputs).length;
     if (settingsValue === undefined) {
         settingsValue = node.settings;

@@ -24,7 +24,7 @@ export const ShapeGeometryNode: NodeDefinition = {
         Port.CacheId(),
         Port.Version()],
     dataOutputs: [Port.mesh("output")],
-    tags: ["3D", "Mesh"],
+    tags: ["3D", "Geometry"],
     settings: [],
     getData(portId, node, context) {
 

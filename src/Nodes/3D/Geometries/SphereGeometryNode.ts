@@ -11,7 +11,7 @@ export const SphereGeometryNode: NodeDefinition = {
     icon: IconTopologyFull,
     tags: [
         "3D",
-        "Mesh"
+        "Geometry"
     ],
     dataInputs: [
         {

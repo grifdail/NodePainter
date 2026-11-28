@@ -28,8 +28,20 @@ var defaultPort: PortTypeGenerator = Object.fromEntries(
     ])
 ) as PortTypeGenerator;
 
+const HiddenPort: PortTypeGenerator = Object.fromEntries(
+    Object.keys(PortTypeDefinitions).map((portType) => [
+        portType,
+        (...args: Parameters<PortTypeGeneratorFunction>): PortDefinition => {
+            const p = Port[portType as PortType](...args)
+            p.hidden = true;
+            return p;
+        },
+    ])
+) as PortTypeGenerator;
+
 export const Port = {
     ...defaultPort,
+    Hidden: HiddenPort,
     CacheId: () => defaultPort.number("cache-id", 0, "The first time node is call it will save it result in a cache with this name. After that is will reuse the cache if one already exist instead of generating a new number", [Constraints.Integer()]),
     Reset: () => defaultPort.bool("reset", 0, "When this is trigger, the node is reset to it's default value", []),
     Version: () => defaultPort.number("version", 0, "When this value change, the node and it's cache are reset and recomputed", []),

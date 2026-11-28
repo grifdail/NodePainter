@@ -322,7 +322,7 @@ const UPGRADES: UpgradeFunction[] = [
         "ParametricGeometry": "3D/Geometry/ParametricGeometry",
         "PlaneGeometry": "3D/Geometry/PlaneGeometry",
         "QuadGeometry": "3D/Geometry/QuadGeometry",
-        "ShapeGeometry": "3D/Geometry/ShapeGeometry",
+        "Shape Geometry": "3D/Geometry/ShapeGeometry",
         "SphereGeometry": "3D/Geometry/SphereGeometry",
         "TorusGeometry": "3D/Geometry/TorusGeometry",
         "OrthographicCamera": "3D/Camera/OrthographicCamera",
@@ -390,6 +390,8 @@ const UPGRADES: UpgradeFunction[] = [
         });
         return sketch;
     },
+    (sketch) => addMissingSettings(["3D/Model/Mesh", "3D/Render"], sketch),
+
 ];
 
 export const SAVE_VERSION = UPGRADES.length;
@@ -436,6 +438,9 @@ function addMissingNodePort(list: string[], sketch: SketchSave): SketchSave {
     Object.values(sketch.nodes).forEach((node) => {
         if (list.includes(node.type)) {
             const def = NodeLibrary[node.type];
+            if (!def) {
+                return;
+            }
             console.log(node.type)
             def.dataInputs.forEach((port) => {
                 if (!node.dataInputs[port.id]) {
@@ -449,7 +454,8 @@ function addMissingNodePort(list: string[], sketch: SketchSave): SketchSave {
 function addMissingSettings(list: string[], sketch: SketchSave, getNewValue?: (s: string, node: NodeData, v: any) => any): SketchSave {
     Object.values(sketch.nodes).forEach((node) => {
         const def = NodeLibrary[node.type];
-        if (!(list.includes(node.type) || list.includes(def.executeAs || ""))) {
+
+        if (!def || !(list.includes(node.type) || list.includes(def.executeAs || ""))) {
             return;
         }
         const values = createSettingObjectForSettingDefinition(def.settings);

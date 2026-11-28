@@ -11,7 +11,7 @@ export const IcosahedronGeometryNode: NodeDefinition = {
     description: "The geometry for a regular polyhedron with 12 vertice and 20 face",
     tags: [
         "3D",
-        "Mesh"
+        "Geometry"
     ],
     dataInputs: [
         {

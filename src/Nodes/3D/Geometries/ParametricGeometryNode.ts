@@ -44,7 +44,7 @@ export const ParametricGeometryNode: NodeDefinition = {
         Port.Version()
     ],
     dataOutputs: [Port.mesh("output")],
-    tags: ["3D", "Mesh"],
+    tags: ["3D", "Geometry"],
     settings: [
         {
             id: "buttons",

@@ -4,7 +4,7 @@ import { Modal } from "../Modal";
 import styled from "styled-components";
 import { IconGif } from "@tabler/icons-react";
 import { ButtonGroup } from "../StyledComponents/ButtonGroup";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { P5CanvasInstance, ReactP5Wrapper, Sketch, SketchProps } from "@p5-wrapper/react";
 import { ExecutionContext, createExecutionContext } from "../../Utils/graph/execution/createExecutionContext";
 import { CanvasExporter } from "./Exporters/CanvasExporter";
@@ -63,7 +63,7 @@ type MySketchProps = SketchProps & {
     tree: TreeStore;
     onFinished: (blob: Blob) => void;
     onProgress: (rendering: number, processing: number) => void;
-    duration: number;
+    frameCount: number;
     fixedFrameRate: number;
     renderer: ExporterType;
     preloadDuration: number;
@@ -76,7 +76,6 @@ export const sketch: Sketch<MySketchProps> = (p5) => {
     var ended = false;
     var renderer: CanvasExporter | null = null;
     var ownProps: MySketchProps | null = null;
-    let seed = Date.now();
     let rendererIsLoaded = false;
 
     p5.setup = () => { };
@@ -106,36 +105,42 @@ export const sketch: Sketch<MySketchProps> = (p5) => {
     };
 
     var time = 0;
+    var frameCount = 0;
     p5.draw = () => {
         if (!ownProps) {
             return;
         }
         const frameRate = Math.floor(1000 / ownProps.fixedFrameRate);
+        const isPreload = time - ownProps.preloadDuration * 1000 < 0
         context.timeMs = time;
         context.time = time / 1000;
         context.deltaTimeMs = frameRate;
         context.deltaTime = frameRate / 1000;
-        var progress = Math.max(0, time - ownProps.preloadDuration * 1000) / (ownProps.duration * 1000);
 
+        var progress = Math.max(0, frameCount / ownProps.frameCount);
+        const shouldEnd = frameCount >= ownProps.frameCount
+        if (shouldEnd) {
+            if (!ended) {
+                ended = true;
+                renderer?.render();
+            }
+
+            return;
+        }
         context.frameBlackboard = {};
         if (tree) {
             context.render();
         }
-
-        if (!rendererIsLoaded && Object.values(context.blackboard).some((blackboardItem: any) => blackboardItem !== undefined && blackboardItem.isLoaded !== undefined && !blackboardItem.isLoaded)) {
-        } else if (!ended) {
+        const isLoading = !rendererIsLoaded && Object.values(context.blackboard).some((blackboardItem: any) => blackboardItem !== undefined && blackboardItem.isLoaded !== undefined && !blackboardItem.isLoaded)
+        if (!isLoading && !ended) {
             time += frameRate;
-            if (time - ownProps.preloadDuration * 1000 >= 0) {
+            if (!isPreload) {
+                frameCount++;
                 renderer?.addFrame(p5.drawingContext);
             }
-
             ownProps.onProgress(progress, 0);
-
-            if (progress >= 1) {
-                ended = true;
-                renderer?.render();
-            }
         }
+
     };
 };
 
@@ -149,11 +154,13 @@ export function ExportGifModal({ close }: { close: () => void }) {
     const [blob, setBlob] = useState<Blob | null>(null);
     const [progress, setProgress] = useState(0);
     const [usePreview, setUsePreview] = useState(false);
+    const [removeLastFrame, setRemoveLastFrame] = useState(true);
     const [format, setFormat] = useState("mp4");
     const [upscale, setUpscale] = useState(1);
     const name = tree.getSketchName();
     const [filename, setFilename] = useState(`${name}-np-${Date.now()}`);
     const isWaiting = renderState === "waiting" || renderState === "done"
+    const frameCount = useMemo(() => Math.floor(duration * fixedFrameRate) - (removeLastFrame ? 1 : 0), [duration, fixedFrameRate, removeLastFrame])
 
     const start = tree.getNode(START_NODE);
 
@@ -205,10 +212,17 @@ export function ExportGifModal({ close }: { close: () => void }) {
                         onChange={setFilename}
                     />
                     <Fieldset
-                        label={`Duration, in second ${fixedFrameRate > 0 ? `(${Math.floor(duration * fixedFrameRate)} frames)` : ``}`}
+                        label={`Duration, in second ${fixedFrameRate > 0 ? `(${frameCount} frames)` : ``}`}
                         input={NumberInput}
                         value={duration}
                         onChange={setDuration}></Fieldset>
+                    <Fieldset
+                        label="Remove last frame ?"
+                        input={BoolInput}
+                        value={removeLastFrame}
+                        onChange={setRemoveLastFrame}
+                        tooltip="Remove the last frame of the animation to make the loop perfect!"
+                    />
                     <Fieldset
                         label="FrameRate"
                         input={NumberInput}
@@ -251,7 +265,7 @@ export function ExportGifModal({ close }: { close: () => void }) {
                             key={`${start.settings.width} / ${start.settings.height}`}
                             sketch={sketch}
                             tree={tree}
-                            duration={duration}
+                            frameCount={frameCount}
                             fixedFrameRate={fixedFrameRate}
                             renderer={format}
                             preloadDuration={preloadDuration}

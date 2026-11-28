@@ -29,6 +29,7 @@ export const ColorAverageProcessNode: PostProcessNodeDefinition<ColorAverageProc
     add3dPostProcess(layer, composer, camera, scene) {
         const colorAverageEffect = new ColorAverageEffect();
         composer.addPass(new EffectPass(camera, colorAverageEffect));
+
         return (layer) => { };
     },
 };

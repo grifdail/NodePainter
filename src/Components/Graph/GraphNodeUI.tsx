@@ -17,6 +17,7 @@ import { OutputPortView } from "./OutputPortView";
 import { getSettingHeight, SettingControl } from "./SettingControl";
 import { TypeSelectorUI } from "./TypeSelectorUI";
 import def from "ajv/dist/vocabularies/applicator/additionalItems";
+import { isPortVisible } from "../../Utils/graph/view/isPortVisible";
 
 const AnimatedG = animated(styled.g`
   color: var(--color-text);
@@ -46,7 +47,8 @@ export type GraphNodeProps = {
 export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMove, isSelected, onTap, index }: GraphNodeProps) {
     const getNodeTypeDefinition = useTree((state) => state.getNodeTypeDefinition);
     const globalSettings = useTree((state) => state.globalSettings);
-    const inputCount = Object.keys(node.dataInputs).length;
+    const inputPortToDisplay = Object.fromEntries(Object.entries(node.dataInputs).filter(([, p]) => isPortVisible(p)))
+    const inputCount = Object.keys(inputPortToDisplay).length;
     const outputCount = Object.keys(node.dataOutputs).length;
     const definition = getNodeTypeDefinition(node);
     const [dragged, setDragged] = useState(false);
@@ -167,7 +169,7 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
                         def={definition}
                     />
                 )}
-                {Object.entries(node.dataInputs).map(([key, item], i) => {
+                {Object.entries(inputPortToDisplay).map(([key, item], i) => {
                     return (
                         <InputPortView
                             y={NODE_HEADER_HEIGHT + PORT_HEIGHT_WITH_SPACING * (i + outputCount)}
@@ -215,3 +217,4 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
         </AnimatedG>
     );
 });
+
