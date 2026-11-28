@@ -31,8 +31,11 @@ export const NodeMenu = memo(function NodeMenu({ node, def }: { node: NodeData; 
     const resetNode = useTree((state) => state.resetNode);
     const sortAroundNode = useTree((state) => state.sortAroundNode);
     const executeCallback = useTree((state) => state.executeCallback);
-    const updatePortVisibility = useCallback((port: string) => {
+    const updateInputVisibility = useCallback((port: string) => {
         executeCallback(node.id, node => node.dataInputs[port].hidden = !node.dataInputs[port].hidden);
+    }, [executeCallback, node])
+    const updateOutputVisibility = useCallback((port: string) => {
+        executeCallback(node.id, node => node.dataOutputs[port].hidden = !node.dataOutputs[port].hidden);
     }, [executeCallback, node])
 
     return (
@@ -88,7 +91,21 @@ export const NodeMenu = memo(function NodeMenu({ node, def }: { node: NodeData; 
                                             type="checkbox"
                                             checked={!fn.hidden}
                                             key={key}
-                                            onClick={() => updatePortVisibility(key)}>
+                                            onClick={() => updateInputVisibility(key)}>
+                                            {key}
+                                        </MenuItem>
+                                    );
+                                })
+                            }
+                            <MenuDivider></MenuDivider>
+                            {
+                                Object.entries(node.dataOutputs).map(([key, fn]) => {
+                                    return (
+                                        <MenuItem
+                                            type="checkbox"
+                                            checked={!fn.hidden}
+                                            key={key}
+                                            onClick={() => updateOutputVisibility(key)}>
                                             {key}
                                         </MenuItem>
                                     );

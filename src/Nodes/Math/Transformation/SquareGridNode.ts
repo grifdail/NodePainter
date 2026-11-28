@@ -16,8 +16,8 @@ export const SquareGridNode: NodeDefinition = {
         Port.vector2("index"),
         Port.vector2("size", createVector2(10, 10)),
         Port.bool("center", true),
-        Port.vector2("start", createVector2(0, 0)),
-        Port.vector2("end", createVector2(1, 1)),
+        Port.Hidden.vector2("start", createVector2(0, 0)),
+        Port.Hidden.vector2("end", createVector2(1, 1)),
     ],
     dataOutputs: [
         Port.vector2("pos"),

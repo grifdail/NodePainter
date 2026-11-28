@@ -1,7 +1,6 @@
 import { IconArrowsShuffle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { addAdvancedCacheOptionContextMenu } from "../../Utils/graph/execution/addAdvancedCacheOptionContextMenu";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 import { Constraints } from "../../Utils/ui/applyConstraints";
 
@@ -24,7 +23,8 @@ export const IntNode: NodeDefinition = {
             defaultValue: 6,
             constrains: [Constraints.Integer()],
         },
-        Port.number("cache-id", 0, "The first time node is call it will save it result in a cache with this name. After that is will reuse the cache if one already exist instead of generating a new number", [Constraints.Integer()]),
+        Port.CacheId(),
+        Port.Version(true)
     ],
     dataOutputs: [{ id: "value", type: "number", defaultValue: 0 }],
 
@@ -35,5 +35,4 @@ export const IntNode: NodeDefinition = {
         const r = readFromCacheWithVersion(context, node, () => context.RNG.next());
         return Math.floor(r * (max - min) + min);
     },
-    contextMenu: addAdvancedCacheOptionContextMenu()
 };

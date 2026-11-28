@@ -1,7 +1,6 @@
 import { IconArrowsShuffle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { addAdvancedCacheOptionContextMenu } from "../../Utils/graph/execution/addAdvancedCacheOptionContextMenu";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 
 export const RangeNode: NodeDefinition = {
@@ -22,6 +21,7 @@ export const RangeNode: NodeDefinition = {
             defaultValue: 10,
         },
         Port.CacheId(),
+        Port.Version(true)
     ],
     dataOutputs: [{ id: "value", type: "number", defaultValue: 0 }],
 
@@ -32,5 +32,4 @@ export const RangeNode: NodeDefinition = {
         const r = readFromCacheWithVersion(context, node, () => context.RNG.next());
         return r * (max - min) + min;
     },
-    contextMenu: addAdvancedCacheOptionContextMenu()
 };

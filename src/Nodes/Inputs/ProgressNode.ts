@@ -1,9 +1,7 @@
 import { IconClock } from "@tabler/icons-react";
-import { NodeData } from "../../Types/NodeData";
-import { ContextMenuData, NodeDefinition } from "../../Types/NodeDefinition";
+import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 import { convertToShaderNumber } from "../../Utils/graph/execution/convertToShaderNumber";
-import { createPortConnection } from "../../Utils/graph/modification/createPortConnection";
 
 export const ProgressNode: NodeDefinition = {
     id: "Input/Progress",
@@ -11,8 +9,11 @@ export const ProgressNode: NodeDefinition = {
     icon: IconClock,
     featureLevel: 100,
     tags: ["Input"],
-    dataInputs: [],
-    dataOutputs: [Port.number("progress")],
+    dataInputs: [
+        Port.Hidden.number("offset", 0),
+        Port.Hidden.number("scale", 0),
+    ],
+    dataOutputs: [Port.number("progress"), Port.Hidden.number("loopCount")],
     settings: [{ id: "preview-duration", defaultValue: 1, type: "number", globalKey: "progress" }],
     getData: (portId, node, context) => {
         var value = context.getGlobalSetting<number>("progress") || 1;
@@ -31,24 +32,5 @@ export const ProgressNode: NodeDefinition = {
         }
         return `float ${context.getShaderVar(node, "progress", "number", true)} = mod(time / (${convertToShaderNumber(value)} * 1000.0), 1.0);`;
     },
-    contextMenu: (node) => {
-        if (node.dataInputs["offset"]) {
-            return {} as ContextMenuData;
-        }
-        return {
-            "Use advanced option": (node: NodeData) => {
-                node.dataInputs["offset"] = createPortConnection({
-                    id: `offset`,
-                    type: "number",
-                    defaultValue: 0,
-                });
-                node.dataInputs["scale"] = createPortConnection({
-                    id: `scale`,
-                    type: "number",
-                    defaultValue: 1,
-                });
-                node.dataOutputs["loopCount"] = Port.number("loopCount");
-            },
-        };
-    },
+
 };

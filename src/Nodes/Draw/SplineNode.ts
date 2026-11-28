@@ -11,19 +11,15 @@ export const SplineNode: NodeDefinition = {
     icon: IconVectorBezier2,
     tags: ["Drawing"],
     dataInputs: [
+        Port["array-vector2"]("spline"),
         {
             id: "color",
             type: "color",
             defaultValue: createColor(0, 0, 0),
         },
-        {
-            id: "lineWidth",
-            type: "number",
-            defaultValue: 10,
-        },
-        Port.bool("fill", false),
-        Port["array-vector2"]("spline"),
-        Port.bool("close", true)
+        Port.bool("close", true),
+        Port.Hidden.bool("fill", true),
+        Port.Hidden.number("lineWidth", 10)
     ],
     dataOutputs: [Port.drawing2d("out")],
 

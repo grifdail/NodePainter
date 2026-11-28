@@ -69,7 +69,7 @@ export const Generate9PointGradientImage: NodeDefinition = {
     dataInputs: [
         Port["array-color"]("colors"),
 
-        Port.CacheId()
+        Port.CacheId(true)
     ],
     dataOutputs: [{ id: "output", type: "image", defaultValue: null }],
     tags: ["Image", "Color"],

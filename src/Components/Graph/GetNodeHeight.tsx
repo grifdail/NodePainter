@@ -7,7 +7,7 @@ import { NODE_HEADER_HEIGHT, PORT_HEIGHT_WITH_SPACING, NODE_FOOTER_HEIGHT } from
 export function GetNodeHeight(node: NodeData, typeDef: NodeDefinition, settingsValue?: Record<string, any>) {
 
     var inputCount = Object.values(node.dataInputs).filter(isPortVisible).length;
-    var outputCount = Object.keys(node.dataOutputs).length;
+    var outputCount = Object.values(node.dataOutputs).filter(isPortVisible).length;
     if (settingsValue === undefined) {
         settingsValue = node.settings;
     }

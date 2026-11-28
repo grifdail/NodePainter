@@ -37,9 +37,10 @@ export const RegularPolygonNode: NodeDefinition = {
             id: "offset",
             type: "number",
             defaultValue: 0,
+            hidden: true,
         },
-        Port.number("lineWidth", 0),
-        Port.bool("fill", true),
+        Port.Hidden.number("lineWidth", 0),
+        Port.Hidden.bool("fill", true),
     ],
     dataOutputs: [Port.drawing2d("out")],
 

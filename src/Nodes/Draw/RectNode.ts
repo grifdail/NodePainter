@@ -32,9 +32,9 @@ export const RectNode: NodeDefinition = {
             type: "number",
             defaultValue: 10,
         },
-        Port.number("lineWidth", 0),
-        Port.bool("fill", true),
-        Port.number("cornerRadius", 0),
+        Port.Hidden.bool("fill", true),
+        Port.Hidden.number("lineWidth", 0),
+        Port.Hidden.number("cornerRadius", 0),
     ],
     dataOutputs: [Port.drawing2d("out")],
 

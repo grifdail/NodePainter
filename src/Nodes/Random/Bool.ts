@@ -1,7 +1,6 @@
 import { IconArrowsShuffle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { addAdvancedCacheOptionContextMenu } from "../../Utils/graph/execution/addAdvancedCacheOptionContextMenu";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 
 export const BoolNode: NodeDefinition = {
@@ -17,6 +16,7 @@ export const BoolNode: NodeDefinition = {
             defaultValue: 0.5,
         },
         Port.CacheId(),
+        Port.Version(true)
     ],
     dataOutputs: [{ id: "value", type: "bool", defaultValue: 0 }],
 
@@ -26,5 +26,4 @@ export const BoolNode: NodeDefinition = {
         const r = readFromCacheWithVersion(context, node, () => context.RNG.next());
         return r < probability;
     },
-    contextMenu: addAdvancedCacheOptionContextMenu()
 };

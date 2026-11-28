@@ -5,7 +5,6 @@ import { PortType } from "../../Types/PortType";
 import { PortTypeDefinitions, portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
 import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
-import { addAdvancedCacheOptionContextMenu } from "../../Utils/graph/execution/addAdvancedCacheOptionContextMenu";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 
 export const RandomNode: NodeDefinition = {
@@ -22,6 +21,7 @@ export const RandomNode: NodeDefinition = {
             defaultValue: [],
         },
         Port.CacheId(),
+        Port.Version(true)
     ],
     dataOutputs: [{ id: "out", defaultValue: 0, type: "number" }],
 
@@ -36,5 +36,4 @@ export const RandomNode: NodeDefinition = {
 
         return array[Math.floor(r * array.length)];
     },
-    contextMenu: addAdvancedCacheOptionContextMenu()
 };

@@ -125,14 +125,17 @@ function usePortPosition(nodes: NodeData[], nodePositionSpring: { xy: SpringValu
 
             return Object.fromEntries(
                 nodes.map((node, i) => {
-                    const outputCount = Object.values(node.dataOutputs).length;
                     var xy = nodePositionSpring[i].xy;
                     const p: Record<string, any> = { "self-in": xy.to((x, y) => [x + NODE_WIDTH * 0.5, y + NODE_HEADER_HEIGHT * 0.5]) }
                     let top_height = 0
                     for (const portId in node.dataOutputs) {
                         let height = top_height;
-                        p[`${portId}-out`] = xy.to((x, y) => [x + NODE_WIDTH, y + NODE_HEADER_HEIGHT - EDGE_LINE_WIDTH * 0.5 + PORT_HEIGHT_WITH_SPACING * 0.5 + PORT_HEIGHT_WITH_SPACING * height])
-                        top_height++
+                        if (isPortVisible(node.dataOutputs[portId])) {
+                            p[`${portId}-out`] = xy.to((x, y) => [x + NODE_WIDTH, y + NODE_HEADER_HEIGHT - EDGE_LINE_WIDTH * 0.5 + PORT_HEIGHT_WITH_SPACING * 0.5 + PORT_HEIGHT_WITH_SPACING * height])
+                            top_height++
+                        } else {
+                            p[`${portId}-out`] = xy.to((x, y) => [x + NODE_WIDTH * 0.5, y + NODE_HEADER_HEIGHT * 0.5])
+                        }
                     }
                     for (const portId in node.dataInputs) {
                         let height = top_height;

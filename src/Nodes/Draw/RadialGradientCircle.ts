@@ -25,6 +25,7 @@ export const RadialGradientCircleNode: NodeDefinition = {
             id: "start-ratio",
             type: "number",
             defaultValue: 0,
+            hidden: true,
         },
         {
             id: "center",

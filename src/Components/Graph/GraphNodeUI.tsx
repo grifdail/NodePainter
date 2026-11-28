@@ -48,8 +48,9 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
     const getNodeTypeDefinition = useTree((state) => state.getNodeTypeDefinition);
     const globalSettings = useTree((state) => state.globalSettings);
     const inputPortToDisplay = Object.fromEntries(Object.entries(node.dataInputs).filter(([, p]) => isPortVisible(p)))
+    const outputPortToDisplay = Object.fromEntries(Object.entries(node.dataOutputs).filter(([, p]) => isPortVisible(p)))
     const inputCount = Object.keys(inputPortToDisplay).length;
-    const outputCount = Object.keys(node.dataOutputs).length;
+    const outputCount = Object.keys(outputPortToDisplay).length;
     const definition = getNodeTypeDefinition(node);
     const [dragged, setDragged] = useState(false);
     const bind = useGesture(
@@ -180,7 +181,7 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
                             nodeId={node.id}></InputPortView>
                     );
                 })}
-                {Object.values(node.dataOutputs).map((item, i) => {
+                {Object.values(outputPortToDisplay).map((item, i) => {
                     return (
                         <OutputPortView
                             x={NODE_WIDTH}

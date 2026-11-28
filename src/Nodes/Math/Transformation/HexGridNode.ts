@@ -20,8 +20,8 @@ export const HexGridNode: NodeDefinition = {
     dataInputs: [
         Port.vector2("index"),
         Port.vector2("size"),
-        Port.vector2("start", createVector2(0, 0)),
-        Port.vector2("end", createVector2(1, 1)),
+        Port.Hidden.vector2("start", createVector2(0, 0)),
+        Port.Hidden.vector2("end", createVector2(1, 1)),
         Port.bool("regularGrid", false)
     ],
     dataOutputs: [

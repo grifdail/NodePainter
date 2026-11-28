@@ -5,7 +5,6 @@ import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
 import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
-import { addAdvancedCacheOptionContextMenu } from "../../Utils/graph/execution/addAdvancedCacheOptionContextMenu";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 
 export const ShuffleNode: NodeDefinition = {
@@ -22,6 +21,7 @@ export const ShuffleNode: NodeDefinition = {
         },
         Port.bool("cycle", false, "If this is on, all item are guaranted to move"),
         Port.CacheId(),
+        Port.Version(true)
     ],
     dataOutputs: [Port["array-color"]("out")],
     settings: [],
@@ -33,7 +33,6 @@ export const ShuffleNode: NodeDefinition = {
         const rand = new Rand(seed.toString())
         return cycle ? shuffleOneCycle(array, rand) : shuffle(array, rand);
     },
-    contextMenu: addAdvancedCacheOptionContextMenu()
 };
 
 function shuffle<T>(array: T[], rng: Rand) {

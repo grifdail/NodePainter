@@ -27,8 +27,8 @@ export const CircleNode: NodeDefinition = {
             type: "number",
             defaultValue: 10,
         },
-        Port.bool("fill", true),
-        Port.number("lineWidth", 0),
+        Port.Hidden.bool("fill", true),
+        Port.Hidden.number("lineWidth", 0),
     ],
     dataOutputs: [Port.drawing2d("out")],
 

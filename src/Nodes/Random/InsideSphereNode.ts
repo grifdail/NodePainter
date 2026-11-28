@@ -2,9 +2,7 @@ import { IconArrowsShuffle, IconSphere } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { addAdvancedCacheOptionContextMenu } from "../../Utils/graph/execution/addAdvancedCacheOptionContextMenu";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
-import { Constraints } from "../../Utils/ui/applyConstraints";
 
 export const InsideSphereNode: NodeDefinition = {
     id: "Random/InsideSphere",
@@ -12,7 +10,10 @@ export const InsideSphereNode: NodeDefinition = {
     description: "A random value uniformely distributed inside a sphere, consistant across frames",
     icon: DoubleIconGen(IconArrowsShuffle, IconSphere),
     tags: ["Input"],
-    dataInputs: [Port.number("cache-id", 0, "The first time node is call it will save it result in a cache with this name. After that is will reuse the cache if one already exist instead of generating a new number", [Constraints.Integer()])],
+    dataInputs: [
+        Port.CacheId(),
+        Port.Version(true)
+    ],
     dataOutputs: [Port.vector3("value")],
     settings: [],
     getData: (portId, node, context) => {
@@ -26,5 +27,4 @@ export const InsideSphereNode: NodeDefinition = {
 
         return [c * Math.cos(theta) * r, u * r, c * Math.sin(theta) * r];
     },
-    contextMenu: addAdvancedCacheOptionContextMenu()
 };

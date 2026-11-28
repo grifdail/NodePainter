@@ -21,8 +21,8 @@ export const PolygonNode: NodeDefinition = {
             type: "array-vector2",
             defaultValue: [createVector2(25, 0), createVector2(0, 0), createVector2(0, 25)],
         },
-        Port.number("lineWidth", 0),
-        Port.bool("fill", true),
+        Port.Hidden.number("lineWidth", 0),
+        Port.Hidden.bool("fill", true),
     ],
     dataOutputs: [Port.drawing2d("out")],
 
