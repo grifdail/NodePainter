@@ -33,53 +33,53 @@ const StyledDiv = styled.div`
 `;
 
 export const ExportSettingEditor = () => {
-  var exportData = JSON.stringify(
-    usePlayerPref((state) => state.getExportJson()),
-    null,
-    4
-  );
-  const [rawField, setRawField] = useState(exportData);
-  var loadJson = usePlayerPref((state) => state.loadJson);
-  const [lastValue, clip] = useCopyToClipboard();
+    var exportData = JSON.stringify(
+        usePlayerPref((state) => state.getExportJson()),
+        null,
+        4
+    );
+    const [rawField, setRawField] = useState(exportData);
+    var loadJson = usePlayerPref((state) => state.loadJson);
+    const [lastValue, clip] = useCopyToClipboard();
 
-  const tryLoadJson = useCallback(() => {
-    try {
-      const parsed = JSON.parse(rawField);
+    const tryLoadJson = useCallback(() => {
+        try {
+            const parsed = JSON.parse(rawField);
 
-      if (!validateSnipetJson(parsed)) {
-        throw new Error(`The json you pasted is not valid`);
-      }
-      useDialog.getState().openConfirm(
-        (isConfirmed) => {
-          if (isConfirmed) {
-            loadJson(parsed);
-            toastSuccess("Setting Imported !");
-          }
-        },
-        "Are you sure ?",
-        "This will completly replace your current setting"
-      );
-    } catch {
-      useDialog.getState().openError(`The json you pasted is not a valid Player Pref json`);
-      return;
-    }
-  }, [rawField, loadJson]);
-  return (
-    <StyledDiv>
-      <TextAreaInput
-        value={rawField}
-        onChange={setRawField}></TextAreaInput>
-      <ButtonGroup align="end">
-        <Button
-          label="Load"
-          onClick={tryLoadJson}></Button>
-        <Button
-          label={lastValue === exportData ? "Copied !" : "Copy to clipboard"}
-          onClick={() => clip(exportData)}></Button>
-        <Button
-          label="Download"
-          onClick={() => download(new Blob([exportData], { type: "application/json" }), `NodePainterSettings.json`)}></Button>
-      </ButtonGroup>
-    </StyledDiv>
-  );
+            if (!validateSnipetJson(parsed)) {
+                throw new Error(`The json you pasted is not valid`);
+            }
+            useDialog.getState().openConfirm(
+                (isConfirmed) => {
+                    if (isConfirmed) {
+                        loadJson(parsed);
+                        toastSuccess("Setting Imported !");
+                    }
+                },
+                "Are you sure ?",
+                "This will completly replace your current setting"
+            );
+        } catch {
+            useDialog.getState().openError(`The json you pasted is not a valid Player Pref json`);
+            return;
+        }
+    }, [rawField, loadJson]);
+    return (
+        <StyledDiv>
+            <TextAreaInput
+                value={rawField}
+                onChange={setRawField}></TextAreaInput>
+            <ButtonGroup align="end">
+                <Button
+                    label="Load"
+                    onClick={tryLoadJson}></Button>
+                <Button
+                    label={lastValue === exportData ? "Copied !" : "Copy to clipboard"}
+                    onClick={() => clip(exportData)}></Button>
+                <Button
+                    label="Download"
+                    onClick={() => download(new Blob([exportData], { type: "application/json" }), `NodePainterSettings.json`)}></Button>
+            </ButtonGroup>
+        </StyledDiv>
+    );
 };

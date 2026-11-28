@@ -15,20 +15,35 @@ import { RemoteStorageSettingEditor } from "./RemoteStorageSettingEditor";
 import { SavedPairingEditor } from "./SavedPairingEditor";
 
 const MainDiv = styled.div`
+width: 100%;
+    //overflow: hidden;
+    height: 100%;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   align-content: stretch;
   align-self: stretch;
-  flex-grow: 1;
-  flex: 1 0 100px;
+  flex: 0 0 auto;
   gap: 10px;
+  
+
+  section:has(&) {
+        overflow: hidden;
+    }
 
   & .content {
     display: flex;
     flex-direction: column;
     gap: var(--padding-small);
+    flex-shrink: 1;
+    flex-grow: 1;
+    flex: 1 1 500px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+   
   }
+   & .setting-tab-content {
+    }
 `;
 
 enum Section {
@@ -47,10 +62,13 @@ const DefaultPaletteEdition = () => {
     const setColorPreset = usePlayerPref((state) => state.setColorPreset);
 
     return (
-        <PaletteSetting.UI value={colorPreset}
-            onChange={setColorPreset}
-            def={{ id: "colorPreset", defaultValue: [], type: "palette" }}
-            node={null as unknown as NodeData} />
+        <div className="setting-tab-content">
+            <PaletteSetting.UI value={colorPreset}
+                onChange={setColorPreset}
+                def={{ id: "colorPreset", defaultValue: [], type: "palette" }}
+                node={null as unknown as NodeData} />
+        </div>
+
     );
 };
 
@@ -73,6 +91,7 @@ export function SettingsModal({ close }: { close: () => void }) {
 
     return (
         <Modal
+            size="large"
             onClose={close}
             title="Settings"
             icon={IconSettings}>

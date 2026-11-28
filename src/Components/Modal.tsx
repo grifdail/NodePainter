@@ -4,6 +4,7 @@ import { useSpring } from "@react-spring/web";
 import { animated } from "@react-spring/web";
 import styled, { css, RuleSet } from "styled-components";
 import { useHotkeys } from "react-hotkeys-hook";
+import { boolean } from "mathjs";
 
 export type ModalSize = "small" | "medium" | "large" | "tiny" | "fullscreen";
 
@@ -109,7 +110,7 @@ export const CloseButton = styled.button`
   }
 `;
 
-export const ModalContent = styled.section`
+export const ModalContent = styled.section<{ $large?: boolean }>`
   display: flex;
   align-items: stretch;
   justify-content: stretch;
@@ -117,7 +118,8 @@ export const ModalContent = styled.section`
   flex-grow: 1;
   flex-direction: column;
   position: relative;
-`;
+  
+`; //overflow-y: ${(props) => props.$large ? "auto" : "initial"}
 
 export const ModalBody = styled(animated.div) <{ size?: ModalSize; stretch?: boolean }>`
   overflow: auto;
@@ -179,7 +181,7 @@ export function Modal({ children, title, icon: Icon, onClose, stretch, size = "m
                         </CloseButton>
                     )}
                 </ModalHeader>
-                <ModalContent>{children}</ModalContent>
+                <ModalContent $large={size === "large"}>{children}</ModalContent>
             </ModalBody>
         </FullScreenDiv>
     );
