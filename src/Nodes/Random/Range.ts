@@ -21,7 +21,7 @@ export const RangeNode: NodeDefinition = {
             defaultValue: 10,
         },
         Port.CacheId(),
-        Port.Version(true)
+        Port.Hidden.Version()
     ],
     dataOutputs: [{ id: "value", type: "number", defaultValue: 0 }],
 

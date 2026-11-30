@@ -14,7 +14,7 @@ export const GaussianNode: NodeDefinition = {
         Port.number("mean", 0),
         Port.number("stdev", 1, "Standard deviation"),
         Port.CacheId(),
-        Port.Version(true)
+        Port.Hidden.Version()
     ],
     dataOutputs: [{ id: "value", type: "number", defaultValue: 0 }],
 

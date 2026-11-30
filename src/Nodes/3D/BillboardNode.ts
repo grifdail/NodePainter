@@ -29,7 +29,7 @@ export const BillBoardNode: NodeDefinition = {
             type: "quaternion",
             defaultValue: [0, 0, 0, 1],
         },
-        Port.DropDown("type", BillboardType)
+        Port.Dropdown("type", BillboardType)
     ],
 
     settings: [],

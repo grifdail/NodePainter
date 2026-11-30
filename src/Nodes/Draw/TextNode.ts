@@ -55,8 +55,8 @@ export const TextNode: NodeDefinition = {
             type: "number",
             defaultValue: 25,
         },
-        Port.DropDown("horizontal-align", HorizontalAlign),
-        Port.DropDown("vertical-align", VerticalAlign)
+        Port.Dropdown("horizontal-align", HorizontalAlign),
+        Port.Dropdown("vertical-align", VerticalAlign)
 
     ],
     dataOutputs: [Port.drawing2d("out")],

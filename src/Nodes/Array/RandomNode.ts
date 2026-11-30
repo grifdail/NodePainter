@@ -21,7 +21,7 @@ export const RandomNode: NodeDefinition = {
             defaultValue: [],
         },
         Port.CacheId(),
-        Port.Version(true)
+        Port.Hidden.Version()
     ],
     dataOutputs: [{ id: "out", defaultValue: 0, type: "number" }],
 

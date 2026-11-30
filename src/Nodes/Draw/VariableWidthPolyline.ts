@@ -34,7 +34,7 @@ export const VariableWidthPolylineNode: NodeDefinition = {
             type: "array-number",
             defaultValue: [createVector2(25, 0), createVector2(0, 0), createVector2(0, 25)],
         },
-        Port.DropDown("cap", CapType)
+        Port.Dropdown("cap", CapType)
     ],
     dataOutputs: [Port.drawing2d("out")],
 

@@ -13,7 +13,7 @@ export const MousePositionNode: NodeDefinition = {
     description: "The position of the cursor relative to the canvas",
     icon: IconMouse,
     tags: ["Input"],
-    dataInputs: [Port.DropDown("mode", Positioning)],
+    dataInputs: [Port.Dropdown("mode", Positioning)],
     dataOutputs: [{ id: "pos", type: "vector2", defaultValue: createVector2() }],
 
     settings: [

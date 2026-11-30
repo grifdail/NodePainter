@@ -21,7 +21,7 @@ export const ShuffleNode: NodeDefinition = {
         },
         Port.bool("cycle", false, "If this is on, all item are guaranted to move"),
         Port.CacheId(),
-        Port.Version(true)
+        Port.Hidden.Version()
     ],
     dataOutputs: [Port["array-color"]("out")],
     settings: [],

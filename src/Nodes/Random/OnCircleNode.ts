@@ -12,7 +12,7 @@ export const OnCircleNode: NodeDefinition = {
     tags: ["Input"],
     dataInputs: [
         Port.CacheId(),
-        Port.Version(true)
+        Port.Hidden.Version()
     ],
     dataOutputs: [Port.vector2("value")],
     settings: [],

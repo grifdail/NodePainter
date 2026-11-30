@@ -11,7 +11,7 @@ export const RandomSignNode: NodeDefinition = {
     tags: ["Input"],
     dataInputs: [
         Port.CacheId(),
-        Port.Version(true)
+        Port.Hidden.Version()
     ],
     dataOutputs: [{ id: "sign", type: "number", defaultValue: 1 }],
 

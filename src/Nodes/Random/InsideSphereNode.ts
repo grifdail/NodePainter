@@ -12,7 +12,7 @@ export const InsideSphereNode: NodeDefinition = {
     tags: ["Input"],
     dataInputs: [
         Port.CacheId(),
-        Port.Version(true)
+        Port.Hidden.Version()
     ],
     dataOutputs: [Port.vector3("value")],
     settings: [],

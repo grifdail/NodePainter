@@ -16,7 +16,7 @@ export const DetectThresholdNode: NodeDefinition = {
     dataInputs: [
         Port.number("in"),
         Port.number("target"),
-        Port.DropDown("direction", Direction),
+        Port.Dropdown("direction", Direction),
         Port.Tick(),
         Port.Reset(),
         Port.CacheId()],

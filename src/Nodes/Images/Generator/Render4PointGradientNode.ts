@@ -67,7 +67,7 @@ export const Generate4PointGradientImage: NodeDefinition = {
         Port.color("color2", createColor(1, 0, 0)),
         Port.color("color3", createColor(0, 1, 0)),
         Port.color("color4", createColor(0, 0, 1)),
-        Port.CacheId(true)
+        Port.Hidden.CacheId()
     ],
     dataOutputs: [{ id: "output", type: "image", defaultValue: null }],
     tags: ["Image", "Color"],

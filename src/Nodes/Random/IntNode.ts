@@ -24,7 +24,7 @@ export const IntNode: NodeDefinition = {
             constrains: [Constraints.Integer()],
         },
         Port.CacheId(),
-        Port.Version(true)
+        Port.Hidden.Version()
     ],
     dataOutputs: [{ id: "value", type: "number", defaultValue: 0 }],
 

@@ -16,7 +16,7 @@ export const BoolNode: NodeDefinition = {
             defaultValue: 0.5,
         },
         Port.CacheId(),
-        Port.Version(true)
+        Port.Hidden.Version()
     ],
     dataOutputs: [{ id: "value", type: "bool", defaultValue: 0 }],
 

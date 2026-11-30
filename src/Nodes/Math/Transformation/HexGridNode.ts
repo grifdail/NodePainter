@@ -23,7 +23,7 @@ export const HexGridNode: NodeDefinition = {
         Port.Hidden.vector2("start", createVector2(0, 0)),
         Port.Hidden.vector2("end", createVector2(1, 1)),
         Port.bool("regularGrid", false),
-        Port.DropDown("type", HexType)
+        Port.Dropdown("type", HexType)
     ],
     dataOutputs: [
         Port.vector2("pos"),

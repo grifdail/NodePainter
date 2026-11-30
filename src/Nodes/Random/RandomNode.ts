@@ -14,7 +14,7 @@ export const RandomNode: NodeDefinition = {
     tags: ["Input"],
     dataInputs: [
         Port.CacheId(),
-        Port.Version(true)
+        Port.Hidden.Version()
     ],
     dataOutputs: [Port.number("value")],
     settings: [],
