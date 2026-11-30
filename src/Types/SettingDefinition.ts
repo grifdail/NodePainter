@@ -177,6 +177,12 @@ export type TimelineSettingDefinition = BaseSettingDefinition & {
     defaultValue: TimelineData;
 };
 
+export type GoogleFontSettingDefinition = BaseSettingDefinition & {
+    type: "google-font";
+    defaultValue: string;
+};
+
+
 
 export type SettingDefinition =
     | NumberSettingDefinition
@@ -209,6 +215,7 @@ export type SettingDefinition =
     | ResolutionSettingDefinition
     | SeedSettingDefinition
     | CurvePreviewSettingDefinition
+    | GoogleFontSettingDefinition
     | PointsSettingDefinition;
 
 export type SettingType = SettingDefinition["type"];

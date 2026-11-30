@@ -11,7 +11,7 @@ export const ProgressNode: NodeDefinition = {
     tags: ["Input"],
     dataInputs: [
         Port.Hidden.number("offset", 0),
-        Port.Hidden.number("scale", 0),
+        Port.Hidden.number("scale", 1),
     ],
     dataOutputs: [Port.number("progress"), Port.Hidden.number("loopCount")],
     settings: [{ id: "preview-duration", defaultValue: 1, type: "number", globalKey: "progress" }],

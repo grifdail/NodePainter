@@ -56,18 +56,31 @@ export const TextNode: NodeDefinition = {
             defaultValue: 25,
         },
         Port.Dropdown("horizontal-align", HorizontalAlign),
-        Port.Dropdown("vertical-align", VerticalAlign)
+        Port.Dropdown("vertical-align", VerticalAlign),
+        {
+            ...Port.string("font", "sans-serif"),
+            options: [
+                "serif",
+                "sans-serif",
+                "monospace",
+                "cursive",
+                "fantasy",
+                "system-ui",
+                "ui-serif",
+                "ui-sans-serif",
+                "ui-monospace",
+                "ui-rounded",
+            ]
+        }
 
     ],
     dataOutputs: [Port.drawing2d("out")],
 
-    settings: [
-
-        { id: "Font", type: "dropdown", defaultValue: "Josefin Sans", options: ["Agbalumo", "Amatic SC", "Concert One", "Josefin Sans", "Lobster", "Merriweather", "Monomaniac One", "Oleo Script", "Open Sans", "Orbitron", "Permanent Marker", "Pixelify Sans", "Titan One"] },
-    ],
+    settings: [],
     getData(portId, node, context) {
         var color = context.getInputValueColor(node, "color");
         var text = context.getInputValueString(node, "text");
+        var font = context.getInputValueString(node, "font");
         var pos = context.getInputValueVector(node, "position");
         var size = context.getInputValueNumber(node, "size");
         var horizontalAling = context.getInputValueNumber(node, "horizontal-align");
@@ -75,7 +88,7 @@ export const TextNode: NodeDefinition = {
         return () => {
             context.target.fill(toP5Color(color, context.p5));
             context.target.noStroke();
-            context.target.textFont(node.settings.Font);
+            context.target.textFont(font);
             context.target.textAlign(HorizontalAlignToP5[horizontalAling] as any, VerticalAlignToP5[verticalAling] as any);
             context.target.textSize(size);
             context.target.text(text, pos[0], pos[1]);

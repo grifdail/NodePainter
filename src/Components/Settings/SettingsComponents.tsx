@@ -31,6 +31,7 @@ import { TimelineSetting } from "./TimelineSetting";
 import { SeedSetting } from "./SeedSetting";
 import { CurvePreviewSetting } from "./CurvePreview";
 import { PointsSetting } from "./PointsSetting";
+import { GoogleFontSetting } from "./GoogleFontSettingsComponents";
 
 
 
@@ -65,6 +66,7 @@ export const SettingComponents: { [TDefinition in SettingDefinition as TDefiniti
     resolution: ResolutionSetting,
     "seed": SeedSetting,
     "curve-preview": CurvePreviewSetting,
+    "google-font": GoogleFontSetting,
     "points": PointsSetting,
 };
 

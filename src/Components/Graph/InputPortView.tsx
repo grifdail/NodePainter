@@ -7,9 +7,9 @@ import { PortForeignObject } from "../StyledComponents/PortForeignObject";
 import { StyledPortGroup } from "../StyledComponents/StyledPortGroup";
 import { NODE_WIDTH, PORT_HEIGHT } from "./NodeVisualConst";
 import { useColorScheme } from "@uiw/react-use-colorscheme";
-import { ControlledMenu, MenuItem } from "@szhsin/react-menu";
+import { ControlledMenu, MenuItem, SubMenu } from "@szhsin/react-menu";
 import { ContextMenuProps, useContextMenu } from "../../Hooks/useContextMenu";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { useTree } from "../../Hooks/useTree";
 import { DropdownInput, DropdownRecordInput } from "../Generics/Inputs/DropdownInput";
 
@@ -90,17 +90,24 @@ export function InputPortView({ y, portData, onClick, onValueChange, nodeId }: {
 
 function PortContextMenu({ anchorPoint, state, onClose, nodeId, port }: ContextMenuProps & { port: PortConnection, nodeId: string }) {
     const theme = useColorScheme();
+    const presets = useMemo(() => PortTypeDefinitions[port.type].presetValues, [port.type]);
+    const presetsNames = useMemo(() => Object.keys(presets), [presets]);
     const onConvertToNode = useCallback(() => {
         useTree.getState().convertPortToNode(nodeId, port.id, "input");
     }, [nodeId, port.id]);
     const onResetPort = useCallback(() => {
         useTree.getState().resetPort(nodeId, port.id);
     }, [nodeId, port.id])
+    const onUsePreset = useCallback((v: string) => {
+        useTree.getState().setNodeInputValue(nodeId, port.id, presets[v]);
+    }, [nodeId, port.id, presets])
     return (
         <ControlledMenu theming={theme} anchorPoint={anchorPoint} state={state} direction="right" onClose={onClose} overflow="auto" portal>
             <MenuItem onClick={onConvertToNode}>Convert to Value Node</MenuItem>
             <MenuItem onClick={onResetPort}>Reset</MenuItem>
-
+            {presetsNames.length ? <SubMenu label="preset">
+                {presetsNames.map(p => <MenuItem onClick={() => onUsePreset(p)}>{p}</MenuItem>)}
+            </SubMenu> : null}
         </ControlledMenu>
     );
 }
