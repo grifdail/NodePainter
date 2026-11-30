@@ -6,6 +6,11 @@ import { toP5Color } from "../../Utils/math/colorUtils";
 import { vector2Perpendicular, vectorAddition, vectorLerp, vectorNormalize, vectorSubstraction } from "../../Utils/math/vectorUtils";
 
 const ROUND_RES = 21;
+const CapType = {
+    Flat: 0,
+    Round: 0,
+    Triangle: 0
+}
 
 export const VariableWidthPolylineNode: NodeDefinition = {
     id: "Draw/VariableWidthPolyline",
@@ -29,20 +34,15 @@ export const VariableWidthPolylineNode: NodeDefinition = {
             type: "array-number",
             defaultValue: [createVector2(25, 0), createVector2(0, 0), createVector2(0, 25)],
         },
+        Port.DropDown("cap", CapType)
     ],
     dataOutputs: [Port.drawing2d("out")],
 
     settings: [
-        {
-            id: "cap",
-            type: "dropdown",
-            defaultValue: "flat",
-            options: ["flat", "round", "triangle"],
-        }
     ],
     getData(portId, node, context) {
         const color = context.getInputValueColor(node, "color");
-        const cap = (context.getSetting(node, "cap") || 'flat') as "flat" | "round" | "triangle";
+        const cap = context.getInputValueNumber(node, "cap");
         const points = context.getInputValueVectorArray(node, "points") as Vector2[];
         let weight = context.getInputValue(node, "weight", "array-number") as number[];
         if (weight.length < 2) {
@@ -69,7 +69,7 @@ export const VariableWidthPolylineNode: NodeDefinition = {
             context.target.noStroke()
             context.target.beginShape();
 
-            if (cap === "round") {
+            if (cap === CapType.Round) {
                 const tan = vector2Perpendicular(vectorNormalize(vectorSubstraction(addFirst[0], addNext[0])));
                 const w = weight[0]
                 for (var i = 0; i < ROUND_RES; i++) {
@@ -81,13 +81,13 @@ export const VariableWidthPolylineNode: NodeDefinition = {
                 }
 
             }
-            if (cap === "triangle") {
+            if (cap === CapType.Triangle) {
                 const tan = vector2Perpendicular(vectorNormalize(vectorSubstraction(addNext[0], addFirst[0])));
                 const w = weight[0]
                 context.target.vertex(points[0][0] - tan[0] * w, points[0][1] - tan[1] * w)
             }
             addFirst.forEach(a => context.target.vertex(a[0], a[1]))
-            if (cap === "round") {
+            if (cap === CapType.Round) {
                 const tan = vector2Perpendicular(vectorNormalize(vectorSubstraction(addNext[points.length - 1], addFirst[points.length - 1])));
                 const w = weight[(points.length - 1) % weight.length]
                 for (var i = 0; i < ROUND_RES; i++) {
@@ -99,7 +99,7 @@ export const VariableWidthPolylineNode: NodeDefinition = {
                 }
 
             }
-            if (cap === "triangle") {
+            if (cap === CapType.Triangle) {
                 const tan = vector2Perpendicular(vectorNormalize(vectorSubstraction(addNext[points.length - 1], addFirst[points.length - 1])));
                 const w = weight[(points.length - 1) % weight.length]
                 context.target.vertex(points[points.length - 1][0] + tan[0] * w, points[points.length - 1][1] + tan[1] * w)

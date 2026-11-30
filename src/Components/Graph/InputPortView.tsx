@@ -11,6 +11,7 @@ import { ControlledMenu, MenuItem } from "@szhsin/react-menu";
 import { ContextMenuProps, useContextMenu } from "../../Hooks/useContextMenu";
 import { useCallback } from "react";
 import { useTree } from "../../Hooks/useTree";
+import { DropdownInput, DropdownRecordInput } from "../Generics/Inputs/DropdownInput";
 
 const ImprovedFieldSet = styled(Fieldset)`
   background: color-mix(in srgb, var(--color-property), transparent 90%);
@@ -32,7 +33,7 @@ const ImprovedFieldSet = styled(Fieldset)`
 export function InputPortView({ y, portData, onClick, onValueChange, nodeId }: { y: number; nodeId: string; portData: PortConnection; onClick: () => void; onValueChange: (newValue: any) => void }) {
     const portDescription = PortTypeDefinitions[portData.type];
     const Icon = portDescription.icon;
-    const PortSettings = portDescription.inlineInput;
+    const PortSettings = portData.options ? DropdownRecordInput : portDescription.inlineInput;
 
     const portSelection = usePortSelection();
     const hasSelection = portSelection.hasSelection;
@@ -40,6 +41,9 @@ export function InputPortView({ y, portData, onClick, onValueChange, nodeId }: {
 
     const canBeSelected = !isSelected && hasSelection && portSelection.location === "output" && (portData.type === portSelection.type || PortTypeDefinitions[portSelection.type].convert[portData.type]);
     const contextMenuProps = useContextMenu();
+
+
+
     return (
         <StyledPortGroup
 
@@ -59,7 +63,7 @@ export function InputPortView({ y, portData, onClick, onValueChange, nodeId }: {
                     onChange={onValueChange}
                     value={portData.ownValue}
                     tooltip={portData.tooltip}
-                    passtrough={{ constrains: portData.constrains }}
+                    passtrough={{ constrains: portData.constrains, options: portData.options }}
                 />
 
             </PortForeignObject>

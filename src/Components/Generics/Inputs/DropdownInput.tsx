@@ -4,6 +4,7 @@ import { InputProps } from "./InputProps";
 import { IconTriangleInverted } from "@tabler/icons-react";
 import { ReactNode } from "react";
 import { InputBackgroundColor } from "../../StyledComponents/Input";
+import { camelCaseToWords } from "../../../Utils/ui/camelCaseToWords";
 
 const StyledButton = styled.button`
   color: var(--color-text);
@@ -32,6 +33,36 @@ const StyledButton = styled.button`
     background: var(--color-selected);
   }
 `;
+
+export const DropdownRecordInput = ({ value, onChange, options, disabled }: InputProps<any> & { options: Record<string, any> }) => {
+    const entries = Object.entries(options)
+    const v = entries.find(([key, v]) => v === value)?.[0] || "";
+    return <Menu
+        align="end"
+        gap={10}
+        transition
+        portal
+        overflow="auto"
+        aria-disabled={disabled}
+        menuButton={
+            <StyledButton>
+                {camelCaseToWords(v)}
+                <IconTriangleInverted size={14} />
+            </StyledButton>
+        }
+    >
+        {entries.map(([key, value]) => <MenuItem
+            disabled={disabled}
+            key={key}
+            type="checkbox"
+            checked={key === v}
+            onClick={() => onChange(value)}
+            value={value}
+        > {camelCaseToWords(key)} </MenuItem>)
+
+        }
+    </Menu>
+}
 
 export const DropdownInput = function DropdownInput({ onChange, value, options, template, templateRaw, useTemplateForField, disabled }: InputProps<any> & { options?: string[]; templateRaw?: (value: string, args?: any) => ReactNode; template?: (value: string, args?: any) => ReactNode; useTemplateForField?: boolean }) {
     return (

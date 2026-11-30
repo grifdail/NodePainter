@@ -8,5 +8,6 @@ export type PortDefinition = {
     label?: string;
     constrains?: ConstrainDeclaration[];
     tooltip?: string;
-    hidden?: boolean
+    hidden?: boolean,
+    options?: Record<string, any>
 };

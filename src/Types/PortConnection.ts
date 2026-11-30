@@ -12,4 +12,5 @@ export type PortConnection = {
     constrains?: ConstrainDeclaration[];
     tooltip?: string;
     hidden?: boolean
+    options?: Record<string, any>
 };

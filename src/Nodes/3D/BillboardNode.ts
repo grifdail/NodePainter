@@ -8,6 +8,13 @@ import { CAMERA_3D_TRANSFORM } from "./Render3D";
 
 const m = new Matrix4();
 
+const BillboardType = {
+    CopyCamera: 0,
+    YUp: 1,
+    TowardCamera: 2
+}
+
+
 export const BillBoardNode: NodeDefinition = {
     id: "3D/Billboard",
     description: "Return a 3d rotation that always face the camera",
@@ -22,18 +29,18 @@ export const BillBoardNode: NodeDefinition = {
             type: "quaternion",
             defaultValue: [0, 0, 0, 1],
         },
+        Port.DropDown("type", BillboardType)
     ],
 
-    settings: [
-        { type: "dropdown", id: "type", defaultValue: "copy-camera", options: ["copy-camera", "y-up", "toward-camera"] }],
+    settings: [],
     getData(portId, node, context) {
         var position = context.getInputValueVector3(node, "position");
-        var setting = node.settings.type;
-        if (setting === "copy-camera") {
+        var setting = context.getInputValueNumber(node, "type");;
+        if (setting === BillboardType.CopyCamera) {
             return context.blackboard[CAMERA_3D_TRANSFORM]?.rotation
         }
         const camPos = context.blackboard[CAMERA_3D_TRANSFORM]?.position as Vector3 || createVector3();
-        if (setting === "y-up") {
+        if (setting === BillboardType.YUp) {
             position[1] = camPos[1]
         }
         m.lookAt(new TVector3(...position), new TVector3(...camPos), new TVector3(0, 1, 0));

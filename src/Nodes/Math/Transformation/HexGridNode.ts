@@ -5,9 +5,9 @@ import { createVector2 } from "../../../Types/vectorDataType";
 import { lerp } from "../../../Utils/math/lerp";
 import { vectorAddition, vectorDivision } from "../../../Utils/math/vectorUtils";
 
-enum HexType {
-    FlatTop = "Flat Top",
-    PointyTop = "Pointy Top",
+const HexType = {
+    FlatTop: 0,
+    PointyTop: 1,
 }
 
 const SQRT3_2 = Math.sqrt(3) / 2;
@@ -22,7 +22,8 @@ export const HexGridNode: NodeDefinition = {
         Port.vector2("size"),
         Port.Hidden.vector2("start", createVector2(0, 0)),
         Port.Hidden.vector2("end", createVector2(1, 1)),
-        Port.bool("regularGrid", false)
+        Port.bool("regularGrid", false),
+        Port.DropDown("type", HexType)
     ],
     dataOutputs: [
         Port.vector2("pos"),
@@ -30,13 +31,13 @@ export const HexGridNode: NodeDefinition = {
     ],
 
     codeBlockType: "expression",
-    settings: [{ type: "dropdown", id: "type", defaultValue: HexType.FlatTop, options: Object.values(HexType) }],
+    settings: [],
     getData: (portId, node, context) => {
         const size = context.getInputValueVector2(node, "size");
         const start = context.getInputValueVector2(node, "start");
         let end = context.getInputValueVector2(node, "end");
         const regularGrid = context.getInputValueBoolean(node, "regularGrid");
-        const type = node.settings.type as HexType;
+        const type = context.getInputValueNumber(node, "type");
         const fSize = vectorAddition(size, [-1, -1])
         const max = type === HexType.FlatTop ? createVector2(fSize[0] * 0.75, (fSize[1] + 0.5) * SQRT3_2) : createVector2((fSize[0] + 0.5) * SQRT3_2, fSize[1] * 0.75)
 

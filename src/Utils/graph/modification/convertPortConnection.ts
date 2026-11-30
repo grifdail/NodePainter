@@ -16,7 +16,7 @@ export function convertPortConnection(port: PortConnection, newPort: PortDefinit
         label: newPort.label,
         constrains: newPort.constrains,
         tooltip: newPort.tooltip,
-        hidden: newPort.hidden
+        hidden: newPort.hidden,
     };
 }
 
