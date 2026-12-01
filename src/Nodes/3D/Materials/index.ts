@@ -2,6 +2,7 @@ import { DepthMaterialNode } from "./DepthMaterialNode";
 import { FlatMaterialNode } from "./FlatMaterialNode";
 import { FlatTextureMaterialNode } from "./FlatTextureMaterialNode";
 import { LambertMaterialNode } from "./LambertMaterialNode";
+import { LineMaterialNode } from "./LineMaterialNode";
 import { MatcapMaterialNode } from "./MatcapMaterialNode";
 import { NormalMaterialNode } from "./NormalMaterialNode";
 import { StandardMaterialNode } from "./StandardMaterialNode";
@@ -12,6 +13,7 @@ export const MaterialNodes = [
     FlatMaterialNode,
     FlatTextureMaterialNode,
     LambertMaterialNode,
+    LineMaterialNode,
     MatcapMaterialNode,
     NormalMaterialNode,
     StandardMaterialNode,

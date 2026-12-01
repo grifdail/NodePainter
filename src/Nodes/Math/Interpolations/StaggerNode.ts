@@ -1,5 +1,5 @@
 import { IconMathFunction } from "@tabler/icons-react";
-import { inverseLerp } from "three/src/math/MathUtils";
+import { inverseLerp } from "three/src/math/MathUtils.js";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { clamp01 } from "../../../Utils/math/clamp01";

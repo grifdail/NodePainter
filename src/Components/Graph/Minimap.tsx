@@ -2,12 +2,12 @@ import { IconMap } from "@tabler/icons-react";
 import { useDebounce, useToggle, useWindowSize } from "@uidotdev/usehooks";
 import { memo, MouseEvent, useCallback, useMemo } from "react";
 import styled from "styled-components";
-import { lerp } from "three/src/math/MathUtils";
 import { useTree } from "../../Hooks/useTree";
 import { useViewbox } from "../../Hooks/useViewbox";
 import { BoundingBox } from "../../Types/BoundingBox";
 import { NodeData } from "../../Types/NodeData";
 import { PortTypeDefinitions } from "../../Types/PortTypeDefinitions";
+import { lerp } from "../../Utils/math/lerp";
 
 const MinimapDiv = styled.div`
   display: block;

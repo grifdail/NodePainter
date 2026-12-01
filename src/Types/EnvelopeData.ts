@@ -1,7 +1,8 @@
-import { lerp } from "three/src/math/MathUtils";
+
 import { Easing, EasingFunctionType, evaluate } from "../libs/easing";
 import { clamp01 } from "../Utils/math/clamp01";
 import { map } from "../Utils/math/colorUtils";
+import { lerp } from "../Utils/math/lerp";
 
 export type EnvelopeData = EnvelopeStop[];
 export type EnvelopeStop = {

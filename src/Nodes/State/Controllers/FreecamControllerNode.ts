@@ -1,11 +1,11 @@
 import { IconDeviceGamepad2, IconVideo } from "@tabler/icons-react";
 import { Vector3 as TVector3 } from "three";
-import { clamp } from "three/src/math/MathUtils";
 import { DoubleIconGen } from "../../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { Vector2 } from "../../../Types/vectorDataType";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
+import { clamp } from "../../../Utils/math/clamp01";
 import { eulerToTQuat } from "../../../Utils/math/quaternionUtils";
 import { trueMod } from "../../../Utils/math/trueMod";
 import { vectorAddition, vectorScale } from "../../../Utils/math/vectorUtils";

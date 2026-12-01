@@ -1,6 +1,6 @@
 import { IconBadge3d, IconPhoto } from "@tabler/icons-react";
 import { EffectPass } from "postprocessing";
-import { Vector4 } from "three/src/math/Vector4";
+import { Vector4 } from "three";
 import { DoubleIconGen } from "../../../Components/Generics/DoubleIcon";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { FogPostProcessLayer } from "../../../Types/PostProcessLayer";

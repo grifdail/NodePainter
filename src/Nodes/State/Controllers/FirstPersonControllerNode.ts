@@ -1,10 +1,10 @@
 import { IconDeviceGamepad2, IconVideo } from "@tabler/icons-react";
-import { clamp } from "three/src/math/MathUtils";
 import { DoubleIconGen } from "../../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { createVector2, Vector2 } from "../../../Types/vectorDataType";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
+import { clamp } from "../../../Utils/math/clamp01";
 import { trueMod } from "../../../Utils/math/trueMod";
 import { vector2Perpendicular, vectorAddition, vectorScale } from "../../../Utils/math/vectorUtils";
 import { CameraControllerState, cameraControllerStateToPort } from "../../../Utils/misc/CameraControllerState";

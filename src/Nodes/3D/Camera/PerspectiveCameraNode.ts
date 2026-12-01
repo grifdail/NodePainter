@@ -1,5 +1,5 @@
 import { IconVideo } from "@tabler/icons-react";
-import { PerspectiveCamera } from "three/src/cameras/PerspectiveCamera";
+import { PerspectiveCamera } from "three";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
 

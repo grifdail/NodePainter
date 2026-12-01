@@ -3,9 +3,10 @@ import { InputProps } from "./InputProps";
 import { NumberInput } from "./NumberInput";
 import { InputBackgroundColor } from "../../StyledComponents/Input";
 import { useCallback } from "react";
-import { inverseLerp, lerp } from "three/src/math/MathUtils";
 import { Constraints } from "../../../Utils/ui/applyConstraints";
 import { clamp01 } from "../../../Utils/math/clamp01";
+import { inverseLerp } from "three/src/math/MathUtils.js";
+import { lerp } from "../../../Utils/math/lerp";
 
 const SliderInputDiv = styled.div`
   display: flex;

@@ -1,5 +1,5 @@
 import { IconVectorBezier2 } from "@tabler/icons-react";
-import { inverseLerp } from "three/src/math/MathUtils";
+import { inverseLerp } from "three/src/math/MathUtils.js";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { createVector2 } from "../../../Types/vectorDataType";
 import { QuadraticBezierPoints } from "./SplitBezierNode";

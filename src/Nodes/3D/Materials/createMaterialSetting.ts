@@ -1,5 +1,6 @@
 
 import { AdditiveBlending, BackSide, Blending, DoubleSide, FrontSide, Material, MeshBasicMaterial, MultiplyBlending, NoBlending, NormalBlending, SubtractiveBlending } from "three";
+import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { FakeMaterialData } from "../../../Types/MaterialData";
 import { NodeData } from "../../../Types/NodeData";
 import { SettingDefinition } from "../../../Types/SettingDefinition";
@@ -104,7 +105,7 @@ export function createDefaultMaterialGenericData(): MaterialGenericSetting {
 }
 
 
-export function processMaterial(mat: FakeMaterialData | Material | null, context: ExecutionContext, node: NodeData) {
+export function processMaterial(mat: FakeMaterialData | Material | null, context: ExecutionContext, node: NodeData, useLineMaterial = false) {
     if (!mat) {
         return null;
     }
@@ -112,6 +113,9 @@ export function processMaterial(mat: FakeMaterialData | Material | null, context
         return mat;
     }
     const m = readFromCacheWithVersion(context, node, () => {
+        if (useLineMaterial) {
+            return new LineMaterial({ color: toThreeColor(mat.color) })
+        }
         return new MeshBasicMaterial({ color: toThreeColor(mat.color) });
     }, undefined, "materialInput")
     m.color.set(toThreeColor(mat.color))

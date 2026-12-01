@@ -1,7 +1,7 @@
 import { IconTrendingDown3 } from "@tabler/icons-react";
-import { clamp } from "three/src/math/MathUtils";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
+import { clamp } from "../../../Utils/math/clamp01";
 
 export const IntegrateSmoothDampNode: NodeDefinition = {
     id: "Math/Interpolation/IntegrateSmoothDamp",

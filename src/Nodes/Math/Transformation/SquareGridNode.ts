@@ -1,8 +1,8 @@
 import { IconHexagons } from "@tabler/icons-react";
-import { lerp } from "three/src/math/MathUtils";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { createVector2 } from "../../../Types/vectorDataType";
+import { lerp } from "../../../Utils/math/lerp";
 import { vectorAddition, vectorDivision, vectorSubstraction } from "../../../Utils/math/vectorUtils";
 
 

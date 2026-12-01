@@ -5,6 +5,7 @@ import { Port } from "../../Types/PortTypeGenerator";
 import { createDefaultMaterial } from "../../Utils/graph/definition/createDefaultMaterial";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 import { vectorMagnitude, vectorNormalize, vectorSubstraction } from "../../Utils/math/vectorUtils";
+import { processMaterial } from "./Materials/createMaterialSetting";
 
 
 export const Render3DLine: NodeDefinition = {
@@ -33,7 +34,7 @@ export const Render3DLine: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var material = context.getInputValueMaterial(node, "material");
+        var material = processMaterial(context.getInputValueMaterial(node, "material"), context, node);
         var start = context.getInputValueVector3(node, "start");
         var end = context.getInputValueVector3(node, "end");
         var size = context.getInputValueNumber(node, "size");

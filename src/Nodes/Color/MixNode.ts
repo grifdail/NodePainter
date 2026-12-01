@@ -1,12 +1,12 @@
 import { IconColorFilter } from "@tabler/icons-react";
 import convert from "color-convert";
-import { lerp } from "three/src/math/MathUtils";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 import { Color, Vector3 } from "../../Types/vectorDataType";
 import { generateShaderCodeFromNodeData } from "../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { clamp01 } from "../../Utils/math/clamp01";
 import { Black } from "../../Utils/math/colorUtils";
+import { lerp } from "../../Utils/math/lerp";
 import { vectorAddition, vectorBimap, vectorLerp, vectorMap, vectorMultiplication, vectorScale, vectorSlice, vectorSubstraction } from "../../Utils/math/vectorUtils";
 
 const to255RGB = (a: Color): [number, number, number] => [a[0] * 255, a[1] * 255, a[2] * 255];

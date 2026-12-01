@@ -1,5 +1,6 @@
-import { lerp } from "three/src/math/MathUtils";
+
 import { Color, createVector2, Vector, Vector2, Vector3, Vector4 } from "../../Types/vectorDataType";
+import { lerp } from "./lerp";
 
 export function vectorDivision<T extends Vector>(a: T, b: T): T {
     return vectorMap(a, (p, i) => a[i] / b[i]);

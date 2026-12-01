@@ -1,4 +1,5 @@
-import { lerp } from "three/src/math/MathUtils";
+
+import { lerp } from "../Utils/math/lerp";
 import { Vector2 } from "./vectorDataType";
 import p5 from "p5";
 
