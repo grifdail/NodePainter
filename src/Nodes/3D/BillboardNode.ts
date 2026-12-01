@@ -21,7 +21,8 @@ export const BillBoardNode: NodeDefinition = {
     icon: IconBadge3d,
     tags: ["3D"],
     dataInputs: [
-        Port.vector3("position")
+        Port.vector3("position"),
+        Port.Dropdown("type", BillboardType)
     ],
     dataOutputs: [
         {
@@ -29,7 +30,6 @@ export const BillBoardNode: NodeDefinition = {
             type: "quaternion",
             defaultValue: [0, 0, 0, 1],
         },
-        Port.Dropdown("type", BillboardType)
     ],
 
     settings: [],

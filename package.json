@@ -7,6 +7,7 @@
         "@p5-wrapper/react": "^4.3.0",
         "@phosphor-icons/react": "github:phosphor-icons/react",
         "@react-spring/web": "^9.7.3",
+        "@remotion/noise": "^4.0.548",
         "@szhsin/react-menu": "^4.1.0",
         "@tabler/icons-react": "^3.33.0",
         "@testing-library/jest-dom": "^5.17.0",

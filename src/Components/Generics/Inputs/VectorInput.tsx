@@ -2,6 +2,7 @@ import styled from "styled-components";
 import { Vector } from "../../../Types/vectorDataType";
 import { applyConstraint, ConstrainDeclaration } from "../../../Utils/ui/applyConstraints";
 import { NumberInput } from "../Inputs/NumberInput";
+import { isArray } from "mathjs";
 
 const StyledDiv = styled.div`
   display: flex;
@@ -21,7 +22,7 @@ export function VectorInput({ onChange, value, constrains, disabled }: { onChang
         newVector[property] = newValue;
         onChange(applyConstraint(newVector, value, constrains));
     };
-    if (value === undefined || value === null) {
+    if (value === undefined || value === null || !isArray(value)) {
         value = [0, 0, 0, 0] as unknown as Vector;
     }
     return (
