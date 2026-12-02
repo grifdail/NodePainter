@@ -201,7 +201,7 @@ const BasePortTypeDefinitions: { [key in BasePortType]: PortTypeDefinition } = {
         }
     },
     vector4: {
-        tags: ["spatial", "vector", "true-vector"],
+        tags: ["spatial", "vector", "true-vector", "common"],
         color: "#f76707",
         icon: IconArrowUpRightCircle,
         inlineInput: VectorInput,

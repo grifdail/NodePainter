@@ -63,5 +63,6 @@ export const PerspectiveCameraNode: NodeDefinition = {
         camera.quaternion.set(...rotation);
         camera.fov = fov;
         camera.aspect = aspectRatio;
+        return camera;
     },
 };

@@ -65,5 +65,6 @@ export const OrthographicCameraNode: NodeDefinition = {
         camera.right = width * 0.5;
         camera.top = -height * 0.5;
         camera.bottom = height * 0.5;
+        return camera;
     },
 };
