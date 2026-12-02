@@ -15,6 +15,7 @@ import { ShapeGeometryNode } from "./ShapeGeometryNode";
 import { SphereGeometryNode } from "./SphereGeometryNode";
 import { TetrahedronGeometryNode } from "./TetrahedronGeometryNode";
 import { TorusGeometryNode } from "./TorusGeometryNode";
+import { TubeGeometryNode } from "./TubeGeometryNode";
 
 
 export const GeometryNodes = [
@@ -34,4 +35,5 @@ export const GeometryNodes = [
     SphereGeometryNode,
     TetrahedronGeometryNode,
     TorusGeometryNode,
+    TubeGeometryNode
 ]
