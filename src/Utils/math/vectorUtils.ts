@@ -23,6 +23,9 @@ export function vectorAbsolute<T extends Vector>(a: T): T {
 export function vectorLerp<T extends Vector>(a: T, b: T, t: number): T {
     return vectorMap(a, (_, i) => lerp(a[i], b[i], t));
 }
+export function vectorLerpVec<T extends Vector>(a: T, b: T, t: T): T {
+    return vectorMap(a, (_, i) => lerp(a[i], b[i], t[i]));
+}
 export function vectorDotProduct<T extends Vector>(a: T, b: T): number {
     return vectorBiReduce(a, b, (sum, a, b) => sum + a * b, 0);
 }

@@ -21,6 +21,7 @@ import { SplineNode } from "./SplineNode";
 import { SplitBezierNode } from "./SplitBezierNode";
 import { SquareToDiskNode } from "./SquareToDiskNode";
 import { StaggerNode } from "./StaggerNode";
+import { VectorLerpNode } from "./VectorLerpNode";
 
 export const MathInterpolationNodes = [
     //
@@ -47,4 +48,5 @@ export const MathInterpolationNodes = [
     SplineNode,
     SplitBezierNode,
     SquareToDiskNode,
+    VectorLerpNode
 ];

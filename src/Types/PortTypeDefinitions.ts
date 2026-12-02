@@ -14,7 +14,7 @@ import { clamp01 } from "../Utils/math/clamp01";
 import { fromHex, White } from "../Utils/math/colorUtils";
 import { compareVector } from "../Utils/math/compareVector";
 import { toQuaternion } from "../Utils/math/quaternionUtils";
-import { vectorAddition, vectorDivision, vectorLerp, vectorMultiplication, vectorSubstraction } from "../Utils/math/vectorUtils";
+import { vectorAddition, vectorDivision, vectorLerp, vectorLerpVec, vectorMultiplication, vectorSubstraction } from "../Utils/math/vectorUtils";
 import { defaultEqual } from "../Utils/misc/defaultEqual";
 import { InputComponent } from "./InputComponent";
 import { ArrayPortType, BasePortType, PortType } from "./PortType";
@@ -48,6 +48,7 @@ const BasePortTypeDefinitions: { [key in BasePortType]: PortTypeDefinition } = {
         divisionOperator: (a, b) => a / b,
         equalityOperator: (a, b) => Math.abs(a - b) < Number.EPSILON,
         lerpOperator: (a, b, t) => (b - a) * t + a,
+        vectorLerpOperator: (a, b, t) => (b - a) * t + a,
         vectorLength: 1,
         shaderConvert: {
             number: (v) => v,
@@ -97,6 +98,7 @@ const BasePortTypeDefinitions: { [key in BasePortType]: PortTypeDefinition } = {
         divisionOperator: vectorDivision,
         equalityOperator: compareVector,
         lerpOperator: vectorLerp,
+        vectorLerpOperator: vectorLerpVec,
         shaderConvert: {},
         convertToJs: JSON.stringify,
         presetValues: {}
@@ -126,6 +128,7 @@ const BasePortTypeDefinitions: { [key in BasePortType]: PortTypeDefinition } = {
         divisionOperator: vectorDivision,
         equalityOperator: compareVector,
         lerpOperator: vectorLerp,
+        vectorLerpOperator: vectorLerpVec,
         shaderConvert: {
             number: (v) => `${v}.x`,
             color: (v) => `vec4(${v}.xy, 0.0, 1.0)`,
@@ -175,6 +178,7 @@ const BasePortTypeDefinitions: { [key in BasePortType]: PortTypeDefinition } = {
         divisionOperator: vectorDivision,
         equalityOperator: compareVector,
         lerpOperator: vectorLerp,
+        vectorLerpOperator: vectorLerpVec,
         vectorLength: 3,
         shaderConvert: {
             number: (v) => `${v}.x`,
@@ -226,6 +230,7 @@ const BasePortTypeDefinitions: { [key in BasePortType]: PortTypeDefinition } = {
         divisionOperator: vectorDivision,
         equalityOperator: compareVector,
         lerpOperator: vectorLerp,
+        vectorLerpOperator: vectorLerpVec,
         vectorLength: 4,
         shaderConvert: {
             number: (v) => `${v}.x`,
@@ -315,6 +320,7 @@ const BasePortTypeDefinitions: { [key in BasePortType]: PortTypeDefinition } = {
         equalityOperator: compareVector,
         vectorLength: 4,
         lerpOperator: vectorLerp,
+        vectorLerpOperator: vectorLerpVec,
         shaderConvert: {
             number: (v) => `${v}.x`,
             vector: (v) => v,
@@ -559,6 +565,7 @@ type PortTypeDefinition = {
     divisionOperator?: (a: any, b: any) => any;
     equalityOperator?: (a: any, b: any) => boolean;
     lerpOperator?: (a: any, b: any, t: number) => any;
+    vectorLerpOperator?: (a: any, b: any, t: any) => any;
     shaderConvert: { [key in PortType]?: (value: any) => string };
     vectorLength?: number;
     convertToShaderValue?: (value: any) => string;
