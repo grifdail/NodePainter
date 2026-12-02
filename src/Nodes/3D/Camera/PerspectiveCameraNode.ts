@@ -54,7 +54,7 @@ export const PerspectiveCameraNode: NodeDefinition = {
         const fov = context.getInputValueNumber(node, "fov");
         const aspectRatio = context.getInputValueNumber(node, "aspectRatio");
         const position = context.getInputValueVector3(node, "position");
-        const rotation = context.getInputValueVector4(node, "rotation");
+        const rotation = context.getInputValueQuaternion(node, "rotation");
         const camera = readFromCacheWithVersion(context, node, () => {
             const self = new PerspectiveCamera(fov, aspectRatio);
             return self;

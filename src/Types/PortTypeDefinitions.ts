@@ -254,7 +254,18 @@ const BasePortTypeDefinitions: { [key in BasePortType]: PortTypeDefinition } = {
         inlineInput: QuaternionInput,
         componentNames: ["x", "y", "z", "w"],
         createDefaultValue: () => createVector4(0, 0, 0, 1),
-        convert: {},
+        convert: {
+            number: (a) => a[0],
+            color: (a) => a,
+            string: (a) => a.toString(),
+            bool: vector2bool,
+            unknown: (a) => a,
+            vector: (a) => a,
+            vector2: (a) => createVector2(...a),
+            vector3: (a) => createVector3(...a),
+            vector4: (a) => a,
+            quaternion: (a) => a,
+        },
         vectorLength: 4,
         multiplicationOperator: (a, b) => {
             var aq = new Quaternion(...a);

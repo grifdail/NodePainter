@@ -37,7 +37,6 @@ export const Render3DLineSegments: NodeDefinition = {
         var position = context.getInputValueVector3(node, "position");
         var dimension = context.getInputValueVector3(node, "dimension");
         const element = readFromCacheWithVersion(context, node, () => {
-            console.log(material, geometry);
             const self = new LineSegments2(geometry, material);
             return self;
         }, undefined, undefined, true)
