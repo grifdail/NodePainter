@@ -2,15 +2,15 @@ import { produce } from "immer";
 import { create } from "zustand";
 
 import { persist } from "zustand/middleware";
-import { DefaultGradient, DefaultPairing, DefaultPalettes } from "../Data/Palettes";
+import { DefaultGradient, DefaultPalettes } from "../Data/Palettes";
 import { PlayerPrefExport, PlayerPrefStore, SortingType, UITheme } from "../Types/PlayerPrefStore";
-import { ColorPairing, ColorPalette, Gradient } from "../Types/vectorDataType";
+import { ColorPalette, Gradient } from "../Types/vectorDataType";
 import { Snippet } from "../Utils/graph/modification/snippets";
 import { PLAYER_PREF_VERSION, upgradePlayerPrefData } from "../Utils/storage/upgradePlayerPref";
 
 export const usePlayerPref = create<PlayerPrefStore>()(
     persist(
-        (set, get) => {
+        (set, get): PlayerPrefStore => {
             return {
                 version: PLAYER_PREF_VERSION,
                 authorName: "unknown",
@@ -21,7 +21,6 @@ export const usePlayerPref = create<PlayerPrefStore>()(
                 nodesUseCount: {},
                 nodeSorting: "featured",
                 palettes: structuredClone(DefaultPalettes),
-                colorPairing: structuredClone(DefaultPairing),
                 gradient: structuredClone(DefaultGradient),
                 snippets: {},
                 colorPreset: DefaultPalettes.Pico8,
@@ -59,13 +58,7 @@ export const usePlayerPref = create<PlayerPrefStore>()(
                         })
                     );
                 },
-                savePairing(name: string, palette: ColorPairing) {
-                    set(
-                        produce((state) => {
-                            state.colorPairing[name] = palette;
-                        })
-                    );
-                },
+
                 saveGradient(name: string, gradient: Gradient) {
                     set(
                         produce((state) => {
@@ -94,13 +87,7 @@ export const usePlayerPref = create<PlayerPrefStore>()(
                         })
                     );
                 },
-                removePairing(name: string) {
-                    set(
-                        produce((state) => {
-                            delete state.colorPairing[name];
-                        })
-                    );
-                },
+
                 removeSnippet(name: string) {
                     set(
                         produce((state) => {
@@ -142,7 +129,6 @@ export const usePlayerPref = create<PlayerPrefStore>()(
                         nodeSorting: upgraded.nodeSorting,
                         palettes: structuredClone(upgraded.palettes),
                         gradient: structuredClone(upgraded.gradient),
-                        colorPairing: structuredClone(upgraded.colorPairing),
                         colorPreset: structuredClone(upgraded.colorPreset),
                         hasSeenIntroPopup: upgraded.hasSeenIntroPopup,
                         snippets: structuredClone(upgraded.snippets),
@@ -193,7 +179,6 @@ function getExportJson(s: PlayerPrefStore, version: number): PlayerPrefExport {
         nodesLastUsedDates: structuredClone(s.nodesLastUsedDates),
         nodesUseCount: structuredClone(s.nodesUseCount),
         nodeSorting: s.nodeSorting,
-        colorPairing: structuredClone(s.colorPairing),
         palettes: structuredClone(s.palettes),
         gradient: structuredClone(s.gradient),
         colorPreset: structuredClone(s.colorPreset),

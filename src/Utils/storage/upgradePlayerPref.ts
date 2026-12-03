@@ -6,12 +6,13 @@ type UpgradeFunction = (sketch: PlayerPrefExport) => PlayerPrefExport;
 const UPGRADES: UpgradeFunction[] = [
     (sketch) => { return sketch },
     (sketch) => {
-        if (sketch.colorPairing) {
-            Object.entries(sketch.colorPairing).forEach(([name, v]) => {
+        const a = sketch as any;
+        if (a.colorPairing) {
+            Object.entries(a.colorPairing).forEach(([name, v]) => {
                 if (sketch.palettes[name] && JSON.stringify(v) !== JSON.stringify(sketch.palettes[name])) {
-                    sketch.palettes[`${name}_2`] = v;
+                    a.palettes[`${name}_2`] = v;
                 } else {
-                    sketch.palettes[name] = v;
+                    a.palettes[name] = v;
                 }
             })
         }

@@ -1,7 +1,7 @@
 import { Snippet, SnippetCollection } from "../Utils/graph/modification/snippets";
-import { ColorPairing, ColorPairingCollection, ColorPalette, Gradient, GradientCollection, PaletteCollection } from "./vectorDataType";
+import { ColorPalette, Gradient, GradientCollection, PaletteCollection } from "./vectorDataType";
 
-export type PlayerPrefExport = Pick<PlayerPrefStore, "favNodes" | "nodesLastUsedDates" | "nodesUseCount" | "nodeSorting" | "palettes" | "colorPairing" | "gradient" | "colorPreset" | "hasSeenIntroPopup" | "snippets"> & { version: number };
+export type PlayerPrefExport = Pick<PlayerPrefStore, "favNodes" | "nodesLastUsedDates" | "nodesUseCount" | "nodeSorting" | "palettes" | "gradient" | "colorPreset" | "hasSeenIntroPopup" | "snippets"> & { version: number };
 export type UITheme = "auto" | "light" | "dark" | "rose-pine-moon" | "rose-pine-dawn" | "css";
 
 export type PlayerPrefStore = {
@@ -14,13 +14,10 @@ export type PlayerPrefStore = {
     markNodeAsUsed: (id: string) => void;
     toggleFav: (id: string) => void;
     palettes: PaletteCollection;
-    colorPairing: ColorPairingCollection;
     gradient: GradientCollection;
     savePalette: (name: string, palette: ColorPalette) => void;
-    savePairing: (name: string, pairing: ColorPairing) => void;
     saveGradient: (name: string, gradient: Gradient) => void;
     removeGradient: (name: string) => void;
-    removePairing: (name: string) => void;
     removePalette: (name: string) => void;
     removeFunction: (name: string) => void;
     colorPreset: ColorPalette;
