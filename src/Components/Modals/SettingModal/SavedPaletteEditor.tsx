@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { usePlayerPref } from "../../../Hooks/usePlayerPref";
 import { PalettePreview } from "../../Settings/ChildComponents/ColorPreview";
 import styled from "styled-components";
@@ -11,6 +11,8 @@ import { IconPlus, IconSearch } from "@tabler/icons-react";
 import { Input } from "../../StyledComponents/Input";
 import { useDialog } from "../../../Hooks/useDialog";
 import { ButtonGroup } from "../../StyledComponents/ButtonGroup";
+import { groupPaletteBySize, PaletteSizeGrouping } from "../../../Data/Palettes";
+import { TagList } from "../../Generics/CategoryButton";
 
 const NodeList = styled.section`
   display: flex;
@@ -101,47 +103,73 @@ export const SavedPaletteEditor = () => {
     const removePalette = usePlayerPref((pref) => pref.removePalette);
     const [openedPalette, setOpenPalette] = useState<null | string>(null);
     const [searchTermRaw, setSearchTerm] = useState("");
-    const onClickAdd = () => {
+
+    const [sizeFilter, setSizeFilter] = useState<"all" | keyof PaletteSizeGrouping>("all");
+    const sizeFilteredPalette = useMemo(() => {
+        if (sizeFilter === "all") {
+            return savedPalettes;
+        } else {
+            return groupPaletteBySize(savedPalettes)[sizeFilter];
+        }
+    }, [savedPalettes, sizeFilter])
+
+    const filteredPaletted = useMemo(() => Object.entries(sizeFilteredPalette).filter(([key]) => {
+        return searchTermRaw.trim().length === 0 || key.toLowerCase().includes(searchTermRaw.trim().toLowerCase());
+    }), [sizeFilteredPalette, searchTermRaw])
+
+
+    const onClickAdd = useCallback(() => {
         useDialog.getState().openPrompt((data) => {
             if (savedPalettes[data]) {
                 useDialog.getState().openConfirm((confirmed) => {
                     if (confirmed) {
+                        setSizeFilter("all")
+                        setOpenPalette(data);
                         setSavedPalette(data, [createColor(0, 0, 0, 1), createColor(1, 1, 1, 1)]);
                     }
 
                 }, `A palette named '${data}' already exist.`)
             } else {
                 setSavedPalette(data, [createColor(0, 0, 0, 1), createColor(1, 1, 1, 1)]);
+                setOpenPalette(data);
+                setSizeFilter("all")
             }
 
         });
-    };
+    }, [savedPalettes, setSavedPalette]);
+
+
     return (
         <>
             <SearchForm onSubmit={(e) => e.preventDefault()}>
+                <TagList options={{
+                    pair: sizeFilter === "pair",
+                    trio: sizeFilter === "trio",
+                    palette: sizeFilter === "palette",
+                    full: sizeFilter === "full",
+                }} onClick={name => { setSizeFilter(name === sizeFilter ? "all" : name as keyof PaletteSizeGrouping) }}></TagList>
                 <span>
                     <IconSearch> </IconSearch>
                     <Input onChange={(e) => setSearchTerm(e.target.value)} value={searchTermRaw} placeholder="filter..." autoFocus />
                 </span>
-                <InvisibleButton icon={IconPlus}
-                    onClick={onClickAdd} />
+
             </SearchForm>
             <NodeList>
-                {Object.entries(savedPalettes)
-                    .filter(([key]) => searchTermRaw.trim().length === 0 || key.toLowerCase().includes(searchTermRaw.trim().toLowerCase()))
-                    .map(([key, value]) => (
-                        <SketchButton
-                            onDelete={() => {
-                                removePalette(key);
-                            }}
-                            key={key}
-                            name={key}
-                            onChange={(value) => setSavedPalette(key, value)}
-                            isSelected={openedPalette === key}
-                            onClick={() => setOpenPalette(openedPalette === key ? null : key)}
-                            value={value}
-                        />
-                    ))}
+                {
+                    filteredPaletted
+                        .map(([key, value]) => (
+                            <SketchButton
+                                onDelete={() => {
+                                    removePalette(key);
+                                }}
+                                key={key}
+                                name={key}
+                                onChange={(value) => setSavedPalette(key, value)}
+                                isSelected={openedPalette === key}
+                                onClick={() => setOpenPalette(openedPalette === key ? null : key)}
+                                value={value}
+                            />
+                        ))}
             </NodeList>
             <ButtonGroup $forceStretch vertical>
                 <Button label="Add" onClick={onClickAdd} icon={IconPlus} />
@@ -149,3 +177,4 @@ export const SavedPaletteEditor = () => {
         </>
     );
 };
+

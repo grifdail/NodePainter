@@ -4,7 +4,7 @@ import { ButtonGroup } from "../StyledComponents/ButtonGroup";
 import styled from "styled-components";
 import { Menu, MenuDivider, MenuItem, SubMenu } from "@szhsin/react-menu";
 import { IconMenu2, IconX } from "@tabler/icons-react";
-import { createGradientFromPalette } from "../../Data/Palettes";
+import { createGradientFromPalette, groupPaletteBySize } from "../../Data/Palettes";
 import { usePlayerPref } from "../../Hooks/usePlayerPref";
 import { MenuItemWithGradientPreview, MenuItemWithPalettePreview } from "./ChildComponents/ColorPreview";
 import { ColorPalette, Gradient, GradientStop, createColor } from "../../Types/vectorDataType";
@@ -13,6 +13,7 @@ import { EditableGradientPreview } from "./ChildComponents/EditableGradientPrevi
 import { ColorInput } from "../Generics/Inputs/ColorInput";
 import { NumberInput } from "../Generics/Inputs/NumberInput";
 import { GradientSettingDefinition } from "../../Types/SettingDefinition";
+import { camelCaseToWords } from "../../Utils/ui/camelCaseToWords";
 
 const ColorList = styled.ul`
   display: flex;
@@ -88,7 +89,8 @@ export const GradientSetting: SettingComponent<GradientSettingDefinition> = {
         const saveGradientToStore = usePlayerPref((pref) => pref.saveGradient);
         const ownGradients = usePlayerPref((pref) => pref.gradient);
         const ownPalettes = usePlayerPref((pref) => pref.palettes);
-        const ownPairing = usePlayerPref((pref) => pref.colorPairing);
+
+        const paletteSorted = groupPaletteBySize(ownPalettes);
 
         function saveGradient() {
             var name = window.prompt("What to name your palette ?", "palette");
@@ -140,29 +142,29 @@ export const GradientSetting: SettingComponent<GradientSettingDefinition> = {
                         portal
                         menuButton={<Button icon={IconMenu2} />}>
                         <MenuItem onClick={saveGradient}>Save Gradient</MenuItem>
-                        <MenuDivider></MenuDivider><SubMenu
-                            label="Create from a saved color pair"
-                            overflow="auto">
-                            {Object.entries(ownPairing).map(([key, value]) => (
-                                <MenuItemWithPalettePreview
-                                    id={key}
-                                    key={key}
-                                    value={value}
-                                    onClick={() => loadFromPalette(value)}
-                                />
-                            ))}
-                        </SubMenu>
+                        <MenuDivider></MenuDivider>
+
                         <SubMenu
                             label="Create from a saved palette"
                             overflow="auto">
-                            {Object.entries(ownPalettes).map(([key, value]) => (
-                                <MenuItemWithPalettePreview
-                                    id={key}
-                                    key={key}
-                                    value={value}
-                                    onClick={() => loadFromPalette(value)}
-                                />
-                            ))}
+                            {
+                                Object.entries(paletteSorted).map(([group, content]) => {
+                                    return <SubMenu
+                                        label={camelCaseToWords(group)}
+                                        overflow="auto">
+                                        {Object.entries(content).map(([key, value]) => (
+                                            <MenuItemWithPalettePreview
+                                                key={key}
+                                                id={key}
+                                                value={value}
+                                                onClick={() => loadFromPalette(value)}
+                                            />
+                                        ))}
+                                    </SubMenu>
+
+                                })
+                            }
+
                         </SubMenu>
 
                         <SubMenu

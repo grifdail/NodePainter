@@ -4,14 +4,15 @@ import styled from "styled-components";
 
 export const CategoryButton = styled.button<{ selected?: boolean }>`
   color: var(--color-text);
-  padding: 10px;
   background: ${(props) => (props.selected ? "var(--color-selected)" : "none")};
   border: none;
-  border-radius: 24px;
+  border-radius: var(--padding-medium);
   padding: var(--padding-small);
   text-transform: capitalize;
   text-decoration: ${(props) => (props.selected ? "underline" : "none")};
-  font-weight: ${(props) => (props.selected ? "bold" : "none")};
+  font-weight: ${(props) => (props.selected ? "bold" : "normal")};
+  display: inline-block;
+  line-height: 30px;
 
   &::after {
     display: block;

@@ -164,7 +164,10 @@ export function activateRecordPlayerAutosync() {
     }, 5000)
     usePlayerPref.subscribe(debounced);
     var cb = () => {
-        syncPlayerPref();
+        const playerPref = usePlayerPref.getState()
+        if (playerPref.remoteStorageAutoSync) {
+            syncPlayerPref();
+        }
         rmInstance.removeEventListener("connected", cb);
     }
     if (rmInstance.connected) {

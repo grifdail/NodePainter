@@ -6,11 +6,13 @@ import { DefaultGradient, DefaultPairing, DefaultPalettes } from "../Data/Palett
 import { PlayerPrefExport, PlayerPrefStore, SortingType, UITheme } from "../Types/PlayerPrefStore";
 import { ColorPairing, ColorPalette, Gradient } from "../Types/vectorDataType";
 import { Snippet } from "../Utils/graph/modification/snippets";
+import { PLAYER_PREF_VERSION, upgradePlayerPrefData } from "../Utils/storage/upgradePlayerPref";
 
 export const usePlayerPref = create<PlayerPrefStore>()(
     persist(
         (set, get) => {
             return {
+                version: PLAYER_PREF_VERSION,
                 authorName: "unknown",
                 favNodes: [],
                 theme: "rose-pine-moon",
@@ -128,32 +130,22 @@ export const usePlayerPref = create<PlayerPrefStore>()(
                 },
                 getExportJson() {
                     var s = get();
-                    var r: PlayerPrefExport = {
-                        favNodes: structuredClone(s.favNodes),
-                        nodesLastUsedDates: structuredClone(s.nodesLastUsedDates),
-                        nodesUseCount: structuredClone(s.nodesUseCount),
-                        nodeSorting: s.nodeSorting,
-                        colorPairing: structuredClone(s.colorPairing),
-                        palettes: structuredClone(s.palettes),
-                        gradient: structuredClone(s.gradient),
-                        colorPreset: structuredClone(s.colorPreset),
-                        hasSeenIntroPopup: s.hasSeenIntroPopup,
-                        snippets: structuredClone(s.snippets),
-                    };
+                    var r: PlayerPrefExport = getExportJson(s, PLAYER_PREF_VERSION);
                     return r;
                 },
                 loadJson(saveData) {
+                    const upgraded = upgradePlayerPrefData(saveData);
                     set((state) => ({
-                        favNodes: structuredClone(saveData.favNodes),
-                        nodesLastUsedDates: structuredClone(saveData.nodesLastUsedDates),
-                        nodesUseCount: structuredClone(saveData.nodesUseCount),
-                        nodeSorting: saveData.nodeSorting,
-                        palettes: structuredClone(saveData.palettes),
-                        gradient: structuredClone(saveData.gradient),
-                        colorPairing: structuredClone(saveData.colorPairing),
-                        colorPreset: structuredClone(saveData.colorPreset),
-                        hasSeenIntroPopup: saveData.hasSeenIntroPopup,
-                        snippets: structuredClone(saveData.snippets),
+                        favNodes: structuredClone(upgraded.favNodes),
+                        nodesLastUsedDates: structuredClone(upgraded.nodesLastUsedDates),
+                        nodesUseCount: structuredClone(upgraded.nodesUseCount),
+                        nodeSorting: upgraded.nodeSorting,
+                        palettes: structuredClone(upgraded.palettes),
+                        gradient: structuredClone(upgraded.gradient),
+                        colorPairing: structuredClone(upgraded.colorPairing),
+                        colorPreset: structuredClone(upgraded.colorPreset),
+                        hasSeenIntroPopup: upgraded.hasSeenIntroPopup,
+                        snippets: structuredClone(upgraded.snippets),
                     }));
                 },
                 loadDefaultPaletteCollection() {
@@ -185,7 +177,28 @@ export const usePlayerPref = create<PlayerPrefStore>()(
             } as PlayerPrefStore;
         },
         {
-            name: "node-painter-player-prefs", // name of the item in the storage (must be unique)
+            name: "node-painter-player-prefs", // name of the item in the storage (must be unique),
+            version: PLAYER_PREF_VERSION,
+            migrate(persistedState, version) {
+                return upgradePlayerPrefData(getExportJson(persistedState as PlayerPrefStore, version))
+            },
+
         }
     )
 );
+function getExportJson(s: PlayerPrefStore, version: number): PlayerPrefExport {
+    return {
+        version,
+        favNodes: structuredClone(s.favNodes),
+        nodesLastUsedDates: structuredClone(s.nodesLastUsedDates),
+        nodesUseCount: structuredClone(s.nodesUseCount),
+        nodeSorting: s.nodeSorting,
+        colorPairing: structuredClone(s.colorPairing),
+        palettes: structuredClone(s.palettes),
+        gradient: structuredClone(s.gradient),
+        colorPreset: structuredClone(s.colorPreset),
+        hasSeenIntroPopup: s.hasSeenIntroPopup,
+        snippets: structuredClone(s.snippets),
+    };
+}
+

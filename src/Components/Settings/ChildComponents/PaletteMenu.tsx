@@ -7,10 +7,13 @@ import { Button } from "../../Generics/Button";
 import { ReactElement, useCallback } from "react";
 import { useDialog } from "../../../Hooks/useDialog";
 import { TextInput } from "../../Generics/Inputs/TextInput";
+import { groupPaletteBySize } from "../../../Data/Palettes";
+import { camelCaseToWords } from "../../../Utils/ui/camelCaseToWords";
+import { cp } from "fs";
 
 export function PaletteMenu({ onLoaded, currentPalette, button, children }: { onLoaded: (arg: ColorPalette) => void; currentPalette: ColorPalette; button?: ReactElement; children?: ReactElement }) {
     const savedPalettes = usePlayerPref((state) => state.palettes);
-    const savedPairing = usePlayerPref((state) => state.colorPairing);
+    const paletteSorted = groupPaletteBySize(savedPalettes);
     const setSavedPalette = usePlayerPref((state) => state.savePalette);
 
     function savePalette() {
@@ -46,37 +49,48 @@ export function PaletteMenu({ onLoaded, currentPalette, button, children }: { on
         onLoaded(currentPalette.toReversed())
     }, [currentPalette, onLoaded]);
 
+    const moveUp = useCallback(() => {
+        onLoaded([...currentPalette.slice(1), currentPalette[0]])
+    }, [currentPalette, onLoaded]);
+
+    const moveDown = useCallback(() => {
+        onLoaded([currentPalette[currentPalette.length - 1], ...currentPalette.slice(0, -1)])
+    }, [currentPalette, onLoaded]);
+
     return (
         <Menu
             align="end"
             portal
             menuButton={button != null ? button : <Button icon={IconMenu2}></Button>}>
             <MenuItem onClick={flip}>Flip</MenuItem>
+            <MenuItem onClick={moveUp}>Shift Up</MenuItem>
+            <MenuItem onClick={moveUp}>Shift Down</MenuItem>
+            <MenuDivider></MenuDivider>
             <MenuItem onClick={savePalette}>Save Palette</MenuItem>
             <MenuDivider></MenuDivider>
-            <SubMenu
-                label="Create from saved pairing"
-                overflow="auto">
-                {Object.entries(savedPairing).map(([key, value]) => (
-                    <MenuItemWithPalettePreview
-                        key={key}
-                        id={key}
-                        value={value}
-                        onClick={() => onLoaded(value)}
-                    />
-                ))}
-            </SubMenu>
+
             <SubMenu
                 label="Create from saved palette"
                 overflow="auto">
-                {Object.entries(savedPalettes).map(([key, value]) => (
-                    <MenuItemWithPalettePreview
-                        key={key}
-                        id={key}
-                        value={value}
-                        onClick={() => onLoaded(value)}
-                    />
-                ))}
+                {
+                    Object.entries(paletteSorted).map(([group, content]) => {
+                        return <SubMenu
+                            label={camelCaseToWords(group)}
+                            overflow="auto">
+                            {Object.entries(content).map(([key, value]) => (
+                                <MenuItemWithPalettePreview
+                                    key={key}
+                                    id={key}
+                                    value={value}
+                                    onClick={() => onLoaded(value)}
+                                />
+                            ))}
+                        </SubMenu>
+
+                    })
+                }
+
+
             </SubMenu>
             {children && <MenuDivider />}
             {children}

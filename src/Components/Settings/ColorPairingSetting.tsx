@@ -1,16 +1,9 @@
 import { SettingComponent } from "../../Types/SettingComponent";
 import { SettingProps } from "../../Types/SettingProps";
-import { ButtonGroup } from "../StyledComponents/ButtonGroup";
 import styled from "styled-components";
-import { IconAdjustments, IconArrowDown, IconArrowUp, IconTrash } from "@tabler/icons-react";
-import { ColorPairing, createColor } from "../../Types/vectorDataType";
-import { PaletteMenu } from "./ChildComponents/PaletteMenu";
-import { Button } from "../Generics/Button";
-import { Menu, MenuItem } from "@szhsin/react-menu";
-import { useListManipulator } from "../../Hooks/useListManipulator";
+import { ColorPairing } from "../../Types/vectorDataType";
 import { ColorInput } from "../Generics/Inputs/ColorInput";
-import { ColorPairingSettingDefinition, PaletteSettingDefinition } from "../../Types/SettingDefinition";
-import { ColorPairingMenu } from "./ChildComponents/PairingMenu";
+import { ColorPairingSettingDefinition } from "../../Types/SettingDefinition";
 
 const ColorList = styled.ul`
   display: flex;
@@ -68,16 +61,10 @@ export const ColorPairingSetting: SettingComponent<ColorPairingSettingDefinition
 
                 </ColorList>
 
-                <ButtonGroup>
-
-                    <ColorPairingMenu
-                        onLoaded={(value) => onChange(value)}
-                        currentPalette={list}></ColorPairingMenu>
-                </ButtonGroup>
             </div>
         );
     },
     getSize: function (value, def): number {
-        return 32 * value.length + 70;
+        return 32 * value.length + 20;
     }
 };
