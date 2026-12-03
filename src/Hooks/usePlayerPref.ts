@@ -13,7 +13,7 @@ export const usePlayerPref = create<PlayerPrefStore>()(
             return {
                 authorName: "unknown",
                 favNodes: [],
-                theme: "auto",
+                theme: "rose-pine-moon",
                 css: "",
                 nodesLastUsedDates: {},
                 nodesUseCount: {},
@@ -24,6 +24,7 @@ export const usePlayerPref = create<PlayerPrefStore>()(
                 snippets: {},
                 colorPreset: DefaultPalettes.Pico8,
                 shortcutVisible: window.matchMedia("(orientation: portrait)").matches,
+                remoteStorageAutoSync: false,
                 setSorting(sorting: SortingType) {
                     set({ nodeSorting: sorting });
                 },
@@ -174,6 +175,11 @@ export const usePlayerPref = create<PlayerPrefStore>()(
                     set((state) => ({
                         palettes: Object.fromEntries(Object.entries(state.palettes).filter(([name]) => !DefaultPalettes[name])),
                         gradient: Object.fromEntries(Object.entries(state.gradient).filter(([name]) => !DefaultGradient[name])),
+                    }));
+                },
+                toggleRemoteStorageAutoSync(s) {
+                    set((state) => ({
+                        remoteStorageAutoSync: (s === undefined ? !state.remoteStorageAutoSync : s),
                     }));
                 },
             } as PlayerPrefStore;

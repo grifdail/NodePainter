@@ -5,6 +5,7 @@ export type PlayerPrefExport = Pick<PlayerPrefStore, "favNodes" | "nodesLastUsed
 export type UITheme = "auto" | "light" | "dark" | "rose-pine-moon" | "rose-pine-dawn" | "css";
 
 export type PlayerPrefStore = {
+
     authorName: string;
     favNodes: string[];
     nodesLastUsedDates: { [key: string]: number };
@@ -42,5 +43,9 @@ export type PlayerPrefStore = {
     loadDefaultPaletteCollection: () => void;
     resetNodeUsageInformation: () => void;
     removeDefaultPalettes: () => void;
+
+    remoteStorageAutoSync: boolean;
+    toggleRemoteStorageAutoSync: (state?: boolean) => void;
+
 };
 export type SortingType = "featured" | "name" | "last" | "most";

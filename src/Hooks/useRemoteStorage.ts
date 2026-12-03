@@ -1,9 +1,11 @@
+import debounce from 'debounce';
 import JSZip from "jszip";
 import { useCallback, useEffect, useState } from "react";
 import { default as RM } from "remotestoragejs";
 import { PlayerPrefExport } from "../Types/PlayerPrefStore";
 import { SketchSave } from "../Types/SketchTemplate";
 import { usePlayerPref } from "./usePlayerPref";
+import { toastInfo } from "./useToast";
 
 
 const rmInstance = new RM({
@@ -89,13 +91,7 @@ export const useRemoteStorage = () => {
         rmInstance.disconnect();
     }
 
-    async function syncPlayerPref() {
-        const r = await remoteFileRoot.getFile("settings.json") as any;
-        if (r && r.contentType === "application/json" && r.data) {
-            const pref = JSON.parse(r.data) as PlayerPrefExport;
-            usePlayerPref.getState().loadJson(pref)
-        }
-    }
+
 
     return {
 
@@ -113,10 +109,22 @@ export const useRemoteStorage = () => {
     }
 }
 
+export async function syncPlayerPref() {
+
+    const r = await remoteFileRoot.getFile("settings.json") as any;
+    if (r && r.contentType === "application/json" && r.data) {
+        const pref = JSON.parse(r.data) as PlayerPrefExport;
+        usePlayerPref.getState().loadJson(pref)
+        toastInfo("Preference loaded from remote storage!");
+    }
+}
+
 function savePlayerPref() {
     const playerPref = usePlayerPref.getState();
     const json = JSON.stringify(playerPref.getExportJson());
+    console.log("saving");
     remoteFileRoot.storeFile("application/json", "settings.json", json);
+    toastInfo("Setting Stored in remote storage");
 }
 
 async function exportToZip() {
@@ -148,10 +156,20 @@ async function exportToZip() {
 }
 
 
-export function recordPlayerPref() {
-    usePlayerPref.subscribe((playerPref) => {
-        savePlayerPref();
-    });
-
-
+export function activateRecordPlayerAutosync() {
+    const debounced = debounce((playerPref) => {
+        if (playerPref.remoteStorageAutoSync) {
+            savePlayerPref();
+        }
+    }, 5000)
+    usePlayerPref.subscribe(debounced);
+    var cb = () => {
+        syncPlayerPref();
+        rmInstance.removeEventListener("connected", cb);
+    }
+    if (rmInstance.connected) {
+        cb();
+    } else {
+        rmInstance.addEventListener("connected", cb);
+    }
 }

@@ -4,8 +4,9 @@ import { Button } from "../../Generics/Button";
 import { TextInput } from "../../Generics/Inputs/TextInput";
 import { ButtonGroup } from "../../StyledComponents/ButtonGroup";
 import { TextInputAndButton } from "./ImportPaletteField";
-import { IconDownload, IconLogin, IconLogout, IconUpload, IconZip } from "@tabler/icons-react";
+import { IconDownload, IconLogin, IconLogout, IconRefresh, IconUpload, IconZip } from "@tabler/icons-react";
 import { download } from "../../../Utils/ui/download";
+import { usePlayerPref } from "../../../Hooks/usePlayerPref";
 
 function RemoteStorageConnected({ userAdress, disconnect, savePref, loadPref, exportToZip }: {
     userAdress: string;
@@ -14,18 +15,25 @@ function RemoteStorageConnected({ userAdress, disconnect, savePref, loadPref, ex
     loadPref: () => void,
     exportToZip: () => Promise<Blob>
 }) {
+    const autoSync = usePlayerPref(p => p.remoteStorageAutoSync);
+    const toggleRemoteStorageAutoSync = usePlayerPref(p => p.toggleRemoteStorageAutoSync);
 
     async function downloadZip() {
         const blob = await exportToZip()
         download(blob, `nodepainter_${userAdress}.zip`)
     }
     return <div>
-        <p>Connected to remoteStorage as {userAdress}</p>
+        <p>Connected to remoteStorage as {userAdress} .</p>
+        <p>Autosync is <code>{autoSync ? "Active" : "Disabled"}</code>.</p>
         <ButtonGroup vertical>
             <Button
                 label="Disconnect"
                 icon={IconLogout}
                 onClick={disconnect}></Button>
+            <Button
+                label={autoSync ? "Disable AutoSync" : "Enable AutoSync"}
+                icon={IconRefresh}
+                onClick={() => toggleRemoteStorageAutoSync()}></Button>
 
             <Button
                 label="Load your settings"
