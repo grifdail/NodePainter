@@ -17,7 +17,7 @@ export const TetrahedronGeometryNode: NodeDefinition = {
     dataInputs: [
         Port.number("detail", 0, [Constraints.Integer(), Constraints.Positive()]),
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

@@ -6,7 +6,7 @@ import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackbo
 
 export const ConeGeometryNode: NodeDefinition = {
     id: "3D/Geometry/ConeGeometry",
-    label: " Cone Geometry",
+    label: "Cone Geometry",
     description: "The geometry for a Cone",
     icon: IconTopologyFull,
     tags: [
@@ -14,8 +14,8 @@ export const ConeGeometryNode: NodeDefinition = {
         "Geometry"
     ],
     dataInputs: [
-        Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.CacheId(0),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

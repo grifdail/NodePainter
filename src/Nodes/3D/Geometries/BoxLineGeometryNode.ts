@@ -15,8 +15,8 @@ export const BoxLineGeometryNode: NodeDefinition = {
         "Geometry"
     ],
     dataInputs: [
-        Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.CacheId(0),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

@@ -44,7 +44,12 @@ export const GridLoopNode: NodeDefinition = {
     alias: "for",
     description: "Compose an object from multiple object while looping over a grid",
 
-    dataInputs: [Port.vector2("size", [10, 10]), Port.drawing2d("value")],
+    dataInputs: [
+        Port.vector2("size", [10, 10]),
+        Port.drawing2d("value"),
+        Port.Hidden.CacheId(),
+        Port.Hidden.Version(),
+    ],
     dataOutputs: [Port.drawing2d("output")],
     tags: ["3D"],
     settings: [

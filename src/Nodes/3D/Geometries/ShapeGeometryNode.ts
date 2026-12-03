@@ -21,7 +21,7 @@ export const ShapeGeometryNode: NodeDefinition = {
         Port.bool("top", true),
         Port.bool("side", true),
         Port.bool("bottom", true),
-        Port.CacheId(),
+        Port.CacheId(0),
         Port.Version()],
     dataOutputs: [Port.mesh("output")],
     tags: ["3D", "Geometry"],

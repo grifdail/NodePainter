@@ -20,6 +20,8 @@ export const Render3DLineSegments: NodeDefinition = {
         Port.quaternion("rotation"),
         Port.mesh("geometry"),
         Port.material("material"),
+        Port.Hidden.CacheId(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {
@@ -39,7 +41,7 @@ export const Render3DLineSegments: NodeDefinition = {
         const element = readFromCacheWithVersion(context, node, () => {
             const self = new LineSegments2(geometry, material);
             return self;
-        }, undefined, undefined, true)
+        })
 
         if (material !== element.material && material) {
             element.material = material || undefined;

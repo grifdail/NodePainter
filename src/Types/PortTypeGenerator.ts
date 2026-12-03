@@ -1,4 +1,5 @@
 import { ConstrainDeclaration, Constraints } from "../Utils/ui/applyConstraints";
+import { CacheIdData } from "./CacheIdData";
 import { PortDefinition } from "./PortDefinition";
 import { PortType } from "./PortType";
 import { PortTypeDefinitions } from "./PortTypeDefinitions";
@@ -30,7 +31,7 @@ var defaultPort: PortTypeGenerator = Object.fromEntries(
 
 const PortPlusUtils = {
     ...defaultPort,
-    CacheId: () => (defaultPort.number("cache-id", 0, "The first time node is call it will save it result in a cache with this name. After that is will reuse the cache if one already exist instead of generating a new number", [Constraints.Integer()])),
+    CacheId: (raw: CacheIdData = "AUTO") => (defaultPort["cache-id"]("cache-id", raw, "The first time node is call it will save it result in a cache with this name. After that is will reuse the cache if one already exist instead of generating a new number", [Constraints.Integer()])),
     Reset: () => (defaultPort.bool("reset", 0, "When this is trigger, the node is reset to it's default value", [])),
     Version: () => (defaultPort.number("version", 0, "When this value change, the node and it's cache are reset and recomputed", [])),
     Tick: () => (defaultPort.number(["version", "tick"], 0, "Increase the simulation everytime this value increase.", [])),

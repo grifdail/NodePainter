@@ -51,7 +51,9 @@ export const Render3D: NodeDefinition = {
             type: "object3d",
             defaultValue: null,
         },
-        Port["array-struct"]("effects", [])
+        Port["array-struct"]("effects", []),
+        Port.Hidden.CacheId(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

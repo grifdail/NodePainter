@@ -12,7 +12,7 @@ export const VignettePostProcessNode: PostProcessNodeDefinition<VignettePostProc
     tags: ["3D", "PostProcess"],
     dataInputs: [
         Port.number("offset", 0),
-        Port.number("darkness", 0),
+        Port.number("darkness", 0.5),
     ],
     dataOutputs: [
         Port.struct("effect")

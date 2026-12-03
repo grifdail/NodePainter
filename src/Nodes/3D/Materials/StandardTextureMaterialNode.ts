@@ -25,7 +25,7 @@ export const StandardTextureMaterialNode: NodeDefinition = {
         Port.image("metalnessTexture"),
         Port.image("normalTexture"),
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

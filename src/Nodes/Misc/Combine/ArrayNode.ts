@@ -2,6 +2,7 @@ import { IconArrowMerge, IconList } from "@tabler/icons-react";
 import { Object3D } from "three";
 import { DoubleIconGen } from "../../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { update3DGroupChildren } from "./LoopNode";
 
@@ -12,7 +13,11 @@ export const ArrayNode: NodeDefinition = {
     icon: DoubleIconGen(IconArrowMerge, IconList),
     description: "Compose an object from multiple object in an array",
 
-    dataInputs: [{ id: "array", type: "array-drawing2d", defaultValue: null }],
+    dataInputs: [
+        { id: "array", type: "array-drawing2d", defaultValue: null },
+        Port.Hidden.CacheId(),
+        Port.Hidden.Version(),
+    ],
     dataOutputs: [
         {
             id: "output",

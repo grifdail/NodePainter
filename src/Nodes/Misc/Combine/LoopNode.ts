@@ -4,6 +4,7 @@ import { DoubleIconGen } from "../../../Components/Generics/DoubleIcon";
 import { useTree } from "../../../Hooks/useTree";
 import { NodeData } from "../../../Types/NodeData";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
 import { ExecutionContext } from "../../../Utils/graph/execution/createExecutionContext";
@@ -41,6 +42,8 @@ export const LoopNode: NodeDefinition = {
     dataInputs: [
         { id: "count", type: "number", defaultValue: 10 },
         { id: "value", type: "drawing2d", defaultValue: null },
+        Port.Hidden.CacheId(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {
@@ -97,7 +100,7 @@ export const LoopNode: NodeDefinition = {
 export function update3DGroupChildren(context: ExecutionContext, node: NodeData, newChildren: Record<string, Object3D<Object3DEventMap>>) {
     const model = readFromCacheWithVersion(context, node, () => {
         return new Group();
-    }, undefined, undefined, true);
+    });
     const oldChildren = Object.fromEntries(model.children.map(a => [a.id, a]));
     for (let key in newChildren) {
         if (!oldChildren[key]) {

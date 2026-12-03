@@ -28,6 +28,8 @@ export const Transform3D: NodeDefinition = {
             type: "quaternion",
             defaultValue: [0, 0, 0, 1],
         },
+        Port.Hidden.CacheId(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {
@@ -46,7 +48,7 @@ export const Transform3D: NodeDefinition = {
         const element = readFromCacheWithVersion(context, node, () => {
             const self = new Object3D();
             return self;
-        }, undefined, undefined, true)
+        })
         if (element.children[0] !== mesh) {
             if (element.children[0]) {
                 element.remove(element.children[0]);

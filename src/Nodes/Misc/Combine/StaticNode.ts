@@ -11,7 +11,7 @@ import { update3DGroupChildren } from "./LoopNode";
 
 const addNewPort = (node: NodeData) => {
     var type = node.selectedType;
-    var count = Object.entries(node.dataInputs).length + 1;
+    var count = validInputPort(node).length + 1;
     node.dataInputs[`object-${count}`] = createPortConnection({
         id: `object-${count}`,
         type: type,
@@ -25,7 +25,7 @@ export const StaticNode: NodeDefinition = {
     icon: IconArrowMerge,
     featureLevel: 101,
     description: "Compose an object from multiple object",
-    dataInputs: [Port.drawing2d("object-1"), Port.drawing2d("object-2")],
+    dataInputs: [Port.drawing2d("object-1"), Port.drawing2d("object-2"), Port.Hidden.CacheId()],
     dataOutputs: [Port.drawing2d("out")],
     tags: ["Misc"],
     settings: [
@@ -42,6 +42,9 @@ export const StaticNode: NodeDefinition = {
     availableTypes: ["drawing2d", "object3d"],
     onChangeType(node: NodeData, type: PortType) {
         Object.keys(node.dataInputs).forEach((key) => {
+            if (key === "cache-id") {
+                return;
+            }
             node.dataInputs[key].ownValue = convertTypeValue(node.dataInputs[key].ownValue, node.dataInputs[key].type, type);
             node.dataInputs[key].type = type;
         });
@@ -56,15 +59,21 @@ export const StaticNode: NodeDefinition = {
         return def.availableTypes?.includes(input) ? input : null;
     },
     getData(portId, node, context) {
+        const validInput = validInputPort(node)
         if (node.selectedType === "drawing2d") {
-            const entries = Object.keys(node.dataInputs).map((item) => context.getInputValueDrawing(node, item));
+            context.pushIterationLevel()
+            const entries = validInput.map((item) => {
+                context.incrementIterationIndex();
+                return context.getInputValueDrawing(node, item);
+            });
+
+            context.popIterationLevel();
             return () => {
                 entries.forEach((fn) => fn());
             };
         } else {
-            const entries = Object.keys(node.dataInputs);
             context.pushIterationLevel()
-            const newChildren = Object.fromEntries(entries
+            const newChildren = Object.fromEntries(validInputPort(node)
                 .map((key) => {
                     context.incrementIterationIndex();
                     return context.getInputValue(node, key, "object3d") as Object3D
@@ -78,11 +87,15 @@ export const StaticNode: NodeDefinition = {
     contextMenu: {
         "Add a port": addNewPort,
         "Remove last port": (node) => {
-            var entries = Object.entries(node.dataInputs);
+            var entries = validInputPort(node);
             if (entries.length > 1) {
-                var [key] = entries[entries.length - 1];
+                var key = entries[entries.length - 1];
                 delete node.dataInputs[key];
             }
         },
     },
 };
+function validInputPort(node: NodeData) {
+    return Object.keys(node.dataInputs).filter(key => key !== "cache-id");
+}
+

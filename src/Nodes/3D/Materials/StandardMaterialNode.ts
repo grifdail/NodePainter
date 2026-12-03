@@ -39,7 +39,7 @@ export const StandardMaterialNode: NodeDefinition = {
             defaultValue: 0.5
         },
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

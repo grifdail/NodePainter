@@ -36,7 +36,7 @@ export const FlatTextureMaterialNode: NodeDefinition = {
             defaultValue: null
         },
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

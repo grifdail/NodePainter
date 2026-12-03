@@ -21,7 +21,7 @@ export const PerlinNoiseTextureNode: NodeDefinition = {
         Port.number("influence", 2),
         Port.bool("useAlpha", true, "If this is enabled, a transparent texture will be used, otherwise a black and white texture will be generated"),
         Port.CacheId(),
-        Port.Version()
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         { id: "image", type: "image", defaultValue: null }],

@@ -72,7 +72,7 @@ export const TorusGeometryNode: NodeDefinition = {
         },
 
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

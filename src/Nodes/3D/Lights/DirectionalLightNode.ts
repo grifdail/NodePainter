@@ -42,7 +42,7 @@ export const DirectionalLightNode: NodeDefinition = {
                 0
             ]
         }, Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {
@@ -63,5 +63,6 @@ export const DirectionalLightNode: NodeDefinition = {
         light.color.set(toThreeColor(color));
         light.intensity = intensity;
         light.position.set(-direction[0], -direction[1], -direction[2]);
+        return light;
     },
 };

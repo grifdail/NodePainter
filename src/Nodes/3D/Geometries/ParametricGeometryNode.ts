@@ -40,7 +40,7 @@ export const ParametricGeometryNode: NodeDefinition = {
     dataInputs: [
         Port.vector2("dimension", createVector2(10, 10), [Constraints.VecInteger(), Constraints.VecGreaterThan(1)]),
         Port.vector3("value"),
-        Port.CacheId(),
+        Port.CacheId(0),
         Port.Version()
     ],
     dataOutputs: [Port.mesh("output")],

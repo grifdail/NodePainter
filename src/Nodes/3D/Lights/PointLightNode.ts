@@ -39,7 +39,7 @@ export const PointLightNode: NodeDefinition = {
             defaultValue: 2
         },
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {
@@ -64,5 +64,6 @@ export const PointLightNode: NodeDefinition = {
         light.position.set(...position);
         light.distance = distance;
         light.decay = decay;
+        return light;
     },
 };

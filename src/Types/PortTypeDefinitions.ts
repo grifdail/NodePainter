@@ -1,6 +1,7 @@
-import { Icon, IconArrowUpRightCircle, IconBadge3d, IconBrush, IconColorSwatch, IconCube, IconNumber2, IconNumber3, IconNumber4, IconNumbers, IconPackage, IconPaint, IconPalette, IconPhoto, IconQuote, IconRotate3d, IconToggleLeft } from "@tabler/icons-react";
+import { Icon, IconArrowUpRightCircle, IconBadge3d, IconBrush, IconColorSwatch, IconCube, IconId, IconNumber2, IconNumber3, IconNumber4, IconNumbers, IconPackage, IconPaint, IconPalette, IconPhoto, IconQuote, IconRotate3d, IconToggleLeft } from "@tabler/icons-react";
 import { Euler, Quaternion, Vector2, Vector3, Vector4 } from "three";
 import { BoolInput } from "../Components/Generics/Inputs/BoolInput";
+import { CacheIdInput } from "../Components/Generics/Inputs/CacheIdInput";
 import { ColorInput } from "../Components/Generics/Inputs/ColorInput";
 import { MaterialInput } from "../Components/Generics/Inputs/MaterialInput";
 import { NumberInput } from "../Components/Generics/Inputs/NumberInput";
@@ -41,6 +42,7 @@ const BasePortTypeDefinitions: { [key in BasePortType]: PortTypeDefinition } = {
             vector2: (a) => createVector2(a),
             vector3: (a) => createVector3(a),
             vector4: (a) => createVector4(a),
+            "cache-id": (a) => a
         },
         subtractionOperator: (a, b) => a - b,
         additionOperator: (a, b) => a + b,
@@ -533,6 +535,21 @@ export const PortTypeDefinitions: { [key in PortType]: PortTypeDefinition } = {
         shaderConvert: {},
         presetValues: {}
     },
+    "cache-id": {
+        tags: ["hidden"],
+        color: "#29adff",
+        icon: IconId,
+        inlineInput: CacheIdInput,
+        smallIcon: IconId,
+        createDefaultValue: () => 0,
+        convert: {
+        },
+        vectorLength: 1,
+        convertToThreeType: (value) => value,
+        convertToJs: JSON.stringify,
+        presetValues: {},
+        shaderConvert: {}
+    }
 };
 
 export function portTypesWith(cb: (def: PortTypeDefinition) => boolean): PortType[] {

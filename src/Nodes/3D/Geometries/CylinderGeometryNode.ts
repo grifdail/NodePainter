@@ -44,7 +44,7 @@ export const CylinderGeometryNode: NodeDefinition = {
         },
 
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

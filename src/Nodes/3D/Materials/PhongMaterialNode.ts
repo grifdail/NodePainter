@@ -53,7 +53,7 @@ export const PhongMaterialNode: NodeDefinition = {
             defaultValue: 30
         },
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

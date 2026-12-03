@@ -34,7 +34,7 @@ export const PlaneGeometryNode: NodeDefinition = {
         },
 
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

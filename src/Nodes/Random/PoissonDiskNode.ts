@@ -11,7 +11,11 @@ export const PoissonDiskNode: NodeDefinition = {
     tags: ["Math", "Vector", "Array"],
     icon: IconMathFunction,
     description: "Generate an number of 2d points uniformely distributed on the unit square.",
-    dataInputs: [Port.number("min-dist", 0.01), Port.CacheId(), Port.Version()],
+    dataInputs: [
+        Port.number("min-dist", 0.01),
+        Port.CacheId(),
+        Port.Hidden.Version(),
+    ],
     dataOutputs: [Port["array-vector2"]("points")],
 
     codeBlockType: "expression",

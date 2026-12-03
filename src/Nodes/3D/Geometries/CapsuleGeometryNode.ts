@@ -16,8 +16,8 @@ export const CapsuleGeometryNode: NodeDefinition = {
     dataInputs: [
         Port.number("height"),
         Port.vector3("details"),
-        Port.CacheId(),
-        Port.Version(),
+        Port.CacheId(0),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

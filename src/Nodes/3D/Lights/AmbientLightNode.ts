@@ -26,7 +26,7 @@ export const AmbientLightNode: NodeDefinition = {
             defaultValue: 0.3
         },
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {
@@ -45,5 +45,6 @@ export const AmbientLightNode: NodeDefinition = {
         })
         light.color.set(toThreeColor(color));
         light.intensity = intensity;
+        return light;
     },
 };

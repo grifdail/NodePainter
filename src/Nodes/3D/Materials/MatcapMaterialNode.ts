@@ -24,7 +24,7 @@ export const MatcapMaterialNode: NodeDefinition = {
             defaultValue: null
         },
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

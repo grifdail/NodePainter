@@ -39,7 +39,7 @@ export const LambertMaterialNode: NodeDefinition = {
             ]
         },
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

@@ -36,7 +36,7 @@ export const SphereGeometryNode: NodeDefinition = {
         },
 
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

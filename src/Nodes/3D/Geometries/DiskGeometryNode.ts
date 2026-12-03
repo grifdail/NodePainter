@@ -45,7 +45,7 @@ export const DiskGeometryNode: NodeDefinition = {
         Port.Hidden.number("start-angle", 0),
         Port.Hidden.number("angle", Math.PI * 2),
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {

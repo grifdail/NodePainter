@@ -1,3 +1,4 @@
+import { CacheIdData } from "../../../Types/CacheIdData";
 import { NodeData } from "../../../Types/NodeData";
 
 import { ExecutionContext } from "./createExecutionContext";
@@ -15,11 +16,12 @@ export function readFromCacheStatic<T>(context: ExecutionContext, nodeData: Node
 }
 
 
-export function readFromCacheWithVersion<T>(context: ExecutionContext, nodeData: NodeData, get: (previous: T | undefined) => T, overrideVersion?: string, storageId: string = "", useAutoCacheId = false): T {
+export function readFromCacheWithVersion<T>(context: ExecutionContext, nodeData: NodeData, get: (previous: T | undefined) => T, overrideVersion?: string, storageId: string = ""): T {
     const rawReset = "reset" in nodeData.dataInputs ? context.getInputValueBoolean(nodeData, "reset") : false;
     let version = "version" in nodeData.dataInputs ? context.getInputValueString(nodeData, "version") : "";
     version = overrideVersion || version
-    const cacheId = useAutoCacheId ? context.getIterationId() : Math.floor(context.getInputValueNumber(nodeData, "cache-id")).toString();
+
+    const cacheId = readCacheId(context, nodeData);
     const cacheKey = `cache-${nodeData.id}-${cacheId}-${storageId}`;
     const cacheKeyVersion = `cache-version-${nodeData.id}-${cacheId}-${storageId}`;
 
@@ -40,4 +42,13 @@ export function readFromCacheWithVersion<T>(context: ExecutionContext, nodeData:
     return value;
 }
 
+
+function readCacheId(context: ExecutionContext, nodeData: NodeData): string {
+    const raw = context.getInputValue<CacheIdData>(nodeData, "cache-id", "cache-id");
+    if (raw === "AUTO") {
+        return context.getIterationId()
+    } else {
+        return raw.toString();
+    }
+}
 

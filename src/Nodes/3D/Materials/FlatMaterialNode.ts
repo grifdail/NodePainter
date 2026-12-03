@@ -30,7 +30,7 @@ export const FlatMaterialNode: NodeDefinition = {
             ]
         },
         Port.CacheId(),
-        Port.Version(),
+        Port.Hidden.Version(),
     ],
     dataOutputs: [
         {
