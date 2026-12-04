@@ -12,6 +12,7 @@ import { ContextMenuProps, useContextMenu } from "../../Hooks/useContextMenu";
 import { useCallback, useMemo } from "react";
 import { useTree } from "../../Hooks/useTree";
 import { DropdownInput, DropdownRecordInput } from "../Generics/Inputs/DropdownInput";
+import { node } from "prop-types";
 
 const ImprovedFieldSet = styled(Fieldset)`
   background: color-mix(in srgb, var(--color-property), transparent 90%);
@@ -95,6 +96,16 @@ function PortContextMenu({ anchorPoint, state, onClose, nodeId, port }: ContextM
     const onConvertToNode = useCallback(() => {
         useTree.getState().convertPortToNode(nodeId, port.id, "input");
     }, [nodeId, port.id]);
+    const onAddToParameterList = useCallback(() => {
+        const tree = useTree.getState()
+        const name = tree.nodes[nodeId].settings.name ? tree.nodes[nodeId].settings.name : `${port.label || port.id} - ${nodeId}`
+        tree.addParameterProxy({
+            node: nodeId,
+            type: "input",
+            property: port.id,
+            name: name
+        });
+    }, [nodeId, port.id, port.label]);
     const onResetPort = useCallback(() => {
         useTree.getState().resetPort(nodeId, port.id);
     }, [nodeId, port.id])
@@ -104,6 +115,7 @@ function PortContextMenu({ anchorPoint, state, onClose, nodeId, port }: ContextM
     return (
         <ControlledMenu theming={theme} anchorPoint={anchorPoint} state={state} direction="right" onClose={onClose} overflow="auto" portal>
             <MenuItem onClick={onConvertToNode}>Convert to Value Node</MenuItem>
+            <MenuItem onClick={onAddToParameterList}>Add to parameters menu</MenuItem>
             <MenuItem onClick={onResetPort}>Reset</MenuItem>
             {presetsNames.length ? <SubMenu label="preset">
                 {presetsNames.map(p => <MenuItem onClick={() => onUsePreset(p)}>{p}</MenuItem>)}

@@ -119,12 +119,15 @@ export async function syncPlayerPref() {
     }
 }
 
-function savePlayerPref() {
+function savePlayerPref(useToast = false) {
     const playerPref = usePlayerPref.getState();
     const json = JSON.stringify(playerPref.getExportJson());
     console.log("saving");
     remoteFileRoot.storeFile("application/json", "settings.json", json);
-    toastInfo("Setting Stored in remote storage");
+    if (useToast) {
+        toastInfo("Setting Stored in remote storage");
+    }
+    //
 }
 
 async function exportToZip() {

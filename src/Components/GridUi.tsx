@@ -15,6 +15,7 @@ import { FullScreenDiv } from "./Modal";
 import { SketchPreview } from "./SketchPreview";
 import { Toolbar } from "./StyledComponents/Toolbar";
 import { WarningTrack, WarningTrackSelection } from "./StyledComponents/WarningTrack";
+import { ParameterProxyView } from "./Graph/ParameterProxyView";
 
 const BottomToolbar = styled(Toolbar)`
   position: absolute;
@@ -42,6 +43,7 @@ export function GridUi() {
             )}
             {selectionActive && <WarningTrackSelection></WarningTrackSelection>}
             <Minimap></Minimap>
+            <ParameterProxyView></ParameterProxyView>
             <NodeShortcutMenu></NodeShortcutMenu>
             {showPreview && <SketchPreview close={togglePreview}></SketchPreview>}
 

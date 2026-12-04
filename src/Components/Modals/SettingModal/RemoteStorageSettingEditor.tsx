@@ -11,7 +11,7 @@ import { usePlayerPref } from "../../../Hooks/usePlayerPref";
 function RemoteStorageConnected({ userAdress, disconnect, savePref, loadPref, exportToZip }: {
     userAdress: string;
     disconnect: () => void
-    savePref: () => void
+    savePref: (useToast: boolean) => void
     loadPref: () => void,
     exportToZip: () => Promise<Blob>
 }) {
@@ -42,7 +42,7 @@ function RemoteStorageConnected({ userAdress, disconnect, savePref, loadPref, ex
             <Button
                 label="Save your settings"
                 icon={IconUpload}
-                onClick={savePref}></Button>
+                onClick={() => savePref(true)}></Button>
             <Button
                 label="Export your data as zip"
                 icon={IconZip}

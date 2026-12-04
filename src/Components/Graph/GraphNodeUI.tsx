@@ -73,7 +73,7 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
 
     var setNodeInputValue = useTree((state) => state.setNodeInputValue);
     var setNodeSetting = useTree((state) => state.setNodeSetting);
-    var setGlobvalSetting = useTree((state) => state.setGlobalSetting);
+    var setGlobalSetting = useTree((state) => state.setGlobalSetting);
 
     var Icon = definition.icon;
 
@@ -88,7 +88,7 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
             node.settings[item.id];
 
         return { ...old, [item.id]: value };
-    }, {})
+    }, {}) as Record<string, any>
 
 
     const styles = useSpring({
@@ -197,10 +197,8 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
                 {definition.settings.map((item, i) => {
                     const isGlobal = item.globalKey !== undefined || node.overrideGlobalSetting?.[item.id];
                     const globalKey = (item.globalKey || node.overrideGlobalSetting?.[item.id]) as string;
-                    const value = isGlobal ?
-                        (globalSettings[globalKey] === undefined && "defaultValue" in item ? item.defaultValue : globalSettings[globalKey]) :
-                        node.settings[item.id];
-                    const changeMethod = isGlobal ? (value: any) => setGlobvalSetting(globalKey, value) : (value: any) => setNodeSetting(node.id, item.id, value);
+                    const value = settingsValue[item.id];
+                    const changeMethod = isGlobal ? (value: any) => setGlobalSetting(globalKey, value) : (value: any) => setNodeSetting(node.id, item.id, value);
                     var n = (
                         <SettingControl
                             y={settingOffset}

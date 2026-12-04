@@ -15,10 +15,11 @@ import { BoundingBox } from "../Types/BoundingBox";
 import { EDirection } from "../Types/EDirection";
 import { NodeCollection } from "../Types/NodeCollection";
 import { NodeData } from "../Types/NodeData";
+import { areParameterProxyEquals, ParameterProxy } from "../Types/ParameterProxy";
 import { PortConnection } from "../Types/PortConnection";
 import { PortDefinition } from "../Types/PortDefinition";
 import { PortTypeDefinitions } from "../Types/PortTypeDefinitions";
-import { TreeStore } from "../Types/TreeStore";
+import { TreeStore, TreeStoreProxyData } from "../Types/TreeStore";
 import { canConvertCode, convertTypeValue } from "../Utils/graph/execution/convertTypeValue";
 import { ExecutionContext } from "../Utils/graph/execution/createExecutionContext";
 import { getInputPort, getNode, getNodeTypeDefinition, getOutputPort } from "../Utils/graph/execution/getNode";
@@ -271,14 +272,28 @@ export const useTree = create<TreeStore>()((set, get) => {
         },
         loadTemplate(temp) {
             temp = upgradeSaveData(temp);
-            set({ nodes: structuredClone(temp.nodes), customNodes: structuredClone(temp.customNodes), editedGraph: temp.editedGraph, globalSettings: temp.globalSettings || {}, key: Math.random() });
+            set({
+                nodes: structuredClone(temp.nodes),
+                customNodes: structuredClone(temp.customNodes),
+                editedGraph: temp.editedGraph,
+                globalSettings: temp.globalSettings || {},
+                parameterProxies: temp.parameterProxies || [],
+                key: Math.random()
+            });
             resetCamera();
             toastSuccess("Sketch loaded !");
             return true;
         },
         exportTemplate() {
             const t = get();
-            return structuredClone({ nodes: t.nodes, customNodes: t.customNodes, globalSettings: t.globalSettings, editedGraph: undefined, version: SAVE_VERSION });
+            return structuredClone({
+                nodes: t.nodes,
+                customNodes: t.customNodes,
+                globalSettings: t.globalSettings,
+                parameterProxies: t.parameterProxies,
+                editedGraph: undefined,
+                version: SAVE_VERSION
+            });
         },
         createStructType(ports: PortDefinition[], name: string) {
             set(
@@ -624,14 +639,38 @@ export const useTree = create<TreeStore>()((set, get) => {
                         })
                     })
                 );
-
-
             }
 
         },
+        ...implementTreeStoreProxy(get, set)
     };
     return a;
 });
+
+function implementTreeStoreProxy(get: () => TreeStore, set: (partial: TreeStore | Partial<TreeStore> | ((state: TreeStore) => TreeStore | Partial<TreeStore>), replace?: boolean | undefined) => void): TreeStoreProxyData {
+    return {
+        parameterProxies: [],
+        addParameterProxy: function (p: ParameterProxy): void {
+            set(s => {
+                var index = s.parameterProxies.find(e => areParameterProxyEquals(e, p));
+                if (index) {
+                    return {};
+                }
+                return { parameterProxies: [...s.parameterProxies, p] }
+            })
+        },
+        removeParameterProxy: function (p: ParameterProxy): void {
+            set(s => {
+                return { parameterProxies: s.parameterProxies.filter(e => !areParameterProxyEquals(e, p)) }
+            })
+        },
+        updateParameterProxy(p) {
+            set(s => {
+                return { parameterProxies: s.parameterProxies.map(e => areParameterProxyEquals(e, p) ? p : e) }
+            })
+        },
+    }
+}
 
 
 

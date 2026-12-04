@@ -12,7 +12,7 @@ import { lerp } from "../../Utils/math/lerp";
 const MinimapDiv = styled.div`
   display: block;
   position: absolute;
-  top: 90px;
+  top: 150px;
   right: 0px;
   width: 200px;
   aspect-ratio: 1;

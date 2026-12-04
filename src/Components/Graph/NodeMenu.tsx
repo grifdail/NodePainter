@@ -7,6 +7,7 @@ import styled from "styled-components";
 import { listChildOfNode } from "../../Utils/graph/modification/listChildOfNode";
 import { useSelection } from "../../Hooks/useSelection";
 import { memo, useCallback } from "react";
+import { SettingDefinition } from "../../Types/SettingDefinition";
 
 var StyledButton = styled(MenuButton)`
   border: none;
@@ -37,6 +38,16 @@ export const NodeMenu = memo(function NodeMenu({ node, def }: { node: NodeData; 
     const updateOutputVisibility = useCallback((port: string) => {
         executeCallback(node.id, node => node.dataOutputs[port].hidden = !node.dataOutputs[port].hidden);
     }, [executeCallback, node])
+    const addToParameterView = useCallback((setting: SettingDefinition) => {
+        const tree = useTree.getState()
+        const name = `${setting.label || setting.id} - ${node.id}`
+        tree.addParameterProxy({
+            node: node.id,
+            type: "setting",
+            property: setting.id,
+            name: name
+        });
+    }, [node.id])
 
     return (
         <foreignObject
@@ -112,7 +123,22 @@ export const NodeMenu = memo(function NodeMenu({ node, def }: { node: NodeData; 
                                 })
                             }
                         </SubMenu>
+                        {
+                            def.settings && <SubMenu label="Add settings to parameter menu">
+                                {
+                                    def.settings.map((setting) => {
+                                        return (
+                                            <MenuItem
+                                                key={setting.id}
+                                                onClick={() => addToParameterView(setting)}>
+                                                {setting.label || setting.id}
+                                            </MenuItem>
+                                        );
+                                    })
+                                }
 
+                            </SubMenu>
+                        }
 
 
                         {

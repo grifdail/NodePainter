@@ -8,11 +8,19 @@ import { ExportedCustomFunction } from "./ExportedCustomFunction";
 import { NodeCollection } from "./NodeCollection";
 import { NodeData } from "./NodeData";
 import { NodeDefinition } from "./NodeDefinition";
+import { ParameterProxy } from "./ParameterProxy";
 import { PortConnection } from "./PortConnection";
 import { PortDefinition } from "./PortDefinition";
 import { PortRole } from "./PortRole";
 import { PortType } from "./PortType";
 import { SketchSave } from "./SketchTemplate";
+
+export type TreeStoreProxyData = {
+    parameterProxies: ParameterProxy[],
+    addParameterProxy: (p: ParameterProxy) => void;
+    removeParameterProxy: (p: ParameterProxy) => void;
+    updateParameterProxy: (p: ParameterProxy) => void;
+}
 
 export type TreeStore = {
 
@@ -69,4 +77,7 @@ export type TreeStore = {
     convertPortToNode(nodeId: string, id: string, role: PortRole): void;
     align: (nodeIds: string[], callback: (boundingBox: BoundingBox, nodes: { node: NodeData; boundingBox: BoundingBox }[]) => void) => void;
     loadSnipets: (snipets: Snippet, posX: number, posY: number, graph: string | undefined, callback: (arg: Record<string, string>) => void) => void;
-};
+
+
+} & TreeStoreProxyData;
+
