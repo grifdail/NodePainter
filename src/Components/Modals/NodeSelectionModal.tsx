@@ -21,30 +21,75 @@ import { NodePreview } from "../NodePreview";
 import { Input } from "../StyledComponents/Input";
 import { portListIncludeType } from "./portListIncludeType";
 import { setNodeVariantType } from "../../Utils/graph/modification/setNodeVariantType";
-
-const AddModalDiv = styled.div`
-  display: flex;
-  padding: 0;
-  margin: 0;
-  align-items: stretch;
-  justify-content: stretch;
-  width: 100%;
-  height: 500px;
-  align-content: stretch;
-  align-self: stretch;
-  flex-grow: 1;
-  flex-direction: column;
-  gap: var(--padding-large);
-  padding-top: var(--padding-large);
-`;
+import { CategorySection, CategorySectionRoot } from "../Generics/CategorySection";
 
 const NodeList = styled.section`
+    grid-column: 2 /3;
   display: flex;
   flex-direction: column;
   justify-content: stretch;
-  overflow: auto;
+  overflow: hidden;
   gap: var(--padding-small);
 `;
+
+const AddModalDiv = styled.div`
+  display: grid;
+  padding: 0;
+  margin: 0;
+  
+  width: 100%;
+  height: 500px;
+  gap: var(--padding-large);
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: max-content 1fr;
+
+  & ${SearchForm} {
+    grid-column: 1 /3;
+    grid-row: 1/2;
+  }
+
+  & ${CategorySectionRoot} {
+    grid-column: 1/2;
+    grid-row: 2/3;
+
+    overflow-y: auto;
+  }
+
+  & ${NodeList} {
+    grid-column: 2/3;
+    grid-row: 2/3;
+    overflow-y: auto;
+  }
+
+    @media (max-width: 840px), (max-height: 500px) {
+        grid-template-columns: 1fr;
+        grid-template-rows: max-content 1fr minmax(min-content, 100px) ;
+        height: 85vh;
+
+        & ${SearchForm} {
+            grid-column: 1 /2;
+            grid-row: 1/2;
+        }
+
+        & ${CategorySectionRoot} {
+            grid-column: 1/2;
+            grid-row: 3/4;
+
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(5, max-content);
+            grid-template-rows: 30px;
+        }
+
+        & ${NodeList} {
+            grid-column: 1/2;
+            grid-row: 2/3;
+            overflow-y: auto;
+        }
+  }
+`;
+
+
 
 export type SearchTermData = {
     tags: string[];
@@ -233,7 +278,7 @@ export function NodeSelectionModal({ close }: { close: () => void }) {
                         </MenuRadioGroup>
                     </Menu>
                 </SearchForm>
-                <TagList
+                <CategorySection
                     options={Object.fromEntries(tags.map((tag) => [tag, searchTerm.tags.includes(tag.toLowerCase())]))}
                     onClick={toggleTag}
                     useShrink

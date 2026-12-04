@@ -50,7 +50,7 @@ export const TagListContent = styled.div<{ $shrink?: boolean }>`
   gap: var(--padding-small);
   overflow-y: ${(props) => (props.$shrink ? "hidden" : "visible")};
   flex: 1 1 auto;
-  min-height: 32px;
+  min-height: calc(var(--padding-small) + 40px);
   align-self: stretch;
 `;
 
