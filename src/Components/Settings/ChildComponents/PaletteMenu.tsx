@@ -10,6 +10,7 @@ import { TextInput } from "../../Generics/Inputs/TextInput";
 import { groupPaletteBySize } from "../../../Data/Palettes";
 import { camelCaseToWords } from "../../../Utils/ui/camelCaseToWords";
 import { cp } from "fs";
+import { sortByHue, sortByLightness, sortBySaturation, sortByValue } from "../../../Utils/math/colorUtils";
 
 export function PaletteMenu({ onLoaded, currentPalette, button, children }: { onLoaded: (arg: ColorPalette) => void; currentPalette: ColorPalette; button?: ReactElement; children?: ReactElement }) {
     const savedPalettes = usePlayerPref((state) => state.palettes);
@@ -57,6 +58,19 @@ export function PaletteMenu({ onLoaded, currentPalette, button, children }: { on
         onLoaded([currentPalette[currentPalette.length - 1], ...currentPalette.slice(0, -1)])
     }, [currentPalette, onLoaded]);
 
+    const onSortHue = useCallback(() => {
+        onLoaded(sortByHue(currentPalette))
+    }, [currentPalette, onLoaded]);
+    const onSortSaturation = useCallback(() => {
+        onLoaded(sortBySaturation(currentPalette))
+    }, [currentPalette, onLoaded]);
+    const onSortLightness = useCallback(() => {
+        onLoaded(sortByLightness(currentPalette))
+    }, [currentPalette, onLoaded]);
+    const onSortValue = useCallback(() => {
+        onLoaded(sortByValue(currentPalette))
+    }, [currentPalette, onLoaded]);
+
     return (
         <Menu
             align="end"
@@ -64,7 +78,13 @@ export function PaletteMenu({ onLoaded, currentPalette, button, children }: { on
             menuButton={button != null ? button : <Button icon={IconMenu2}></Button>}>
             <MenuItem onClick={flip}>Flip</MenuItem>
             <MenuItem onClick={moveUp}>Shift Up</MenuItem>
-            <MenuItem onClick={moveUp}>Shift Down</MenuItem>
+            <MenuItem onClick={moveDown}>Shift Down</MenuItem>
+            <SubMenu label="Sort By">
+                <MenuItem onClick={onSortHue}>Hue</MenuItem>
+                <MenuItem onClick={onSortSaturation}>Saturation</MenuItem>
+                <MenuItem onClick={onSortLightness}>Lightness</MenuItem>
+                <MenuItem onClick={onSortValue}>Value</MenuItem>
+            </SubMenu>
             <MenuDivider></MenuDivider>
             <MenuItem onClick={savePalette}>Save Palette</MenuItem>
             <MenuDivider></MenuDivider>

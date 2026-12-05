@@ -82,7 +82,7 @@ export const Generate4PointGradientImage: NodeDefinition = {
         var color4 = context.getInputValueColor(node, "color4");
 
         const data = readFromCacheWithVersion<[ImageData, Shader]>(context, node, (previous) => {
-            const img = new ImageData({ p5Graphics: context.p5.createGraphics(resolution.width, resolution.height, context.p5.WEBGL) })
+            const img = new ImageData({ p5Graphics: context.p5.createGraphics(resolution[0], resolution[1], context.p5.WEBGL) })
             const ctx = img.getP5CompatibleSource(context.p5) as Graphics;
             const shader = ctx.createShader(EFFECT_VERTEX_SHADER, BLUR_FRAGMENT_SHADER);
             return [img, shader]
@@ -98,7 +98,7 @@ export const Generate4PointGradientImage: NodeDefinition = {
         shader.setUniform("color4", color4);
         ctx.fill("purple");
         ctx.noStroke();
-        ctx.rect(0, 0, resolution.width, resolution.height);
+        ctx.rect(0, 0, resolution[0], resolution[1]);
         //console.log(ctx);
         return img;
     },

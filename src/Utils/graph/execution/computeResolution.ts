@@ -1,14 +1,15 @@
 import { ResolutionSettingData } from "../../../Types/ResolutionSettingData";
+import { Vector2 } from "../../../Types/vectorDataType";
 import { ExecutionContext } from "./createExecutionContext";
 
-export function computeResolution(context: ExecutionContext, setting: ResolutionSettingData) {
+export function computeResolution(context: ExecutionContext, setting: ResolutionSettingData): Vector2 {
     if (setting.mode === "static") {
-        return { width: Math.floor(setting.width), height: Math.floor(setting.height) };
+        return [Math.floor(setting.width), Math.floor(setting.height)];
     }
     var { width, height } = context.p5;
     if (setting.mode === "original") {
-        return { width, height }
+        return [width, height]
     } else {
-        return { width: Math.floor(width * setting.scale), height: Math.floor(height * setting.scale) }
+        return [Math.floor(width * setting.scale), Math.floor(height * setting.scale)]
     }
 }

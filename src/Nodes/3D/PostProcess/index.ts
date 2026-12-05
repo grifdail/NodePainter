@@ -1,3 +1,4 @@
+import { AdvancedFogPostProcessNode } from "./AdvancedFogPostProcessNode";
 import { BloomPostProcessNode } from "./BloomPostProcess";
 import { BlurPostProcessNode } from "./BlurPostProcess";
 import { BrightnessContrastPostProcessNode } from "./BrightnessContrastPostProcess";
@@ -19,6 +20,7 @@ import { VignettePostProcessNode } from "./VignettePostProcess";
 
 export const PostProcess3DNodes = [
     //
+    AdvancedFogPostProcessNode,
     BloomPostProcessNode,
     BlurPostProcessNode,
     BrightnessContrastPostProcessNode,

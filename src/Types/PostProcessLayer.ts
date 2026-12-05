@@ -1,3 +1,4 @@
+import { ImageData } from "./ImageData";
 import { Color, Vector2 } from "./vectorDataType";
 
 
@@ -120,9 +121,21 @@ export type FogPostProcessLayer = {
     colorEnd: Color,
 }
 
+export type AdvancedFogPostProcessLayer = {
+    effectType: "PostProcess3D/AdvancedFog",
+    id: string,
+    minRange: number,
+    maxRange: number,
+    gradient: ImageData,
+    gradientY: number,
+    mask: Color,
+    maskTolerance: Vector2
+}
+
 
 
 export type PostProcessLayer =
+    AdvancedFogPostProcessLayer |
     BloomPostProcessLayer |
     SepiaPostProcessLayer |
     TiltShiftPostProcessLayer |

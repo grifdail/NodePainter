@@ -24,7 +24,7 @@ export const PrecomputeImage: NodeDefinition = {
         SettingGenerator.resolution("resolution", { mode: "original" })
     ],
     getData(portId, node, context) {
-        const { width, height } = computeResolution(context, node.settings.resolution)
+        const [width, height] = computeResolution(context, node.settings.resolution)
         const cacheId = context.getInputValueNumber(node, "cache-id");
         const keyCache = `${node.id}-${cacheId}-image-cache`;
         let img = context.blackboard[keyCache];

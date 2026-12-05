@@ -26,7 +26,7 @@ export const FlipbookNode: NodeDefinition = {
         let img = context.blackboard[keyImg];
         if (!img) {
 
-            const { width, height } = computeResolution(context, data.settings.resolution)
+            const [width, height] = computeResolution(context, data.settings.resolution)
             img = new ImageData({ p5Graphics: context.p5.createGraphics(width, height) });
             context.blackboard[keyImg] = img;
         }

@@ -25,7 +25,7 @@ export const RenderShader: NodeDefinition = {
     getData(portId, node, context) {
 
         const img = readFromCacheWithVersion(context, node, () => {
-            const { width, height } = computeResolution(context, node.settings.resolution)
+            const [width, height] = computeResolution(context, node.settings.resolution)
             return new ImageData({ p5Graphics: context.p5.createGraphics(width, height, context.p5.WEBGL) });
         });
         const p5img = img.p5Graphics;

@@ -81,32 +81,32 @@ export const CellularAutomataNode: NodeDefinition = {
             const side = context.getSetting(node, "side") as "loop" | "defaultValue" | "ignore"
             const size = computeResolution(context, resolution)
             const defaultValue = PortTypeDefinitions[node.selectedType].createDefaultValue()
-            context.blackboard[`${node.id}-count`] = [size.width, size.height];
+            context.blackboard[`${node.id}-count`] = [size[0], size[1]];
             context.blackboard[`${node.id}-previous`] = defaultValue;
             context.blackboard[`${node.id}-neighbour`] = [];
             if (!previous) {
                 previous = []
 
                 context.pushIterationLevel()
-                for (let y = 0; y < size.height; y++) {
-                    for (let x = 0; x < size.width; x++) {
-                        context.blackboard[`${node.id}-index`] = y * size.height + x;
-                        context.setIterationIndex(y * size.height + x);
+                for (let y = 0; y < size[1]; y++) {
+                    for (let x = 0; x < size[0]; x++) {
+                        context.blackboard[`${node.id}-index`] = y * size[1] + x;
+                        context.setIterationIndex(y * size[1] + x);
                         context.blackboard[`${node.id}-pos`] = createVector2(x, y);
-                        previous[y * size.height + x] = context.getInputValue(node, "defaultValue", node.selectedType);
+                        previous[y * size[1] + x] = context.getInputValue(node, "defaultValue", node.selectedType);
                     }
                 }
                 context.popIterationLevel();
                 return previous;
             }
             const next = []
-            //context.blackboard[`${node.id}-count`] = [size.width, size.height];
+            //context.blackboard[`${node.id}-count`] = [size[0], size[1]];
             context.pushIterationLevel()
-            for (let y = 0; y < size.height; y++) {
-                for (let x = 0; x < size.width; x++) {
+            for (let y = 0; y < size[1]; y++) {
+                for (let x = 0; x < size[0]; x++) {
 
-                    const i = y * size.height + x
-                    if (side === "ignore" && (x === 0 || y === 0 || x === size.width - 1 || y === size.height - 1)) {
+                    const i = y * size[1] + x
+                    if (side === "ignore" && (x === 0 || y === 0 || x === size[0] - 1 || y === size[1] - 1)) {
                         next[i] = defaultValue;
                         continue;
                     }
@@ -135,14 +135,14 @@ export const CellularAutomataNode: NodeDefinition = {
 
 
             function get(x: number, y: number, previous: any[], defaultValue: any) {
-                if (x < 0 || y < 0 || x >= size.width || y >= size.height) {
+                if (x < 0 || y < 0 || x >= size[0] || y >= size[1]) {
                     if (side === "defaultValue") {
                         return defaultValue
                     } else {
-                        return get(trueMod(x, size.width), trueMod(y, size.height), previous, defaultValue)
+                        return get(trueMod(x, size[0]), trueMod(y, size[1]), previous, defaultValue)
                     }
                 }
-                return previous[y * size.height + x];
+                return previous[y * size[1] + x];
 
             }
         })

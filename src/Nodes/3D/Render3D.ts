@@ -67,7 +67,7 @@ export const Render3D: NodeDefinition = {
         SettingGenerator.resolution("resolution", { mode: "original" })
     ],
     getData(portId, node, context) {
-        const { width, height } = computeResolution(context, node.settings.resolution)
+        const [width, height] = computeResolution(context, node.settings.resolution)
 
         //Inputs
         const clearColor = context.getInputValueColor(node, "clearColor");

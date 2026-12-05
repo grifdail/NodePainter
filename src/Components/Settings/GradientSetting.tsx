@@ -102,6 +102,9 @@ export const GradientSetting: SettingComponent<GradientSettingDefinition> = {
         function spaceEvenly() {
             onChange(list.map((stop, i) => ({ pos: i / (list.length - 1), color: stop.color })));
         }
+        function flip() {
+            onChange(list.map((stop, i) => ({ pos: 1 - stop.pos, color: stop.color })).toReversed());
+        }
 
         function makeLoop() {
             var newList = [...list, { color: list[0].color, pos: 1 }];
@@ -181,6 +184,7 @@ export const GradientSetting: SettingComponent<GradientSettingDefinition> = {
                         </SubMenu>
                         <MenuDivider />
                         <MenuItem onClick={spaceEvenly}>Space Evenly</MenuItem>
+                        <MenuItem onClick={flip}>Flip</MenuItem>
                         <MenuItem onClick={makeLoop}>Make Loop</MenuItem>
                     </Menu>
                 </ButtonGroup>
