@@ -9,7 +9,6 @@ export const GradientNode: NodeDefinition = {
     tags: ["Color"],
     dataInputs: [],
     dataOutputs: [{ id: "gradient", type: "gradient", defaultValue: createDefaultGradient() }],
-
     settings: [{ id: "gradient", type: "gradient", defaultValue: createDefaultGradient() }],
     getData: (portId, node, context) => {
         return node.settings.gradient;

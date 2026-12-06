@@ -19,18 +19,18 @@ export const ColorAverageProcessNode: PostProcessNodeDefinition<ColorAverageProc
     ],
     codeBlockType: "expression",
     settings: [],
-    getData: (portId, node, context) => {
+    getData: (portId, node) => {
         const effect: PostProcessLayer = {
             effectType: "PostProcess3D/ColorAverage",
             id: node.id,
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const colorAverageEffect = new ColorAverageEffect();
         composer.addPass(new EffectPass(camera, colorAverageEffect));
 
-        return (layer) => { };
+        return () => { };
     },
 };
 

@@ -27,7 +27,7 @@ export const SepiaPostProcessNode: PostProcessNodeDefinition<SepiaPostProcessLay
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const sepiaEffect = new SepiaEffect({ intensity: layer.intensity });
         composer.addPass(new EffectPass(camera, sepiaEffect));
         return (layer) => {

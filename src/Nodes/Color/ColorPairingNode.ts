@@ -1,6 +1,5 @@
 import { IconColorSwatch } from "@tabler/icons-react";
-import { useTree } from "../../Hooks/useTree";
-import { ContextMenuData, NodeDefinition } from "../../Types/NodeDefinition";
+import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 import { ColorPairing } from "../../Types/vectorDataType";
 import { Black, White } from "../../Utils/math/colorUtils";
@@ -22,21 +21,5 @@ export const ColorPairingNode: NodeDefinition = {
         } else {
             return pairing[1]
         }
-    },
-    contextMenu(node) {
-        if (!node.overrideGlobalSetting?.["pairing"]) {
-            return {
-                "Convert to global (use global)": (node, tree) => {
-                    const nodeId = node.id;
-                    setTimeout(() => useTree.getState().makeSettingGlobal(nodeId, "pairing", false), 0)
-                },
-                "Convert to global (overwrite)": (node, tree) => {
-                    const nodeId = node.id;
-                    setTimeout(() => useTree.getState().makeSettingGlobal(nodeId, "pairing", true), 0)
-                }
-            }
-        }
-        return {} as ContextMenuData;
-
     },
 };

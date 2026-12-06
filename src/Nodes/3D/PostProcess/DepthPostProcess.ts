@@ -29,7 +29,7 @@ export const DepthPostProcessNode: PostProcessNodeDefinition<DepthProcessLayer, 
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const depthEffect = new DepthEffect({
             inverted: layer.inverted
         });

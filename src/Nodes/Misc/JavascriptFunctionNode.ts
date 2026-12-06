@@ -20,7 +20,7 @@ export const JavascriptFunctionNode: NodeDefinition = {
             id: "code",
             type: "js-function",
             defaultValue: createDefaultJavascriptFunction(),
-            onChange(node, newValue, oldValue, definitions) {
+            onChange(node, newValue) {
                 const tree = useTree.getState();
                 tree.replaceInputs((t) => t.id === node.id, [Port.cacheId(), Port.version(), ...newValue.inputVariables]);
                 tree.replaceOutput((t) => t.id === node.id, newValue.outputVariables);
@@ -28,7 +28,7 @@ export const JavascriptFunctionNode: NodeDefinition = {
         },
     ],
     getData: (portId, node, context) => {
-         
+
         const result = readFromCacheWithVersion(context, node, () => {
             const fn = readFromCacheStatic(context, node, "func", () => {
                 const baseFn = evalFunction(node.settings.code.code);

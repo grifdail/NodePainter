@@ -43,7 +43,7 @@ export const ToneMappingPostProcessNode: PostProcessNodeDefinition<ToneMappingPo
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const toneMappingEffect = new ToneMappingEffect({
             resolution: layer.resolution,
             whitePoint: layer.whitePoint,

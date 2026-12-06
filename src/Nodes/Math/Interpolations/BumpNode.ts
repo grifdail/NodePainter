@@ -9,13 +9,11 @@ export const BumpNode: NodeDefinition = {
     description: "Evaluate the input against a bump curve in the range 0 to 1",
     icon: IconMathFunction,
     tags: ["Math"],
-    dataInputs: [Port.number("input")],
+    dataInputs: [
+        Port.number("input")
+    ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("out")
     ],
 
     codeBlockType: "expression",

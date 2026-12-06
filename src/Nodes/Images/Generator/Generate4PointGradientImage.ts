@@ -81,7 +81,7 @@ export const Generate4PointGradientImage: NodeDefinition = {
         const color3 = context.getInputValueColor(node, "color3");
         const color4 = context.getInputValueColor(node, "color4");
 
-        const data = readFromCacheWithVersion<[ImageData, Shader]>(context, node, (previous) => {
+        const data = readFromCacheWithVersion<[ImageData, Shader]>(context, node, () => {
             const img = new ImageData({ p5Graphics: context.p5.createGraphics(resolution[0], resolution[1], context.p5.WEBGL) })
             const ctx = img.getP5CompatibleSource(context.p5) as Graphics;
             const shader = ctx.createShader(EFFECT_VERTEX_SHADER, BLUR_FRAGMENT_SHADER);

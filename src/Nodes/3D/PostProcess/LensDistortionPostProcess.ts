@@ -38,7 +38,7 @@ export const LensDistortionPostProcessNode: PostProcessNodeDefinition<LensDistor
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const lensDistortionEffect = new LensDistortionEffect({
             distortion: new Vector2(...layer.distortion),
             principalPoint: new Vector2(...layer.principalPoint),

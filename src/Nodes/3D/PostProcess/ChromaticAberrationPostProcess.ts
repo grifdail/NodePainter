@@ -35,7 +35,7 @@ export const ChromaticAberrationPostProcessNode: PostProcessNodeDefinition<Chrom
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const effect = new ChromaticAberrationEffect({
             offset: new Vector2(...layer.offset),
             radialModulation: layer.radialModulation,

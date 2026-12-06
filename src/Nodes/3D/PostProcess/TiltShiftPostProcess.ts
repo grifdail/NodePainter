@@ -37,7 +37,7 @@ export const TiltShiftPostProcessNode: PostProcessNodeDefinition<TiltShiftPostPr
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const tiltShiftEffect = new TiltShiftEffect({
             offset: layer.offset,
             rotation: layer.rotation,

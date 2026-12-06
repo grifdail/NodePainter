@@ -30,7 +30,7 @@ export const VignettePostProcessNode: PostProcessNodeDefinition<VignettePostProc
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const effect = new VignetteEffect({
             offset: layer.offset,
             darkness: layer.darkness,

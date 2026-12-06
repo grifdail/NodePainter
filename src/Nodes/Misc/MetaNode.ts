@@ -13,5 +13,5 @@ export const MetaNode: NodeDefinition = {
         { id: "author", type: "string", defaultValue: "" },
         { id: "comment", type: "text-area", defaultValue: "" }
     ],
-    getData(portId, node, context) { },
+    getData() { },
 };

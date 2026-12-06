@@ -21,7 +21,7 @@ export const AnimationSequenceNode: NodeDefinition = {
             id: "animation",
             type: "animation-sequence",
             defaultValue: createDefaultAnimationSequence(),
-            onChange(node, newValue, oldValue, definitions) {
+            onChange(node, newValue) {
                 const data = newValue as AnimationSequenceData;
                 const tree = useTree.getState();
                 tree.replaceInputs((t) => t.id === node.id, [...AnimationSequenceNode.dataInputs, ...data.inputVariables, ...data.properties]);
@@ -38,7 +38,7 @@ export const AnimationSequenceNode: NodeDefinition = {
             return [result, runner];
 
         })
-         
+
 
 
 

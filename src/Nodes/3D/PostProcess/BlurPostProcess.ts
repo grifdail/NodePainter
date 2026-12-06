@@ -19,9 +19,8 @@ export const BlurPostProcessNode: PostProcessNodeDefinition<BlurPostProcessLayer
     ],
     codeBlockType: "expression",
     settings: [],
-    getData: (portId, node, context) => {
+    getData: (portId, node,) => {
 
-        //const intensity = context.getInputValueNumber(node, "intensity");
         const effect: PostProcessLayer = {
             effectType: "PostProcess3D/Blur",
             id: node.id,
@@ -30,10 +29,10 @@ export const BlurPostProcessNode: PostProcessNodeDefinition<BlurPostProcessLayer
         return effect;
     },
 
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer) {
         const a = new KawaseBlurPass({})
         composer.addPass(a);
-        return (layer) => { };
+        return () => { };
     },
 };
 

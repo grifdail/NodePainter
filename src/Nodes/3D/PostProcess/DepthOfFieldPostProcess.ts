@@ -34,7 +34,7 @@ export const DepthOfFieldPostProcessNode: PostProcessNodeDefinition<DepthOfField
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const depthOfFieldEffect = new DepthOfFieldEffect(camera, {
             focusDistance: layer.focusDistance,
             focusRange: layer.focusRange,

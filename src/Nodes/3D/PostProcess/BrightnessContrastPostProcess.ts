@@ -31,7 +31,7 @@ export const BrightnessContrastPostProcessNode: PostProcessNodeDefinition<Bright
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const brightnessContrastEffect = new BrightnessContrastEffect({
             brightness: layer.brightness,
             contrast: layer.contrast,

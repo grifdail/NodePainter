@@ -35,11 +35,11 @@ export const PaletteNode: NodeDefinition = {
         const ctx: ContextMenuData = {}
         if (!node.overrideGlobalSetting?.["palette"]) {
 
-            ctx["Convert to global (use global)"] = (node, tree) => {
+            ctx["Convert to global (use global)"] = (node) => {
                 const nodeId = node.id;
                 setTimeout(() => useTree.getState().makeSettingGlobal(nodeId, "palette", false), 0)
             }
-            ctx["Convert to global (overwrite)"] = (node, tree) => {
+            ctx["Convert to global (overwrite)"] = (node) => {
                 const nodeId = node.id;
                 setTimeout(() => useTree.getState().makeSettingGlobal(nodeId, "palette", true), 0)
             }

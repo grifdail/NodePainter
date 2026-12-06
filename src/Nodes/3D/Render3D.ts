@@ -156,7 +156,7 @@ function setupPostProcess(renderer: WebGLRenderer, scene: Scene, camera: Perspec
 
 
 
-function updatePostProcess(effects: EffectCollection, postprocess: PostProcessLayer[], context: ExecutionContext) {
+function updatePostProcess(effects: EffectCollection, postprocess: PostProcessLayer[]) {
     postprocess.forEach(layer => {
         if (effects[layer.id]) {
             effects[layer.id](layer)

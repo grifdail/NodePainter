@@ -28,7 +28,7 @@ export const ScanlineEffectPostProcessNode: PostProcessNodeDefinition<ScanlineEf
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const scanlineEffect = new ScanlineEffect({
             density: layer.density,
         });

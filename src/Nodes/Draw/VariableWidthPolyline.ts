@@ -72,7 +72,7 @@ export const VariableWidthPolylineNode: NodeDefinition = {
             if (cap === CapType.Round) {
                 const tan = vector2Perpendicular(vectorNormalize(vectorSubstraction(addFirst[0], addNext[0])));
                 const w = weight[0]
-                for (var i = 0; i < ROUND_RES; i++) {
+                for (let i = 0; i < ROUND_RES; i++) {
                     const tt = i / (ROUND_RES - 1)
                     const u = vectorLerp(addNext[0], addFirst[0], tt)
                     const c = Math.sin(Math.acos(tt * 2 - 1));
@@ -90,7 +90,7 @@ export const VariableWidthPolylineNode: NodeDefinition = {
             if (cap === CapType.Round) {
                 const tan = vector2Perpendicular(vectorNormalize(vectorSubstraction(addNext[points.length - 1], addFirst[points.length - 1])));
                 const w = weight[(points.length - 1) % weight.length]
-                for (var i = 0; i < ROUND_RES; i++) {
+                for (let i = 0; i < ROUND_RES; i++) {
                     const tt = i / (ROUND_RES - 1)
                     const u = vectorLerp(addFirst[points.length - 1], addNext[points.length - 1], tt)
                     const c = Math.sin(Math.acos(tt * 2 - 1));

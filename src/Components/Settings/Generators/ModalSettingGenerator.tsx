@@ -49,7 +49,7 @@ export function ModalSettingGenerator<T extends SettingDefinition>(onClick: (arg
                 </Body>
             );
         },
-        getSize: function (value, def): number {
+        getSize: function (): number {
             return 60;
         }
     };

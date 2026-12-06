@@ -30,7 +30,7 @@ export const ColorDepthPostProcessNode: PostProcessNodeDefinition<ColorDepthProc
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const colorDepthEffect = new ColorDepthEffect({
             bits: layer.bits
         });

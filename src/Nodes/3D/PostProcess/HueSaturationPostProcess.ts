@@ -31,7 +31,7 @@ export const HueSaturationPostProcessNode: PostProcessNodeDefinition<HueSaturati
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const hueSaturationEffect = new HueSaturationEffect({
             hue: layer.hue,
             saturation: layer.saturation

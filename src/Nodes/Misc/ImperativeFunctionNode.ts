@@ -19,7 +19,7 @@ export const ImperativeFunctionNode: NodeDefinition = {
             id: "code",
             type: "code-block",
             defaultValue: createDefaultCodeBlock(),
-            onChange(node, newValue, oldValue, definitions) {
+            onChange(node, newValue, oldValue) {
                 const tree = useTree.getState();
                 tree.replaceInputs((t) => t.id === node.id, newValue.inputVariables);
                 tree.replaceOutput((t) => t.id === node.id, oldValue.outputVariables);

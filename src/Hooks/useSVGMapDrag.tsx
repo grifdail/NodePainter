@@ -21,8 +21,7 @@ export function useSVGMapDrag(): [SpringValue<number[]>, (...args: any[]) => Rea
 
     const bind = useGesture(
         {
-            onDrag: ({ pinching, movement: [mx, my], xy: [x, y], cancel, elapsedTime, ctrlKey }) => {
-                //if (pinching) return cancel();
+            onDrag: ({ movement: [mx, my], }) => {
                 if (isInSelectionMode) {
                     return null;
                 } else {
@@ -32,12 +31,9 @@ export function useSVGMapDrag(): [SpringValue<number[]>, (...args: any[]) => Rea
             onDragStart: ({ ctrlKey, xy: [x, y] }) => {
                 if (ctrlKey || isInSelectionMode) {
                     return startSelection([viewBox.x + x * viewBox.scale, viewBox.y + y * viewBox.scale]);
-                } else {
-
                 }
-                //setIsSelection(false);
             },
-            onDragEnd: ({ movement: [mx, my], xy: [x, y], elapsedTime, ctrlKey }) => {
+            onDragEnd: ({ movement: [mx, my], xy: [x, y], elapsedTime }) => {
                 if (elapsedTime > 1000 && mx + my < 10) {
                     //useRouter.getState().open(Routes.NodeCreation);
                 }
@@ -55,7 +51,7 @@ export function useSVGMapDrag(): [SpringValue<number[]>, (...args: any[]) => Rea
                 const [x, y, s] = computeNewScale(viewBox, scale, origin);
                 viewBox.set(x, y, s);
             },
-            onWheel: ({ event: { pageX, pageY, ...event }, movement: [_, distance], ctrlKey }) => {
+            onWheel: ({ event: { pageX, pageY, ...event }, movement: [_, distance] }) => {
                 api.start({ xyz: computeNewScale(viewBox, Math.exp(-distance / 1000), [pageX, pageY]) });
             },
             onWheelEnd: ({ event: { pageX, pageY }, movement: [_, distance] }) => {

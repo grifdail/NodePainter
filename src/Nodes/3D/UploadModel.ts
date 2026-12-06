@@ -23,7 +23,9 @@ export const UploadModel: NodeDefinition = {
         Port.quaternion("rotation"),
         Port.cacheId(),
     ],
-    dataOutputs: [Port.object3d("out")],
+    dataOutputs: [
+        Port.object3d("out")
+    ],
     tags: ["3D"],
 
     settings: [{ id: "model", type: "mesh-upload" }],
@@ -33,7 +35,7 @@ export const UploadModel: NodeDefinition = {
             const position = context.getInputValueVector3(node, "position");
             const dimension = context.getInputValueVector3(node, "dimension");
 
-            const model = readFromCacheWithVersion<GltfCache>(context, node, (previous) => {
+            const model = readFromCacheWithVersion<GltfCache>(context, node, () => {
                 const loader = new GLTFLoader();
                 const target: GltfCache = {
                     loader,

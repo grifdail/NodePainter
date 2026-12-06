@@ -12,7 +12,7 @@ const createIndexNode = ({ id, positionX, positionY, selectedType, settings }: N
     const name = settings.name;
     setTimeout(() => {
         useTree.getState().addNode(
-            "Misc/PortalOutput", positionX + 400, positionY, (node, def) => {
+            "Misc/PortalOutput", positionX + 400, positionY, (node) => {
                 node.label = `Portal Output (${name})`
                 node.pairedNode = id;
                 node.dataOutputs.value.type = selectedType
@@ -42,7 +42,7 @@ export const PortalInputNode: NodeDefinition = {
         },
     ],
     ...generateOnChangeType(portTypesWithTags(["common"]), ["value"], []),
-    getData: (portId, node, context) => {
+    getData: () => {
 
     },
 

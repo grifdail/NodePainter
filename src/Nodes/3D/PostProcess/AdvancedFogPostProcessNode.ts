@@ -49,7 +49,7 @@ export const AdvancedFogPostProcessNode: PostProcessNodeDefinition<AdvancedFogPo
         }
         return effect;
     },
-    add3dPostProcess(layer, composer, camera, scene) {
+    add3dPostProcess(layer, composer, camera) {
         const fogEffect = new AdvancedFogEffect({
             minRange: layer.minRange,
             maxRange: layer.maxRange,

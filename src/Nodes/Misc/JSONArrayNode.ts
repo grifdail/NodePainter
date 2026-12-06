@@ -56,7 +56,7 @@ export const JSONArrayNode: NodeDefinition = {
                             }
                         }
                     }
-                } catch (err) {
+                } catch (_) {
                     return "Invalid JSON";
                 }
                 return null;

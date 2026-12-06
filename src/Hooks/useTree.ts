@@ -467,7 +467,7 @@ export const useTree = create<TreeStore>()((set, get) => {
             const newNodeData = createNodeData(get().getNodeTypeDefinition(BlackboardNode.id), x, y);
             newNodeData.graph = get().editedGraph;
             newNodeData.label = name;
-            ports.forEach((element, index) => {
+            ports.forEach((element) => {
                 newNodeData.dataOutputs[element.id] = {
                     id: element.id,
                     label: element.label || element.id,

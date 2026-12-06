@@ -31,7 +31,7 @@ const Body = styled.div`
 `;
 
 export const FlipbookAnimationSetting: SettingComponent<FlipbookAnimationSettingDefinition> = {
-    UI: function FlipbookAnimationSetting({ onChange, value, def, node }: SettingProps<FlipbookAnimationSettingDefinition>) {
+    UI: function FlipbookAnimationSetting({ value, node }: SettingProps<FlipbookAnimationSettingDefinition>) {
         return (
             <Body>
 
