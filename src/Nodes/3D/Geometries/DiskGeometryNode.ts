@@ -6,12 +6,11 @@ import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackbo
 
 export const DiskGeometryNode: NodeDefinition = {
     id: "3D/Geometry/DiskGeometry",
-    label: " Disk Geometry",
+    label: " Disk Mesh",
     description: "The geometry for a cylinder",
     icon: IconTopologyFull,
     tags: [
-        "3D",
-        "Geometry"
+        "3D", "Mesh"
     ],
     dataInputs: [
         {

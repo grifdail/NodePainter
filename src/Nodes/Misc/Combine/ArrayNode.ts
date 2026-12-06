@@ -3,7 +3,7 @@ import { Object3D } from "three";
 import { DoubleIconGen } from "../../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { update3DGroupChildren } from "./LoopNode";
 
 
@@ -27,7 +27,7 @@ export const ArrayNode: NodeDefinition = {
     ],
     tags: ["3D"],
     settings: [],
-    ...changeTypeGenerator(["drawing2d", "object3d"], [], ["output"], ["array"]),
+    ...generateOnChangeType(["drawing2d", "object3d"], [], ["output"], ["array"]),
     getData(portId, node, context) {
 
         if (node.selectedType === "drawing2d") {

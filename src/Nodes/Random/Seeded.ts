@@ -3,7 +3,7 @@ import { fraction } from "mathjs";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { createVector2, Vector4 } from "../../Types/vectorDataType";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { convertTypeValue } from "../../Utils/graph/execution/convertTypeValue";
 import { generateShaderCodeFromNodeData } from "../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { vectorDotProduct } from "../../Utils/math/vectorUtils";
@@ -15,7 +15,7 @@ export const SeededNode: NodeDefinition = {
     label: "Seeded Random",
     description: "Generate a random value from a seed",
     icon: IconMathXPlusY,
-    tags: ["Math", "Vector"],
+    tags: ["Math", "Vector", "Random"],
     dataInputs: [
         {
             id: "seed",
@@ -32,7 +32,7 @@ export const SeededNode: NodeDefinition = {
     ],
 
     settings: [],
-    ...changeTypeGenerator(portTypesWithTags(["common", "vector"], ["array"]), ["seed"], []),
+    ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["seed"], []),
     getData: (portId, node, context) => {
         return fraction(Math.sin(vectorDotProduct(context.getInputValueVector(node, "seed"), convertTypeValue(randomVect, "vector4", node.selectedType)) * 43758.5453123));
     },

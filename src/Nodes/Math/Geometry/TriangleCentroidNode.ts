@@ -9,7 +9,7 @@ export const TriangleCentroidNode: NodeDefinition = {
     description: "Find the centroid of the triangle",
     icon: IconLine,
     featureLevel: 50,
-    tags: ["Math"],
+    tags: ["Math", "Geometry"],
     dataInputs: [
         Port.vector2("a", createVector2(0, 0)),
         Port.vector2("b", createVector2(400, 400)),

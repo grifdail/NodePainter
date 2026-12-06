@@ -5,7 +5,7 @@ import { useTree } from "../../../Hooks/useTree";
 import { NodeData } from "../../../Types/NodeData";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
 import { ExecutionContext } from "../../../Utils/graph/execution/createExecutionContext";
 
@@ -64,7 +64,7 @@ export const LoopNode: NodeDefinition = {
             },
         },
     ],
-    ...changeTypeGenerator(["drawing2d", "object3d"], ["value"], ["output"]),
+    ...generateOnChangeType(["drawing2d", "object3d"], ["value"], ["output"]),
     getData(portId, node, context) {
         const count = context.getInputValueNumber(node, "count");
         context.blackboard[`${node.id}-count`] = count;

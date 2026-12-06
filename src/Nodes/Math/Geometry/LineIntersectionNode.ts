@@ -10,7 +10,7 @@ export const LineIntersectionNode: NodeDefinition = {
     description: "Find the intersection point if any, between two line segment",
     icon: IconLine,
     featureLevel: 50,
-    tags: ["Math"],
+    tags: ["Math", "Geometry"],
     dataInputs: [
         Port.vector2("start1", createVector2(0, 0)),
         Port.vector2("end1", createVector2(400, 400)),

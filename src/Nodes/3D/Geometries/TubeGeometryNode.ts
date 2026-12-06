@@ -28,7 +28,7 @@ const createIndexNode = ({ id, positionX, positionY }: NodeData): void => {
 
 export const TubeGeometryNode: NodeDefinition = {
     id: "3D/Geometry/TubeGeometry",
-    label: "Tube Geometry",
+    label: "Tube Mesh",
     icon: IconCube,
     description: "Create a 3D geometric based that follow a curve",
     featureLevel: 101,

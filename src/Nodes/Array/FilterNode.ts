@@ -4,7 +4,7 @@ import { useTree } from "../../Hooks/useTree";
 import { NodeData } from "../../Types/NodeData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortTypeDefinitions, portTypesWithTags } from "../../Types/PortTypeDefinitions";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 const createIndexNode = ({ id, positionX, positionY, selectedType }: NodeData): void => {
     setTimeout(() => {
@@ -63,7 +63,7 @@ export const FilterNode: NodeDefinition = {
             },
         },
     ],
-    ...changeTypeGenerator(portTypesWithTags(["common"], ["array"]), [], [], ["array"], ["filtered"]),
+    ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), [], [], ["array"], ["filtered"]),
     getData: (portId, node, context) => {
         const array = context.getInputValue(node, "array", node.dataInputs["array"].type) as any[];
         if (array.length === 0) {

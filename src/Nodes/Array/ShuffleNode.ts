@@ -4,7 +4,7 @@ import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 
 export const ShuffleNode: NodeDefinition = {
@@ -12,7 +12,7 @@ export const ShuffleNode: NodeDefinition = {
     description: "Count the number of element in an array",
     icon: DoubleIconGen(IconList, IconQuestionMark),
     alias: "",
-    tags: ["Array"],
+    tags: ["Array", "Random"],
     dataInputs: [
         {
             id: "array",
@@ -25,7 +25,7 @@ export const ShuffleNode: NodeDefinition = {
     ],
     dataOutputs: [Port["array-color"]("out")],
     settings: [],
-    ...changeTypeGenerator(portTypesWithTags(["array"]), ["array"], ["out"]),
+    ...generateOnChangeType(portTypesWithTags(["array"]), ["array"], ["out"]),
     getData: (portId, node, context) => {
         const seed = readFromCacheWithVersion(context, node, () => context.RNG.next());
         const array = context.getInputValue(node, "array", node.selectedType) as any[];

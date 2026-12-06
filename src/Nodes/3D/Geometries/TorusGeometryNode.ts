@@ -6,12 +6,11 @@ import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackbo
 
 export const TorusGeometryNode: NodeDefinition = {
     id: "3D/Geometry/TorusGeometry",
-    label: " Torus Geometry",
+    label: " Torus Mesh",
     description: "The geometry for a torus",
     icon: IconTopologyFull,
     tags: [
-        "3D",
-        "Geometry"
+        "3D", "Mesh"
     ],
     dataInputs: [
         {

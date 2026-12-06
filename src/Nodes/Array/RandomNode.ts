@@ -4,7 +4,7 @@ import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortType } from "../../Types/PortType";
 import { PortTypeDefinitions, portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 
 export const RandomNode: NodeDefinition = {
@@ -26,7 +26,7 @@ export const RandomNode: NodeDefinition = {
     dataOutputs: [{ id: "out", defaultValue: 0, type: "number" }],
 
     settings: [],
-    ...changeTypeGenerator(portTypesWithTags(["common"], ["array"]), [], ["out"], ["array"]),
+    ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), [], ["out"], ["array"]),
     getData: (portId, node, context) => {
         const array = context.getInputValue(node, "array", `array-${node.selectedType}` as PortType) as any[];
         if (array.length < 1) {

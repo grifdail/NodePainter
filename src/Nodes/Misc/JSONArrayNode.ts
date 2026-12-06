@@ -1,7 +1,7 @@
 import { IconEqual } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortTypeDefinitions } from "../../Types/PortTypeDefinitions";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { readFromCacheStatic } from "../../Utils/graph/execution/blackboardCache";
 
 export const JSONArrayNode: NodeDefinition = {
@@ -63,7 +63,7 @@ export const JSONArrayNode: NodeDefinition = {
             },
         },
     ],
-    ...changeTypeGenerator(["number", "vector2", "vector3", "color", "quaternion"], [], [], [], ["out"]),
+    ...generateOnChangeType(["number", "vector2", "vector3", "color", "quaternion"], [], [], [], ["out"]),
     getData: (portId, node, context) => {
         const content = readFromCacheStatic(
             context,

@@ -33,7 +33,7 @@ const createIndexNode = ({ id, positionX, positionY }: NodeData): void => {
 
 export const ParametricGeometryNode: NodeDefinition = {
     id: "3D/Geometry/ParametricGeometry",
-    label: "Parametric Geometry",
+    label: "Parametric Mesh",
     icon: IconCube,
     description: "Create a 3D geometric based on as plane deformed based on it's uv coordinate",
     featureLevel: 101,

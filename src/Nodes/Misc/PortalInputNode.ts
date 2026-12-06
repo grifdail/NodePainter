@@ -5,7 +5,7 @@ import { NodeData } from "../../Types/NodeData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 
 const createIndexNode = ({ id, positionX, positionY, selectedType, settings }: NodeData): void => {
@@ -41,7 +41,7 @@ export const PortalInputNode: NodeDefinition = {
             },
         },
     ],
-    ...changeTypeGenerator(portTypesWithTags(["common"]), ["value"], []),
+    ...generateOnChangeType(portTypesWithTags(["common"]), ["value"], []),
     getData: (portId, node, context) => {
 
     },

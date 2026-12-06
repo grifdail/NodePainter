@@ -6,12 +6,11 @@ import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackbo
 
 export const CapsuleGeometryNode: NodeDefinition = {
     id: "3D/Geometry/CapsuleGeometry",
-    label: "Capsule Geometry",
+    label: "Capsule Mesh",
     description: "The geometry for a Capsule",
     icon: IconTopologyFull,
     tags: [
-        "3D",
-        "Geometry"
+        "3D", "Mesh"
     ],
     dataInputs: [
         Port.number("height"),

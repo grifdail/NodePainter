@@ -2,7 +2,7 @@ import { IconMathXPlusY } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
 import { createVector2 } from "../../../Types/vectorDataType";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { enforceCorrectVectorTypeForNode } from "../../../Utils/graph/execution/enforceCorrectVectorTypeForNode";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { vectorAddition, vectorScale } from "../../../Utils/math/vectorUtils";
@@ -40,7 +40,7 @@ export const ScaleAddNode: NodeDefinition = {
 
     codeBlockType: "expression",
     settings: [],
-    ...changeTypeGenerator(portTypesWithTags(["common", "vector"], ["array"]), ["value", "added"], ["out"]),
+    ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["value", "added"], ["out"]),
     getData: (portId, node, context) => {
         var value = context.getInputValueVector(node, "value");
         var scale = context.getInputValueNumber(node, "scale");

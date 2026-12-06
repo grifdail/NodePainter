@@ -2,7 +2,7 @@ import { IconDeviceFloppy } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 
 export const CacheNode: NodeDefinition = {
@@ -14,7 +14,7 @@ export const CacheNode: NodeDefinition = {
     dataInputs: [Port.number("value"), Port.CacheId(), Port.Version()],
     dataOutputs: [Port.number("cached")],
     settings: [],
-    ...changeTypeGenerator(portTypesWithTags(["common"]), ["value"], ["cached"]),
+    ...generateOnChangeType(portTypesWithTags(["common"]), ["value"], ["cached"]),
     getData: (portId, node, context) => {
         var target = readFromCacheWithVersion(context, node, () => context.getInputValue(node, "value", node.selectedType));
         return target;

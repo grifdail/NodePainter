@@ -10,7 +10,7 @@ export const OnSphereNode: NodeDefinition = {
     label: "Random on Sphere",
     description: "A random value on the surface of a sphere, consistant across frames",
     icon: DoubleIconGen(IconArrowsShuffle, IconSphere),
-    tags: ["Input"],
+    tags: ["Random"],
     dataInputs: [Port.number("cache-id", 0, "The first time node is call it will save it result in a cache with this name. After that is will reuse the cache if one already exist instead of generating a new number", [Constraints.Integer()])],
     dataOutputs: [Port.vector3("value")],
     settings: [],

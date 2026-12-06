@@ -9,7 +9,7 @@ export const OnCircleNode: NodeDefinition = {
     label: "Random on Circle",
     description: "A random value on the perimeter of a circle, consistant across frames",
     icon: DoubleIconGen(IconArrowsShuffle, IconSphere),
-    tags: ["Input"],
+    tags: ["Random"],
     dataInputs: [
         Port.CacheId(),
         Port.Hidden.Version()

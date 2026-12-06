@@ -2,7 +2,7 @@ import { IconTrendingDown3 } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
 import { Port } from "../../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { enforceCorrectVectorTypeForNode } from "../../../Utils/graph/execution/enforceCorrectVectorTypeForNode";
 import { vectorAddition, vectorLimitMagnitude, vectorScale, vectorSubstraction } from "../../../Utils/math/vectorUtils";
 
@@ -39,7 +39,7 @@ export const IntegrateSpringNode: NodeDefinition = {
     settings: [
 
     ],
-    ...changeTypeGenerator(portTypesWithTags(["common", "spatial"]), ["position", "target", "velocity"], ["next-position", "next-velocity"]),
+    ...generateOnChangeType(portTypesWithTags(["common", "spatial"]), ["position", "target", "velocity"], ["next-position", "next-velocity"]),
     getData: (portId, node, context) => {
         const position = context.getInputValueVector(node, "position");
         const velocity = context.getInputValueVector(node, "velocity");

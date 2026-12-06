@@ -2,7 +2,7 @@ import { IconMinus } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { PortTypeDefinitions, portTypesWithProperty } from "../../../Types/PortTypeDefinitions";
 import { createVector2 } from "../../../Types/vectorDataType";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 
 export const Subtract: NodeDefinition = {
@@ -33,7 +33,7 @@ export const Subtract: NodeDefinition = {
     ],
 
     settings: [],
-    ...changeTypeGenerator(portTypesWithProperty("subtractionOperator"), ["a", "b"], ["out"]),
+    ...generateOnChangeType(portTypesWithProperty("subtractionOperator"), ["a", "b"], ["out"]),
     getData: (portId, node, context) => {
         var a = context.getInputValue(node, "a", node.selectedType);
         var b = context.getInputValue(node, "b", node.selectedType);

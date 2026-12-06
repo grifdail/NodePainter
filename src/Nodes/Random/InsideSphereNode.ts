@@ -9,7 +9,7 @@ export const InsideSphereNode: NodeDefinition = {
     label: "Random Inside Sphere",
     description: "A random value uniformely distributed inside a sphere, consistant across frames",
     icon: DoubleIconGen(IconArrowsShuffle, IconSphere),
-    tags: ["Input"],
+    tags: ["Random"],
     dataInputs: [
         Port.CacheId(),
         Port.Hidden.Version()

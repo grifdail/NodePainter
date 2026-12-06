@@ -3,7 +3,7 @@ import { SettingGenerator } from "../../Components/Settings/SettingGenerator";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 export const GetNode: NodeDefinition = {
     id: "Dictionary/Get",
@@ -21,7 +21,7 @@ export const GetNode: NodeDefinition = {
     settings: [
         SettingGenerator.bool("enforceCheck", true, { tooltip: "When this is true, the node will throw an error if the structure doesn't have the right key and right type" })
     ],
-    ...changeTypeGenerator(portTypesWithTags(["common"]), [], ["out"]),
+    ...generateOnChangeType(portTypesWithTags(["common"]), [], ["out"]),
     getData(portId, node, context) {
         const struct = context.getInputValue(node, "dictionary", "struct") as Record<string, any> || {}
         const target = context.getInputValueString(node, "key");

@@ -2,7 +2,7 @@ import { IconArrowUpRightCircle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
 import { createVector2 } from "../../../Types/vectorDataType";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { vectorDotProduct } from "../../../Utils/math/vectorUtils";
 
@@ -33,7 +33,7 @@ export const DotProductNode: NodeDefinition = {
 
     codeBlockType: "expression",
     settings: [],
-    ...changeTypeGenerator(portTypesWithTags(["common", "true-vector"], ["array"]), ["a", "b"], []),
+    ...generateOnChangeType(portTypesWithTags(["common", "true-vector"], ["array"]), ["a", "b"], []),
     getData: (portId, node, context) => {
         var a = context.getInputValueVector(node, "a");
         var b = context.getInputValueVector(node, "b");

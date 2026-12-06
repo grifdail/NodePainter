@@ -2,7 +2,7 @@ import { IconArrowsShuffle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortTypeDefinitions, portTypesWithProperty } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 import { enforceCorrectVectorTypeForNode } from "../../Utils/graph/execution/enforceCorrectVectorTypeForNode";
 
@@ -11,14 +11,14 @@ export const RandomNode: NodeDefinition = {
     label: "Random Value",
     description: "A random value, consistant across frames",
     icon: IconArrowsShuffle,
-    tags: ["Input"],
+    tags: ["Random"],
     dataInputs: [
         Port.CacheId(),
         Port.Hidden.Version()
     ],
     dataOutputs: [Port.number("value")],
     settings: [],
-    ...changeTypeGenerator(portTypesWithProperty("vectorLength"), [], ["value"]),
+    ...generateOnChangeType(portTypesWithProperty("vectorLength"), [], ["value"]),
     getData: (portId, node, context) => {
         const value = readFromCacheWithVersion(context, node, () =>
             enforceCorrectVectorTypeForNode(

@@ -4,7 +4,7 @@ import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortType } from "../../Types/PortType";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 export const ReplaceNode: NodeDefinition = {
     id: "Array/Replace",
@@ -15,7 +15,7 @@ export const ReplaceNode: NodeDefinition = {
     dataOutputs: [Port["array-number"]("out")],
     settings: [],
     codeBlockType: "expression",
-    ...changeTypeGenerator(portTypesWithTags(["common"], ["array"]), ["value"], [], ["array"], ["out"]),
+    ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), ["value"], [], ["array"], ["out"]),
     getData: (portId, node, context) => {
         const array = context.getInputValue(node, "array", `array-${node.selectedType}` as PortType) as any[];
         const value = context.getInputValue(node, "value", node.selectedType);

@@ -6,7 +6,7 @@ import { generateShaderCodeFromNodeData } from "../../Utils/graph/execution/gene
 
 export const NoiseForShaderNode: NodeDefinition = {
     id: "Random/NoiseForShader",
-    tags: ["Math"],
+    tags: ["Math", "Random"],
     label: "Noise",
     icon: DoubleIconGen(IconGridDots, IconWaveSine),
     alias: "Perlin",

@@ -3,7 +3,7 @@ import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 
 export const PreviousNode: NodeDefinition = {
@@ -15,7 +15,7 @@ export const PreviousNode: NodeDefinition = {
     dataInputs: [Port.bool("in"), Port.Tick(), Port.Reset(), Port.CacheId()],
     dataOutputs: [Port.bool("out")],
     tags: ["State"],
-    ...changeTypeGenerator(portTypesWithTags(["common"]), ["in"], ["out"]),
+    ...generateOnChangeType(portTypesWithTags(["common"]), ["in"], ["out"]),
     settings: [],
     getData(portId, node, context) {
         return readFromCacheWithVersion<[any, any]>(context, node, (previous) => {

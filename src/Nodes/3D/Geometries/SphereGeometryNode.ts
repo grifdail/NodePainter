@@ -6,12 +6,11 @@ import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackbo
 
 export const SphereGeometryNode: NodeDefinition = {
     id: "3D/Geometry/SphereGeometry",
-    label: " Sphere Geometry",
+    label: " Sphere Mesh",
     description: "The geometry for a sphere",
     icon: IconTopologyFull,
     tags: [
-        "3D",
-        "Geometry"
+        "3D", "Mesh"
     ],
     dataInputs: [
         {

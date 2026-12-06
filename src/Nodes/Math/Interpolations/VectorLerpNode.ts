@@ -2,7 +2,7 @@ import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { PortTypeDefinitions, portTypesWithProperty } from "../../../Types/PortTypeDefinitions";
 import { createVector2 } from "../../../Types/vectorDataType";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 
 export const VectorLerpNode: NodeDefinition = {
@@ -39,7 +39,7 @@ export const VectorLerpNode: NodeDefinition = {
 
     codeBlockType: "expression",
     settings: [],
-    ...changeTypeGenerator(portTypesWithProperty("vectorLerpOperator"), ["from", "to", "t"], ["result"]),
+    ...generateOnChangeType(portTypesWithProperty("vectorLerpOperator"), ["from", "to", "t"], ["result"]),
     getData: (portId, node, context) => {
         const t = context.getInputValueVector(node, "t");
         const a = context.getInputValueVector(node, "from");

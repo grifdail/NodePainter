@@ -1,7 +1,7 @@
 import { IconEqual } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../Utils/graph/execution/generateShaderCodeFromNodeData";
 
 export const PrintNode: NodeDefinition = {
@@ -33,7 +33,7 @@ export const PrintNode: NodeDefinition = {
             tooltip: "",
         },
     ],
-    ...changeTypeGenerator(portTypesWithTags(["common"]), ["value"], ["out"]),
+    ...generateOnChangeType(portTypesWithTags(["common"]), ["value"], ["out"]),
     getData: (portId, node, context) => {
         const v = context.getInputValue(node, "value", node.selectedType)
         console.log(`${node.settings.name} : `, v);

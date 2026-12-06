@@ -9,7 +9,7 @@ export const PointInRectNode: NodeDefinition = {
     description: "Return true if the target point is in the rectangle",
     icon: IconLine,
     featureLevel: 50,
-    tags: ["Math"],
+    tags: ["Math", "Geometry"],
     dataInputs: [
         Port.vector2("target", createVector2(0, 0)),
         Port.vector2("rectangleOrigin", createVector2(100, 100)),

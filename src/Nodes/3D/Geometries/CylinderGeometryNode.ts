@@ -6,12 +6,11 @@ import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackbo
 
 export const CylinderGeometryNode: NodeDefinition = {
     id: "3D/Geometry/CylinderGeometry",
-    label: " Cylinder Geometry",
+    label: " Cylinder Mesh",
     description: "The geometry for a cylinder",
     icon: IconTopologyFull,
     tags: [
-        "3D",
-        "Geometry"
+        "3D", "Mesh"
     ],
     dataInputs: [
         {

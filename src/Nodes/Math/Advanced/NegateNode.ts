@@ -1,7 +1,7 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { enforceCorrectVectorTypeForNode } from "../../../Utils/graph/execution/enforceCorrectVectorTypeForNode";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { vectorScale } from "../../../Utils/math/vectorUtils";
@@ -29,7 +29,7 @@ export const NegateNode: NodeDefinition = {
 
     codeBlockType: "expression",
     settings: [],
-    ...changeTypeGenerator(portTypesWithTags(["common", "vector"], ["array"]), ["input"], ["out"]),
+    ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["input"], ["out"]),
     getData: (portId, node, context) => {
         var input = context.getInputValueVector(node, "input");
         return enforceCorrectVectorTypeForNode(node, vectorScale(input, -1));

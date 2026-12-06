@@ -1,7 +1,7 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { enforceCorrectVectorTypeForNode } from "../../../Utils/graph/execution/enforceCorrectVectorTypeForNode";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { vectorLerp } from "../../../Utils/math/vectorUtils";
@@ -54,7 +54,7 @@ export const RemapNode: NodeDefinition = {
 
     codeBlockType: "expression",
     settings: [],
-    ...changeTypeGenerator(portTypesWithTags(["common", "vector"], ["array"]), ["outmin", "outmax"], ["result"]),
+    ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["outmin", "outmax"], ["result"]),
     getData: (portId, node, context) => {
         const t = context.getInputValueNumber(node, "t");
         const inmin = context.getInputValueNumber(node, "inmin");

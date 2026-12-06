@@ -7,12 +7,11 @@ import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackbo
 
 export const BoxLineGeometryNode: NodeDefinition = {
     id: "3D/Geometry/BoxLineGeometry",
-    label: "Box Lines Geometry",
+    label: "Box Lines Mesh",
     description: "The geometry for the edge of a simple box, mean to be use with LineSegments",
     icon: IconTopologyFull,
     tags: [
-        "3D",
-        "Geometry"
+        "3D", "Mesh"
     ],
     dataInputs: [
         Port.Hidden.CacheId(0),

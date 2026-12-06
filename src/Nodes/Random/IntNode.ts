@@ -9,7 +9,7 @@ export const IntNode: NodeDefinition = {
     label: "Random Integer",
     description: "A random value between two integer",
     icon: IconArrowsShuffle,
-    tags: ["Input"],
+    tags: ["Random"],
     dataInputs: [
         {
             id: "min",

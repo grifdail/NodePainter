@@ -6,12 +6,11 @@ import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackbo
 
 export const PlaneGeometryNode: NodeDefinition = {
     id: "3D/Geometry/PlaneGeometry",
-    label: " Plane Geometry",
+    label: " Plane Mesh",
     description: "The geometry for a regular polyhedron with 20 vertice and 12 face",
     icon: IconTopologyFull,
     tags: [
-        "3D",
-        "Geometry"
+        "3D", "Mesh"
     ],
     dataInputs: [
         {

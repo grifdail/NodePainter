@@ -3,7 +3,7 @@ import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { createVector2, Vector } from "../../../Types/vectorDataType";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { vectorClosestPoint, vectorDistance } from "../../../Utils/math/vectorUtils";
 
 export const DistanceToLineNode: NodeDefinition = {
@@ -12,7 +12,7 @@ export const DistanceToLineNode: NodeDefinition = {
     description: "Find the distance between the line and the target point",
     icon: IconLine,
     featureLevel: 50,
-    tags: ["Math"],
+    tags: ["Math", "Geometry"],
     dataInputs: [
         Port.vector2("start", createVector2(0, 0)),
         Port.vector2("end", createVector2(400, 400)),
@@ -25,7 +25,7 @@ export const DistanceToLineNode: NodeDefinition = {
     ],
     settings: [],
     codeBlockType: "expression",
-    ...changeTypeGenerator(portTypesWithTags(["common", "true-vector"], ["array"]), ["start", "end", "target"], []),
+    ...generateOnChangeType(portTypesWithTags(["common", "true-vector"], ["array"]), ["start", "end", "target"], []),
     getData: (portId, node, context) => {
         const start = context.getInputValueVector(node, "start");
         const end = context.getInputValueVector(node, "end");

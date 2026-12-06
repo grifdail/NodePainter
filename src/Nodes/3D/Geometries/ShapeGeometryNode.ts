@@ -11,7 +11,7 @@ const up = new Vector3(0, 1, 0);
 
 export const ShapeGeometryNode: NodeDefinition = {
     id: "3D/Geometry/ShapeGeometry",
-    label: "Shape  Geometry",
+    label: "Shape  Mesh",
     icon: IconCube,
     description: "Create a 3D geometric based on as polygon",
     featureLevel: 101,

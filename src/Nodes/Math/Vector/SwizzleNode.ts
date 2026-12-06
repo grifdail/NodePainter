@@ -2,7 +2,7 @@ import { IconMathXy } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { PortTypeDefinitions, portTypesWithTags } from "../../../Types/PortTypeDefinitions";
 import { createVector2 } from "../../../Types/vectorDataType";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { performSwizzle } from "../../../Utils/math/swizzle/PerformSwizzle";
 import { Constraints } from "../../../Utils/ui/applyConstraints";
@@ -29,7 +29,7 @@ export const SwizzleNode: NodeDefinition = {
     ],
 
     settings: [{ id: "swizzle", type: "string", defaultValue: "xyz", constrains: [Constraints.SwizzleString()] }],
-    ...changeTypeGenerator([...portTypesWithTags(["common", "true-vector"], ["array"]), "vector4", "quaternion"], ["vec"], ["out"]),
+    ...generateOnChangeType([...portTypesWithTags(["common", "true-vector"], ["array"]), "vector4", "quaternion"], ["vec"], ["out"]),
     getData: (portId, node, context) => {
         var a = context.getInputValueVector(node, "vec");
         var vectorLength = PortTypeDefinitions[node.selectedType].vectorLength || 3;

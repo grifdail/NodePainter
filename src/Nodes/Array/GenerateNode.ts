@@ -3,7 +3,7 @@ import { useTree } from "../../Hooks/useTree";
 import { NodeData } from "../../Types/NodeData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 const createIndexNode = ({ id, positionX, positionY }: NodeData): void => {
     setTimeout(() => {
@@ -52,7 +52,7 @@ export const GenerateNode: NodeDefinition = {
             },
         },
     ],
-    ...changeTypeGenerator(portTypesWithTags(["common"], ["array"]), ["value"], [], [], ["array"]),
+    ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), ["value"], [], [], ["array"]),
 
     getData: (portId, node, context) => {
         var count = context.getInputValueNumber(node, "count");

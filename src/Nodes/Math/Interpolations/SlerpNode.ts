@@ -1,7 +1,7 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { createVector2, createVector3, Vector2, Vector3 } from "../../../Types/vectorDataType";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { vectorCrossProduct, vectorDotProduct, vectorLerp, vectorMagnitude, vectorNormalize, vectorScale, vectorSlice } from "../../../Utils/math/vectorUtils";
 
 export const SLerpNode: NodeDefinition = {
@@ -38,7 +38,7 @@ export const SLerpNode: NodeDefinition = {
 
     codeBlockType: "expression",
     settings: [],
-    ...changeTypeGenerator(["vector3", "vector2"], ["from", "to"], ["result"]),
+    ...generateOnChangeType(["vector3", "vector2"], ["from", "to"], ["result"]),
     getData: (portId, node, context) => {
         const t = context.getInputValueNumber(node, "t");
         if (node.selectedType === "vector3") {

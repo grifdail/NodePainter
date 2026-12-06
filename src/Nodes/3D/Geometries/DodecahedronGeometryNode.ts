@@ -7,12 +7,11 @@ import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const DodecahedronGeometryNode: NodeDefinition = {
     id: "3D/Geometry/DodecahedronGeometry",
-    label: " Dodecahedron Geometry",
+    label: " Dodecahedron Mesh",
     description: "The geometry for a regular polyhedron with 20 vertice and 12 face",
     icon: IconTopologyFull,
     tags: [
-        "3D",
-        "Geometry"
+        "3D", "Mesh"
     ],
     dataInputs: [
         Port.number("detail", 0, [Constraints.Integer(), Constraints.Positive()]),

@@ -8,7 +8,7 @@ export const RandomSignNode: NodeDefinition = {
     label: "Random Sign",
     description: "return either -1 or 1",
     icon: IconArrowsShuffle,
-    tags: ["Input"],
+    tags: ["Random"],
     dataInputs: [
         Port.CacheId(),
         Port.Hidden.Version()

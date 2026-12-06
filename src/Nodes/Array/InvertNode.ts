@@ -3,7 +3,7 @@ import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 export const InvertNode: NodeDefinition = {
     id: "Array/Invert",
@@ -15,7 +15,7 @@ export const InvertNode: NodeDefinition = {
     dataOutputs: [Port["array-number"]("reversed")],
     settings: [],
     codeBlockType: "expression",
-    ...changeTypeGenerator(portTypesWithTags(["common", "array"]), ["array"], ["reversed"]),
+    ...generateOnChangeType(portTypesWithTags(["common", "array"]), ["array"], ["reversed"]),
     getData: (portId, node, context) => {
         const start = context.getInputValue(node, "array", node.selectedType) as any[];
         return [...start].reverse();

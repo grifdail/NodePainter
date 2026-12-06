@@ -6,7 +6,7 @@ import { NodeData } from "../../../Types/NodeData";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { createVector2 } from "../../../Types/vectorDataType";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { update3DGroupChildren } from "./LoopNode";
 
 const createIndexNode = ({ id, positionX, positionY }: NodeData): void => {
@@ -63,7 +63,7 @@ export const GridLoopNode: NodeDefinition = {
             },
         },
     ],
-    ...changeTypeGenerator(["drawing2d", "object3d"], ["value"], ["output"]),
+    ...generateOnChangeType(["drawing2d", "object3d"], ["value"], ["output"]),
     getData(portId, node, context) {
         const size = context.getInputValueVector2(node, "size");
 

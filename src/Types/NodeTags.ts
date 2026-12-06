@@ -10,7 +10,7 @@ export type NodeTags = "Math"
     | "State"
     | "3D"
     | "Material"
-    | "Geometry"
+    | "Mesh"
     | "Light"
     | "Misc"
     | "Shader"
@@ -18,7 +18,8 @@ export type NodeTags = "Math"
     | "Random"
     | "Noise"
     | "Dictionary"
-    | "PostProcess";
+    | "PostProcess"
+    | "Geometry";
 
 export const NodeTagPriority: { [key in NodeTags]?: number } = {
     Misc: 100,

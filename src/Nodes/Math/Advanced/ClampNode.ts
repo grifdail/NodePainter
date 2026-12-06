@@ -1,7 +1,7 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { enforceCorrectVectorTypeForNode } from "../../../Utils/graph/execution/enforceCorrectVectorTypeForNode";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 
@@ -38,7 +38,7 @@ export const ClampNode: NodeDefinition = {
     ],
 
     settings: [],
-    ...changeTypeGenerator(portTypesWithTags(["common", "vector"], ["array"]), ["value"], ["result"]),
+    ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["value"], ["result"]),
     getData: (portId, node, context) => {
         if (portId === "result") {
             var value = context.getInputValueVector(node, "value");

@@ -2,7 +2,7 @@ import { IconStatusChange } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortTypeDefinitions, portTypesWithProperty } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 
 export const DetectChangeNode: NodeDefinition = {
@@ -14,7 +14,7 @@ export const DetectChangeNode: NodeDefinition = {
     dataInputs: [Port.bool("in"), Port.Tick(), Port.Reset(), Port.CacheId()],
     dataOutputs: [Port.bool("out")],
     tags: ["State"],
-    ...changeTypeGenerator(portTypesWithProperty("equalityOperator"), ["in"], []),
+    ...generateOnChangeType(portTypesWithProperty("equalityOperator"), ["in"], []),
     settings: [],
     getData(portId, node, context) {
         return readFromCacheWithVersion<[boolean, any]>(context, node, (previous) => {

@@ -8,7 +8,7 @@ import { PortTypeDefinitions, portTypesWithTags } from "../../../Types/PortTypeD
 import { Port } from "../../../Types/PortTypeGenerator";
 import { ResolutionSettingData } from "../../../Types/ResolutionSettingData";
 import { createVector2 } from "../../../Types/vectorDataType";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
 import { computeResolution } from "../../../Utils/graph/execution/computeResolution";
 import { trueMod } from "../../../Utils/math/trueMod";
@@ -61,7 +61,7 @@ export const CellularAutomataNode: NodeDefinition = {
     dataInputs: [Port.bool("defaultValue"), Port.bool("nextValue"), Port.Tick(), Port.Reset(), Port.CacheId()],
     dataOutputs: [Port["array-bool"]("out")],
     tags: ["State", "Misc"],
-    ...changeTypeGenerator(portTypesWithTags(["common"], ["array"]), ["defaultValue", "nextValue"], [], [], ["out"]),
+    ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), ["defaultValue", "nextValue"], [], [], ["out"]),
     settings: [
         SettingGenerator.resolution("resolution", { mode: "static", "width": 10, height: 10 }),
         SettingGenerator.dropdown("side", "loop", { options: ["loop", "defaultValue", "ignore"], }),

@@ -7,12 +7,11 @@ import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const TetrahedronGeometryNode: NodeDefinition = {
     id: "3D/Geometry/TetrahedronGeometry",
-    label: "Tetrahedron Geometry",
+    label: "Tetrahedron Mesh",
     description: "The geometry for a regular polyhedron with 4 faces",
     icon: IconTopologyFull,
     tags: [
-        "3D",
-        "Geometry"
+        "3D", "Mesh"
     ],
     dataInputs: [
         Port.number("detail", 0, [Constraints.Integer(), Constraints.Positive()]),

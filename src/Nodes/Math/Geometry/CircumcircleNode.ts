@@ -10,7 +10,7 @@ export const CircumcircleNode: NodeDefinition = {
     description: "Find the circle that pass through all 3 vertice of the triangle",
     icon: IconLine,
     featureLevel: 50,
-    tags: ["Math"],
+    tags: ["Math", "Geometry"],
     dataInputs: [
         Port.vector2("a", createVector2(0, 0)),
         Port.vector2("b", createVector2(400, 400)),

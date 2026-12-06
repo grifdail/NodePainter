@@ -5,7 +5,7 @@ import { NodeData } from "../../Types/NodeData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 const createIndexNode = ({ id, positionX, positionY, selectedType }: NodeData): void => {
     setTimeout(() => {
@@ -64,7 +64,7 @@ export const FindLastNode: NodeDefinition = {
             },
         },
     ],
-    ...changeTypeGenerator(portTypesWithTags(["common"], ["array"]), [], [], ["array"], []),
+    ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), [], [], ["array"], []),
     getData: (portId, node, context) => {
         const array = context.getInputValue(node, "array", node.dataInputs["array"].type) as any[];
         if (array.length === 0) {

@@ -6,12 +6,11 @@ import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackbo
 
 export const IcosahedronGeometryNode: NodeDefinition = {
     id: "3D/Geometry/IcosahedronGeometry",
-    label: " Icosahedron Geometry",
+    label: " Icosahedron Mesh",
     icon: IconTopologyFull,
     description: "The geometry for a regular polyhedron with 12 vertice and 20 face",
     tags: [
-        "3D",
-        "Geometry"
+        "3D", "Mesh"
     ],
     dataInputs: [
         {

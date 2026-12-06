@@ -2,7 +2,7 @@ import { IconBook } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 export const SetNode: NodeDefinition = {
     id: "Dictionary/Set",
@@ -19,7 +19,7 @@ export const SetNode: NodeDefinition = {
         Port.struct("out")
     ],
     settings: [],
-    ...changeTypeGenerator(portTypesWithTags(["common"]), ["value"], []),
+    ...generateOnChangeType(portTypesWithTags(["common"]), ["value"], []),
     getData(portId, node, context) {
         const struct = context.getInputValue(node, "dictionary", "struct") as Record<string, any> || {}
         const target = context.getInputValueString(node, "key");

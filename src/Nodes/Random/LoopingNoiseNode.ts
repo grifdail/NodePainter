@@ -6,7 +6,7 @@ import { createMultiTypeNodeDefinition } from "../../Utils/graph/definition/crea
 
 export const LoopingNoiseNode: NodeDefinition = createMultiTypeNodeDefinition({
     id: "Random/LoopingNoise",
-    tags: ["Math"],
+    tags: ["Math", "Random"],
     icon: DoubleIconGen(IconGridDots, IconWaveSine),
     description: "return a semi random continous value between 0 and 1, looping around when in the interval [0,1] .",
     settings: []

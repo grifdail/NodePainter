@@ -3,11 +3,11 @@ import { IconGridDots, IconWaveSine } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { createVector2 } from "../../Types/vectorDataType";
-import { changeTypeGenerator } from "../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 export const NoiseNode: NodeDefinition = {
     id: "Random/Noise",
-    tags: ["Math"],
+    tags: ["Math", "Random"],
     icon: DoubleIconGen(IconGridDots, IconWaveSine),
     alias: "Perlin",
     description: "return a semi random continous value between 0 and 1 for points in 2d. ",
@@ -19,7 +19,7 @@ export const NoiseNode: NodeDefinition = {
     dataOutputs: [{ id: "result", type: "number", defaultValue: 0 }],
 
     settings: [],
-    ...changeTypeGenerator(["vector2", "number", "vector3", "vector4"], ["pos", "scale"], []),
+    ...generateOnChangeType(["vector2", "number", "vector3", "vector4"], ["pos", "scale"], []),
     getData: (portId, node, context) => {
         if (portId === "result") {
             var seed = context.getInputValueNumber(node, "time");

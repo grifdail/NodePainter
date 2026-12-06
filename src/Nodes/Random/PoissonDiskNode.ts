@@ -8,7 +8,7 @@ import { vectorSquareDistance } from "../../Utils/math/vectorUtils";
 
 export const PoissonDiskNode: NodeDefinition = {
     id: "Random/PoissonDisk",
-    tags: ["Math", "Vector", "Array"],
+    tags: ["Math", "Vector", "Array", "Random"],
     icon: IconMathFunction,
     description: "Generate an number of 2d points uniformely distributed on the unit square.",
     dataInputs: [

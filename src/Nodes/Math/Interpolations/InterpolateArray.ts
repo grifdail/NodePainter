@@ -4,7 +4,7 @@ import { interpolateArray } from "../../../Types/PathData";
 import { PortType } from "../../../Types/PortType";
 import { PortTypeDefinitions, portTypesWithProperty } from "../../../Types/PortTypeDefinitions";
 import { createVector2 } from "../../../Types/vectorDataType";
-import { changeTypeGenerator } from "../../../Utils/graph/definition/changeTypeGenerator";
+import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 
 export const InterpolateArrayNode: NodeDefinition = {
     id: "Math/Interpolation/Array",
@@ -36,7 +36,7 @@ export const InterpolateArrayNode: NodeDefinition = {
 
     codeBlockType: "expression",
     settings: [],
-    ...changeTypeGenerator(portTypesWithProperty("lerpOperator"), [], ["result"], ["values"]),
+    ...generateOnChangeType(portTypesWithProperty("lerpOperator"), [], ["result"], ["values"]),
     getData: (portId, node, context) => {
         const t = context.getInputValueNumber(node, "t");
         const values = context.getInputValue(node, "values", `array-${node.selectedType}` as PortType) as any[];
