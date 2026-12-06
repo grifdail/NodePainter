@@ -21,7 +21,7 @@ export const UploadModel: NodeDefinition = {
         Port.vector3("position"),
         Port.vector3("dimension", createVector3(1, 1, 1)),
         Port.quaternion("rotation"),
-        Port.CacheId(),
+        Port.cacheId(),
     ],
     dataOutputs: [Port.object3d("out")],
     tags: ["3D"],

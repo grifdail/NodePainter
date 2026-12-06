@@ -14,11 +14,11 @@ export const CustomSimulation: NodeDefinition = {
     tags: [],
     hideInLibrary: true,
     preventSnippet: true,
-    dataInputs: [Port.Tick(), Port.CacheId(), Port.Reset()],
+    dataInputs: [Port.tick(), Port.cacheId(), Port.reset()],
     dataOutputs: [],
     settings: [{ id: "cache", label: "cache per frame", type: "bool", defaultValue: true }],
     getData: (portId, node, context) => {
-        // eslint-disable-next-line react-hooks/rules-of-hooks
+         
         const result = readFromCacheWithVersion<Record<string, any>>(context, node, (previous) => {
             const newItem = execute(node, context, previous)
 

@@ -6,6 +6,7 @@ import { ColorInput } from "../Components/Generics/Inputs/ColorInput";
 import { MaterialInput } from "../Components/Generics/Inputs/MaterialInput";
 import { NumberInput } from "../Components/Generics/Inputs/NumberInput";
 import { QuaternionInput } from "../Components/Generics/Inputs/QuaternionInput";
+import { SliderInputFromConstraint } from "../Components/Generics/Inputs/SliderInput";
 import { TextInput } from "../Components/Generics/Inputs/TextInput";
 import { VectorInput } from "../Components/Generics/Inputs/VectorInput";
 import { createGradientFromPalette } from "../Data/Palettes";
@@ -30,6 +31,9 @@ const BasePortTypeDefinitions: { [key in BasePortType]: PortTypeDefinition } = {
         color: "#29adff",
         icon: IconNumbers,
         inlineInput: NumberInput,
+        alternateInput: {
+            slider: SliderInputFromConstraint
+        },
         smallIcon: IconNumbers,
         createDefaultValue: () => 0,
         convert: {
@@ -275,13 +279,13 @@ const BasePortTypeDefinitions: { [key in BasePortType]: PortTypeDefinition } = {
         },
         vectorLength: 4,
         multiplicationOperator: (a, b) => {
-            var aq = new Quaternion(...a);
-            var bq = new Quaternion(...b);
+            const aq = new Quaternion(...a);
+            const bq = new Quaternion(...b);
             return toQuaternion(aq.multiply(bq));
         },
         lerpOperator: (a, b, t) => {
-            var aq = new Quaternion(...a);
-            var bq = new Quaternion(...b);
+            const aq = new Quaternion(...a);
+            const bq = new Quaternion(...b);
             return toQuaternion(aq.slerp(bq, t));
         },
         equalityOperator: compareVector,
@@ -573,6 +577,7 @@ type PortTypeDefinition = {
     icon: Icon;
     smallIcon?: Icon;
     inlineInput?: InputComponent;
+    alternateInput?: Record<string, InputComponent>;
     createDefaultValue: () => any;
     presetValues: Record<string, any>
     convert: { [key in PortType]?: (value: any) => any };

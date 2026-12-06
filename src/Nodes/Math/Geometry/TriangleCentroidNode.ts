@@ -25,14 +25,14 @@ export const TriangleCentroidNode: NodeDefinition = {
         const a = context.getInputValueVector2(node, "a");
         const b = context.getInputValueVector2(node, "b");
         const c = context.getInputValueVector2(node, "c");
-        var result = TriangleCentroidNode.fn?.(a, b, c) || createVector2();
+        const result = TriangleCentroidNode.fn?.(a, b, c) || createVector2();
 
         return result;
 
     },
     fn: (a: Vector2, b: Vector2, c: Vector2) => {
-        let x = (a[0] + b[0] + c[0]) / 3;
-        let y = (a[1] + b[1] + c[1]) / 3;
+        const x = (a[0] + b[0] + c[0]) / 3;
+        const y = (a[1] + b[1] + c[1]) / 3;
         return createVector2(x, y);
     },
 };

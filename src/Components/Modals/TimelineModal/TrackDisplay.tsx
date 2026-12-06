@@ -30,9 +30,9 @@ export function TrackDisplay({ cursor, name, track, setEditedKeyframe, editedKey
         -1;
 
     const addKeyFrame = useCallback((pos: number) => {
-        var newFrame = createDefaultAnimationKeyframe(track.type);
+        const newFrame = createDefaultAnimationKeyframe(track.type);
         newFrame.pos = pos;
-        var i = sortedIndex(track.keyframes, pos, a => a.pos);
+        const i = sortedIndex(track.keyframes, pos, a => a.pos);
 
         onChangeTrack(name, {
             ...track, keyframes: track.keyframes.toSpliced(i, 0, newFrame)

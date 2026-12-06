@@ -9,9 +9,9 @@ export function convertTypeValue(value: any, from: PortType | "any", to: PortTyp
     return PortTypeDefinitions[to].createDefaultValue();
   }
 
-  var converterFrom = PortTypeDefinitions[from].convert;
+  const converterFrom = PortTypeDefinitions[from].convert;
   if (converterFrom !== undefined) {
-    var fn = converterFrom[to];
+    const fn = converterFrom[to];
     if (fn !== undefined) {
       return fn(value);
     }
@@ -31,7 +31,7 @@ export function canConvertCode(from: PortType, to: PortType): boolean {
   if (from === to || from === "unknown" || to === "unknown" || to === `array-${from}`) {
     return true;
   }
-  var converterFrom = PortTypeDefinitions[from].convert;
+  const converterFrom = PortTypeDefinitions[from].convert;
   if (converterFrom) {
     if (converterFrom[to] !== undefined) {
       return true;
@@ -49,7 +49,7 @@ export function canConvertShader(from: PortType, to: PortType): boolean {
   if (from === to || from === "unknown" || to === "unknown") {
     return true;
   }
-  var converterFrom = PortTypeDefinitions[from].shaderConvert;
+  const converterFrom = PortTypeDefinitions[from].shaderConvert;
   if (converterFrom) {
     return converterFrom[to] !== undefined;
   }
@@ -60,11 +60,11 @@ export function convertShaderType(varName: string, from: PortType, to: PortType)
   if (from === to || from === "unknown" || to === "unknown") {
     return varName;
   }
-  var converterFrom = PortTypeDefinitions[from].shaderConvert;
+  const converterFrom = PortTypeDefinitions[from].shaderConvert;
   if (converterFrom === undefined) {
     return PortTypeDefinitions[to].createDefaultValue();
   }
-  var fn = converterFrom[to];
+  const fn = converterFrom[to];
   if (fn !== undefined) {
     return fn(varName);
   } else {

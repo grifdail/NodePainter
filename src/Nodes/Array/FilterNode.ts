@@ -79,7 +79,7 @@ export const FilterNode: NodeDefinition = {
             context.blackboard[`${node.id}-index`] = i;
             context.blackboard[`${node.id}-value`] = item;
             context.setIterationIndex(i);
-            var isFiltered = context.getInputValueBoolean(node, "evaluate");
+            const isFiltered = context.getInputValueBoolean(node, "evaluate");
             if (isFiltered) {
                 result.push(item);
             }

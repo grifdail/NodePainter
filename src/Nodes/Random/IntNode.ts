@@ -23,15 +23,15 @@ export const IntNode: NodeDefinition = {
             defaultValue: 6,
             constrains: [Constraints.Integer()],
         },
-        Port.CacheId(),
-        Port.Hidden.Version()
+        Port.cacheId(),
+        Port.Hidden.version()
     ],
     dataOutputs: [{ id: "value", type: "number", defaultValue: 0 }],
 
     settings: [],
     getData: (portId, node, context) => {
-        var min = context.getInputValueNumber(node, "min");
-        var max = context.getInputValueNumber(node, "max");
+        const min = context.getInputValueNumber(node, "min");
+        const max = context.getInputValueNumber(node, "max");
         const r = readFromCacheWithVersion(context, node, () => context.RNG.next());
         return Math.floor(r * (max - min) + min);
     },

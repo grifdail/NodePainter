@@ -33,13 +33,13 @@ const StyledDiv = styled.div`
 `;
 
 export const ExportSettingEditor = () => {
-    var exportData = JSON.stringify(
+    const exportData = JSON.stringify(
         usePlayerPref((state) => state.getExportJson()),
         null,
         4
     );
     const [rawField, setRawField] = useState(exportData);
-    var loadJson = usePlayerPref((state) => state.loadJson);
+    const loadJson = usePlayerPref((state) => state.loadJson);
     const [lastValue, clip] = useCopyToClipboard();
 
     const tryLoadJson = useCallback(() => {

@@ -17,7 +17,7 @@ export function WhammyExporter(): CanvasExporter {
     },
     render() {
       tsWhammy.fixImageDataList(frames).then((newFrames) => {
-        var blob = tsWhammy.fromImageArray(newFrames, 1000 / delay) as Blob;
+        const blob = tsWhammy.fromImageArray(newFrames, 1000 / delay) as Blob;
         _onFinished(blob);
       });
     },

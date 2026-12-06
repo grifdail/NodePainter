@@ -12,7 +12,7 @@ export function getPortValue(tree: { nodes: NodeCollection; customNodes: { [key:
     if (def.executeAs) {
         def = getNodeTypeDefinition(tree, def.executeAs);
     }
-    var port = node.dataOutputs[portId];
+    const port = node.dataOutputs[portId];
     if (def.getData) {
         return [def.getData(portId, node, context), port.type];
     }

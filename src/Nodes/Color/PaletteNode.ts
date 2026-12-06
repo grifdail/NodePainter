@@ -60,7 +60,7 @@ export const PaletteNode: NodeDefinition = {
 function refreshPort(newValue: any, node: NodeData) {
 
     const data = newValue as ColorPalette;
-    var tree = useTree.getState();
+    const tree = useTree.getState();
     const newPort = data.map((color, index) => {
         const t: PortDefinition = {
             id: index.toString(),

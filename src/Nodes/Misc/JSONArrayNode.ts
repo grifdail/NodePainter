@@ -34,7 +34,7 @@ export const JSONArrayNode: NodeDefinition = {
                     if (parsed.length === 0) {
                         return null;
                     }
-                    var targetType = node.selectedType;
+                    const targetType = node.selectedType;
                     if (targetType === "number") {
                         if (parsed.some(Number.isNaN)) {
                             return "Content is not all number";
@@ -78,7 +78,7 @@ export const JSONArrayNode: NodeDefinition = {
                     if (parsed.length === 0) {
                         return [];
                     }
-                    var targetType = node.selectedType;
+                    const targetType = node.selectedType;
                     if (targetType === "number") {
                         if (parsed.some(Number.isNaN)) {
                             return "Content is not all number";

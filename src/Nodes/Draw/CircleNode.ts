@@ -35,11 +35,11 @@ export const CircleNode: NodeDefinition = {
     settings: [],
     getData(portId, node, context) {
 
-        var color = context.getInputValueColor(node, "color");
-        var position = context.getInputValueVector(node, "position");
-        var radius = context.getInputValueNumber(node, "radius");
-        var fill = context.getInputValueBoolean(node, "fill");
-        var lineWidth = context.getInputValueNumber(node, "lineWidth");
+        const color = context.getInputValueColor(node, "color");
+        const position = context.getInputValueVector(node, "position");
+        const radius = context.getInputValueNumber(node, "radius");
+        const fill = context.getInputValueBoolean(node, "fill");
+        const lineWidth = context.getInputValueNumber(node, "lineWidth");
         return () => {
             if (fill) {
                 context.target.fill(toP5Color(color, context.p5));

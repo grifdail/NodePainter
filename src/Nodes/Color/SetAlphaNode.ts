@@ -1,8 +1,8 @@
 import { IconColorFilter } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { White } from "../../Utils/math/colorUtils";
-import { Constraints } from "../../Utils/ui/applyConstraints";
 
 export const SetAlphaNode: NodeDefinition = {
     id: "Color/SetAlpha",
@@ -12,7 +12,7 @@ export const SetAlphaNode: NodeDefinition = {
     tags: ["Color"],
     dataInputs: [
         { id: "color", type: "color", defaultValue: White() },
-        { id: "alpha", type: "number", defaultValue: 0, constrains: [Constraints.Clamp01()] },
+        Port.slider("alpha", 1),
     ],
     dataOutputs: [{ id: "out", type: "color", defaultValue: 1 }],
 

@@ -9,7 +9,7 @@ import { useSelection } from "../../Hooks/useSelection";
 import { memo, useCallback } from "react";
 import { SettingDefinition } from "../../Types/SettingDefinition";
 
-var StyledButton = styled(MenuButton)`
+const StyledButton = styled(MenuButton)`
   border: none;
   background: none;
   width: 100%;
@@ -64,7 +64,7 @@ export const NodeMenu = memo(function NodeMenu({ node, def }: { node: NodeData; 
                     </StyledButton>
                 }>
                 {() => {
-                    var contextMenu = def.contextMenu && (typeof def.contextMenu === "function" ? def.contextMenu(node) : def.contextMenu);
+                    const contextMenu = def.contextMenu && (typeof def.contextMenu === "function" ? def.contextMenu(node) : def.contextMenu);
                     return <><MenuItem
                         key="delete"
                         onClick={() => deleteNode(node.id)}>
@@ -88,7 +88,7 @@ export const NodeMenu = memo(function NodeMenu({ node, def }: { node: NodeData; 
                         <MenuItem
                             key="selectInput"
                             onClick={() => {
-                                var child = listChildOfNode(node.id, useTree.getState().nodes);
+                                const child = listChildOfNode(node.id, useTree.getState().nodes);
                                 useSelection.getState().setSelection([...Array.from(child), node.id]);
                             }}>
                             Select with all input nodes

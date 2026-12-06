@@ -10,8 +10,8 @@ import { createPortConnection } from "../../../Utils/graph/modification/createPo
 import { update3DGroupChildren } from "./LoopNode";
 
 const addNewPort = (node: NodeData) => {
-    var type = node.selectedType;
-    var count = validInputPort(node).length + 1;
+    const type = node.selectedType;
+    const count = validInputPort(node).length + 1;
     node.dataInputs[`object-${count}`] = createPortConnection({
         id: `object-${count}`,
         type: type,
@@ -25,7 +25,7 @@ export const StaticNode: NodeDefinition = {
     icon: IconArrowMerge,
     featureLevel: 101,
     description: "Compose an object from multiple object",
-    dataInputs: [Port.drawing2d("object-1"), Port.drawing2d("object-2"), Port.Hidden.CacheId()],
+    dataInputs: [Port.drawing2d("object-1"), Port.drawing2d("object-2"), Port.Hidden.cacheId()],
     dataOutputs: [Port.drawing2d("out")],
     tags: ["Misc"],
     settings: [
@@ -87,9 +87,9 @@ export const StaticNode: NodeDefinition = {
     contextMenu: {
         "Add a port": addNewPort,
         "Remove last port": (node) => {
-            var entries = validInputPort(node);
+            const entries = validInputPort(node);
             if (entries.length > 1) {
-                var key = entries[entries.length - 1];
+                const key = entries[entries.length - 1];
                 delete node.dataInputs[key];
             }
         },

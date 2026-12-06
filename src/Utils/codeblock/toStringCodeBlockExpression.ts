@@ -11,7 +11,7 @@ export const toStringCodeBlockExpression = (expression: CodeBlockParameterField)
       if (expression.expression === null) {
         return expression.constantValue.toString();
       } else {
-        var exp = expression.expression;
+        const exp = expression.expression;
         return CodeBlockExpressionTypes[exp.type].toString(exp);
       }
     case "option":

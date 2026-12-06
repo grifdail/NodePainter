@@ -14,7 +14,7 @@ export const UploadImage: NodeDefinition = {
   settings: [{ id: "image", type: "image-upload" }],
   getData(portId, data, context) {
     if (data.settings.image != null) {
-      var key = `${data.id}-image-cache`;
+      const key = `${data.id}-image-cache`;
       if (!context.blackboard[key]) {
         const img = new ImageData({ url: data.settings.image });
         context.blackboard[key] = img;

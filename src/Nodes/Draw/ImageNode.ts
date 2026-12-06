@@ -38,10 +38,10 @@ export const ImageNode: NodeDefinition = {
 
     ],
     getData(portId, node, context) {
-        var image = context.getInputValueImage(node, "image");
-        var pos = context.getInputValueVector2(node, "pos");
-        var dim = context.getInputValueVector2(node, "dim");
-        var tint = context.getInputValueColor(node, "tint");
+        const image = context.getInputValueImage(node, "image");
+        const pos = context.getInputValueVector2(node, "pos");
+        const dim = context.getInputValueVector2(node, "dim");
+        const tint = context.getInputValueColor(node, "tint");
         const source: SourceData = {
             has: context.getInputValueBoolean(node, "partial"),
             pos: context.getInputValueVector2(node, "sourcePos"),

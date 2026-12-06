@@ -54,9 +54,9 @@ export class BoundingBox {
         return x > this.left && x < this.right && y > this.top && y < this.bottom;
     }
     scale(scale: number) {
-        var w = this.width() * scale * 0.5;
-        var h = this.height() * scale * 0.5;
-        var [x, y] = this.center();
+        const w = this.width() * scale * 0.5;
+        const h = this.height() * scale * 0.5;
+        const [x, y] = this.center();
         return new BoundingBox(y - h, x + w, y + h, x - w);
     }
     static fromPoint(p: Vector2[]) {

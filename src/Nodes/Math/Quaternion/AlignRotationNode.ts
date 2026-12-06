@@ -22,7 +22,7 @@ export const AlignRotationNode: NodeDefinition = {
     const target = context.getInputValueVector3(node, "target");
     const axisNorm = vectorNormalize(axis);
     const targetNorm = vectorNormalize(target);
-    var tq = new Quaternion().setFromUnitVectors(new Vector3(...axisNorm), new Vector3(...targetNorm));
+    const tq = new Quaternion().setFromUnitVectors(new Vector3(...axisNorm), new Vector3(...targetNorm));
     return toQuaternion(tq);
   },
 };

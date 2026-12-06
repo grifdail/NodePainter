@@ -22,9 +22,9 @@ export const FirstPersonControllerNode: NodeDefinition = {
         Port.vector2("startRotation", [0, 0], "Euler angle around vertical and horizontal axis"),
         Port.vector2("cameraSensibility", [1, 1]),
         Port.number("movementSpeed", 1),
-        Port.Tick(),
+        Port.tick(),
         Port.bool("reset", false),
-        Port.CacheId()
+        Port.cacheId()
     ],
     dataOutputs: [Port.vector3("position"), Port.quaternion("rotation")],
     tags: ["State"],
@@ -45,22 +45,22 @@ export const FirstPersonControllerNode: NodeDefinition = {
             }
 
             //Update rotation
-            var newEuler: Vector2 = [
+            const newEuler: Vector2 = [
                 trueMod(previous.euler[0] - cameraInput[0] * cameraSensibility[0] * context.deltaTime, Math.PI * 2),
                 clamp(previous.euler[1] - cameraInput[1] * cameraSensibility[1] * context.deltaTime, -Math.PI / 2, Math.PI / 2),
             ]
 
 
             //Update movement
-            var forward = createVector2(Math.sin(newEuler[0]), Math.cos(newEuler[0]));
-            var right = vector2Perpendicular(forward)
-            var sum =
+            const forward = createVector2(Math.sin(newEuler[0]), Math.cos(newEuler[0]));
+            const right = vector2Perpendicular(forward)
+            const sum =
                 vectorAddition(
                     vectorScale(forward, movementInput[1]),
                     vectorScale(right, movementInput[0])
                 )
 
-            var newPosition = vectorAddition(
+            const newPosition = vectorAddition(
                 previous.position,
                 vectorScale(
                     [sum[0], 0, sum[1]],

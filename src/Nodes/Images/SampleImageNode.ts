@@ -16,8 +16,8 @@ export const SampleImageNode: NodeDefinition = {
     dataInputs: [
         { id: "source", type: "vector2", defaultValue: createVector2(0, 0) },
         { id: "image", type: "image", defaultValue: null },
-        Port.CacheId(),
-        Port.Version()
+        Port.cacheId(),
+        Port.version()
     ],
 
     dataOutputs: [{ id: "out", type: "color", defaultValue: createColor() }],
@@ -29,10 +29,10 @@ export const SampleImageNode: NodeDefinition = {
         SettingGenerator.dropdown("interpolation", "points", { options: ["points", "bilinear"] })
     ],
     getData(portId, node, context) {
-        var pixels = readFromCacheWithVersion<{ width: number, height: number, pixels: number[] }>(context, node, () => {
-            var imgData = context.getInputValueImage(node, "image");
+        const pixels = readFromCacheWithVersion<{ width: number, height: number, pixels: number[] }>(context, node, () => {
+            const imgData = context.getInputValueImage(node, "image");
             if (imgData) {
-                var p5Img = imgData.getPixelData(context.p5) as any;
+                const p5Img = imgData.getPixelData(context.p5) as any;
                 if (p5Img === null) {
                     return undefined
                 }

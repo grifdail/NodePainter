@@ -28,14 +28,14 @@ const StyledStopContainter = styled.div`
 `;
 
 export const EditableGradientPreview = ({ gradient, onChange }: { gradient: Gradient; onChange: (value: any) => void }) => {
-    var [localCopy, setLocalCopy] = useState(structuredClone(gradient));
+    const [localCopy, setLocalCopy] = useState(structuredClone(gradient));
     const bind = useDrag(({ args: [i, item], tap, active, delta: [x, y] }) => {
         if (parent.current) {
-            var rect = parent.current.getBoundingClientRect();
-            var pos = Math.min(1, Math.max(item.pos + x / rect.width, 0));
-            var newItem = { ...localCopy[i], pos: pos };
+            const rect = parent.current.getBoundingClientRect();
+            const pos = Math.min(1, Math.max(item.pos + x / rect.width, 0));
+            const newItem = { ...localCopy[i], pos: pos };
 
-            var newList = [...localCopy.slice(0, i), newItem, ...localCopy.slice(i + 1, localCopy.length)];
+            const newList = [...localCopy.slice(0, i), newItem, ...localCopy.slice(i + 1, localCopy.length)];
 
             newList.sort((a: GradientStop, b: GradientStop) => a.pos - b.pos);
             setLocalCopy(newList);
@@ -47,8 +47,8 @@ export const EditableGradientPreview = ({ gradient, onChange }: { gradient: Grad
 
     function onDoubleClick(event: any) {
         if (parent.current) {
-            var rect = parent.current.getBoundingClientRect();
-            var x = (event.clientX - rect.x) / rect.width;
+            const rect = parent.current.getBoundingClientRect();
+            const x = (event.clientX - rect.x) / rect.width;
 
             const newList: Gradient = [
                 ...(gradient as any),
@@ -68,7 +68,7 @@ export const EditableGradientPreview = ({ gradient, onChange }: { gradient: Grad
 
     var parent = useRef<HTMLDivElement>(null);
 
-    var str = gradient.map((stop) => `${toHex(stop.color, true)} ${Math.floor(stop.pos * 100)}%`).join(",");
+    const str = gradient.map((stop) => `${toHex(stop.color, true)} ${Math.floor(stop.pos * 100)}%`).join(",");
     return (
         <div>
             <GradientDiv

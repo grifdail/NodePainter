@@ -43,11 +43,11 @@ export const EvaluateBezierNode: NodeDefinition = {
   settings: [],
 
   getData: (portId, data, context) => {
-    var t = context.getInputValueNumber(data, "t");
-    var start = context.getInputValueVector(data, "start");
-    var p1 = context.getInputValueVector(data, "cp1");
-    var p2 = context.getInputValueVector(data, "cp2");
-    var end = context.getInputValueVector(data, "end");
+    const t = context.getInputValueNumber(data, "t");
+    const start = context.getInputValueVector(data, "start");
+    const p1 = context.getInputValueVector(data, "cp1");
+    const p2 = context.getInputValueVector(data, "cp2");
+    const end = context.getInputValueVector(data, "end");
     if (portId === "point") {
       return createVector2(context.p5.bezierPoint(start[0], p1[0], p2[0], end[0], t), context.p5.bezierPoint(start[1], p1[1], p2[1], end[1], t));
     }

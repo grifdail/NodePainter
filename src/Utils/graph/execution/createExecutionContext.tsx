@@ -113,15 +113,15 @@ export function createExecutionContext(tree: SketchData, p5: P5CanvasInstance): 
             const inputPorts = nodeData.dataInputs[portId];
             let item: [any, PortType] = [null, "unknown"];
             if (!inputPorts) {
-                var def = context.getNodeDefinition(nodeData.type);
-                var port = def?.dataInputs.find((port) => port.id === portId);
+                const def = context.getNodeDefinition(nodeData.type);
+                const port = def?.dataInputs.find((port) => port.id === portId);
                 if (port) {
                     return port.defaultValue;
                 }
                 return PortTypeDefinitions[outputType].createDefaultValue();
             }
             if (inputPorts.hasConnection) {
-                var oldVisited = context.lastVisitedNode;
+                const oldVisited = context.lastVisitedNode;
                 context.lastVisitedNode = inputPorts.connectedNode as string;
                 item = context.getNodeOutput(inputPorts.connectedNode as string, inputPorts.connectedPort as string);
                 context.lastVisitedNode = oldVisited;
@@ -151,10 +151,10 @@ export function createExecutionContext(tree: SketchData, p5: P5CanvasInstance): 
                 return `${sanitizeForShader(nodeData.id)}_${sanitizeForShader(portId)}`;
             }
             if (inputPorts.hasConnection) {
-                var outPort = getOutputPort(tree, inputPorts.connectedNode as string, inputPorts.connectedPort as string);
+                const outPort = getOutputPort(tree, inputPorts.connectedNode as string, inputPorts.connectedPort as string);
                 return convertShaderType(`${sanitizeForShader(inputPorts.connectedNode)}_${sanitizeForShader(inputPorts.connectedPort)}`, outPort?.type as PortType, inputPorts.type);
             } else {
-                var converter = PortTypeDefinitions[inputPorts.type].convertToShaderValue;
+                const converter = PortTypeDefinitions[inputPorts.type].convertToShaderValue;
                 return converter ? converter(inputPorts.ownValue) : "";
             }
         },
@@ -162,9 +162,9 @@ export function createExecutionContext(tree: SketchData, p5: P5CanvasInstance): 
             return tree.globalSettings[arg0] as T;
         },
         getSetting<T>(node: NodeData, arg0: string) {
-            var def = context.getNodeDefinition(node.type);
-            var settingDef = def?.settings?.find(a => a.id === arg0);
-            var globalKey = settingDef?.globalKey || node.overrideGlobalSetting?.[arg0];
+            const def = context.getNodeDefinition(node.type);
+            const settingDef = def?.settings?.find(a => a.id === arg0);
+            const globalKey = settingDef?.globalKey || node.overrideGlobalSetting?.[arg0];
             if (globalKey) {
                 return context.getGlobalSetting<T>(globalKey);
             } else {
@@ -181,7 +181,7 @@ export function createExecutionContext(tree: SketchData, p5: P5CanvasInstance): 
         },
         findNodeOfType(type) {
             const nodes = tree?.nodes as NodeCollection;
-            for (let key in nodes) {
+            for (const key in nodes) {
                 if (nodes[key].type === type) {
                     return nodes[key];
                 }
@@ -198,7 +198,7 @@ export function createExecutionContext(tree: SketchData, p5: P5CanvasInstance): 
             return getMaterialShaderCode(shader, ports, tree, context);
         },
         getCallId: function (node: NodeData, ...args: any[]): string {
-            var result = `${node.id} - ${context.callCounts[node.id] || 0} - ${args.join(" - ")}`;
+            const result = `${node.id} - ${context.callCounts[node.id] || 0} - ${args.join(" - ")}`;
             context.callCounts[node.id] = (context.callCounts[node.id] || 0) + 1;
             return result;
         },
@@ -214,12 +214,12 @@ export function createExecutionContext(tree: SketchData, p5: P5CanvasInstance): 
             });
         },
         initializeSeed(start) {
-            var s = start.settings.seed?.mode === "static" ? start.settings.seed.seed : Date.now();
+            const s = start.settings.seed?.mode === "static" ? start.settings.seed.seed : Date.now();
             context.RNG = new Rand(s.toString());
         },
         render() {
-            var start = tree.nodes[START_NODE];
-            var result = context.getInputValue(start, "drawing", "drawing2d");
+            const start = tree.nodes[START_NODE];
+            const result = context.getInputValue(start, "drawing", "drawing2d");
 
             if (typeof result === "function") {
                 const sizing = start.settings.scalling;

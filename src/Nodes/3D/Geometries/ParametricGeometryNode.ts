@@ -40,8 +40,8 @@ export const ParametricGeometryNode: NodeDefinition = {
     dataInputs: [
         Port.vector2("dimension", createVector2(10, 10), [Constraints.VecInteger(), Constraints.VecGreaterThan(1)]),
         Port.vector3("value"),
-        Port.CacheId(0),
-        Port.Version()
+        Port.cacheId(0),
+        Port.version()
     ],
     dataOutputs: [Port.mesh("output")],
     tags: ["3D", "Geometry"],
@@ -62,9 +62,9 @@ export const ParametricGeometryNode: NodeDefinition = {
         const geo = readFromCacheWithVersion(context, node, () => {
             const posArray = new Float32Array((dimension[0] + 1) * (dimension[1] + 1) * 3);
             context.pushIterationLevel()
-            for (var x = 0; x <= dimension[0]; x++) {
-                for (var y = 0; y <= dimension[1]; y++) {
-                    var index = x * (dimension[1] + 1) + y;
+            for (let x = 0; x <= dimension[0]; x++) {
+                for (let y = 0; y <= dimension[1]; y++) {
+                    const index = x * (dimension[1] + 1) + y;
                     context.blackboard[`${node.id}-uv`] = createVector2(x / dimension[0], y / dimension[1]);
                     context.blackboard[`${node.id}-index`] = index;
                     context.setIterationIndex(index);

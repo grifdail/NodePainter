@@ -33,7 +33,7 @@ export const CheckerBoardPatternNode: NodeDefinition = {
   getData(portId, node, context) {
     const uv = context.getInputValueVector2(node, "uv");
     const freq = context.getInputValueVector2(node, "freq");
-    var tuv = vectorMultiplication(vectorAddition(uv, [0.5, 0.5]), freq).map((a) => Math.floor(a));
+    const tuv = vectorMultiplication(vectorAddition(uv, [0.5, 0.5]), freq).map((a) => Math.floor(a));
     return (tuv[0] + (tuv[1] % 2)) % 2;
   },
 };

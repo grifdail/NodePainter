@@ -22,7 +22,7 @@ export const ImageDimension: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var image = context.getInputValueImage(node, "image");
+        const image = context.getInputValueImage(node, "image");
         return getImageDimension(image);
     },
 };

@@ -16,11 +16,11 @@ export function PainterFrame({ color, lineWidth, addLine, frame }: { frame: numb
     const [started, setStarted] = useState(false);
 
     const finishLine = useCallback(() => {
-        var base = refItem.current.points;
-        let optimized = toFlatNumberArray(simplify.default(toArrayOfNumberArray(refItem.current.points), 1 / 400, true));
+        const base = refItem.current.points;
+        const optimized = toFlatNumberArray(simplify.default(toArrayOfNumberArray(refItem.current.points), 1 / 400, true));
         console.log(`Optimized ${base.length / 2} point to ${optimized.length / 2} point. That's a ${Math.round((base.length - optimized.length) / base.length * 100)}% optimization`);
         addLine({ color, lineWidth, points: optimized });
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+         
     }, [frame, addLine, color, lineWidth])
 
     const onMouseMove = useCallback((e: MouseEvent<SVGRectElement>) => {
@@ -110,7 +110,7 @@ function toFlatNumberArray(source: [number, number][]): number[] {
 }
 
 function toArrayOfNumberArray(source: number[]): Vector2[] {
-    var res = new Array<Vector2>(source.length / 2)
+    const res = new Array<Vector2>(source.length / 2)
     for (let i = 0; i < source.length; i += 2) {
         res[i / 2] = [source[i], source[i + 1]]
     }

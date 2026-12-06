@@ -31,12 +31,12 @@ export const DistanceToLineNode: NodeDefinition = {
         const end = context.getInputValueVector(node, "end");
         const target = context.getInputValueVector(node, "target");
         const bound = context.getInputValueBoolean(node, "bound");
-        var result = DistanceToLineNode.fn?.(start, end, target, bound) || 0;
+        const result = DistanceToLineNode.fn?.(start, end, target, bound) || 0;
         return result;
 
     },
     fn: <T extends Vector>(start: T, end: T, target: T, bound: boolean) => {
-        var a = vectorClosestPoint(start, end, target, bound);
+        const a = vectorClosestPoint(start, end, target, bound);
         return vectorDistance(a, target);
     },
 };

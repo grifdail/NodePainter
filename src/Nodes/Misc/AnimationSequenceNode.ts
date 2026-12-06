@@ -14,7 +14,7 @@ export const AnimationSequenceNode: NodeDefinition = {
     tags: ["Misc"],
     preventSnippet: false,
     hideInLibrary: false,
-    dataInputs: [Port.Tick(), Port.CacheId(), Port.Reset()],
+    dataInputs: [Port.tick(), Port.cacheId(), Port.reset()],
     dataOutputs: [],
     settings: [
         {
@@ -23,7 +23,7 @@ export const AnimationSequenceNode: NodeDefinition = {
             defaultValue: createDefaultAnimationSequence(),
             onChange(node, newValue, oldValue, definitions) {
                 const data = newValue as AnimationSequenceData;
-                var tree = useTree.getState();
+                const tree = useTree.getState();
                 tree.replaceInputs((t) => t.id === node.id, [...AnimationSequenceNode.dataInputs, ...data.inputVariables, ...data.properties]);
                 tree.replaceOutput((t) => t.id === node.id, data.properties);
             },
@@ -32,13 +32,13 @@ export const AnimationSequenceNode: NodeDefinition = {
     ],
     getData: (portId, node, context) => {
         const [result] = readFromCacheWithVersion<[Record<string, any>, AnimationSequenceRunner]>(context, node, (previous) => {
-            var inputs = context.createFunctionContext(node);
+            const inputs = context.createFunctionContext(node);
             const runner = previous ? previous[1] : createAnimationSequenceRunner(node.settings.animation as AnimationSequenceData, inputs, node);
             const result = runner(inputs, context.deltaTime);
             return [result, runner];
 
         })
-        // eslint-disable-next-line react-hooks/rules-of-hooks
+         
 
 
 

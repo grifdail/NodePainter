@@ -61,7 +61,7 @@ export const IntegrateSmoothDampNode: NodeDefinition = {
         const position = context.getInputValueNumber(node, "position");
         const velocity = context.getInputValueNumber(node, "velocity");
         const deltaTime = context.getInputValueNumber(node, "deltaTime");
-        var r = SmoothDamp(position, target, velocity, smoothTime, maxSpeed, deltaTime)
+        const r = SmoothDamp(position, target, velocity, smoothTime, maxSpeed, deltaTime)
         if (portId === "next-position") {
             return r.output
         } else {

@@ -71,11 +71,11 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
         { drag: { filterTaps: true } }
     );
 
-    var setNodeInputValue = useTree((state) => state.setNodeInputValue);
-    var setNodeSetting = useTree((state) => state.setNodeSetting);
-    var setGlobalSetting = useTree((state) => state.setGlobalSetting);
+    const setNodeInputValue = useTree((state) => state.setNodeInputValue);
+    const setNodeSetting = useTree((state) => state.setNodeSetting);
+    const setGlobalSetting = useTree((state) => state.setGlobalSetting);
 
-    var Icon = definition.icon;
+    const Icon = definition.icon;
 
     const portHeight = NODE_HEADER_HEIGHT + PORT_HEIGHT_WITH_SPACING * (inputCount + outputCount);
     let settingOffset = portHeight;
@@ -199,7 +199,7 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
                     const globalKey = (item.globalKey || node.overrideGlobalSetting?.[item.id]) as string;
                     const value = settingsValue[item.id];
                     const changeMethod = isGlobal ? (value: any) => setGlobalSetting(globalKey, value) : (value: any) => setNodeSetting(node.id, item.id, value);
-                    var n = (
+                    const n = (
                         <SettingControl
                             y={settingOffset}
                             value={value}

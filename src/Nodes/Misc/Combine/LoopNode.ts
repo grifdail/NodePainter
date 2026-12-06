@@ -42,8 +42,8 @@ export const LoopNode: NodeDefinition = {
     dataInputs: [
         { id: "count", type: "number", defaultValue: 10 },
         { id: "value", type: "drawing2d", defaultValue: null },
-        Port.Hidden.CacheId(),
-        Port.Hidden.Version(),
+        Port.Hidden.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {
@@ -102,12 +102,12 @@ export function update3DGroupChildren(context: ExecutionContext, node: NodeData,
         return new Group();
     });
     const oldChildren = Object.fromEntries(model.children.map(a => [a.id, a]));
-    for (let key in newChildren) {
+    for (const key in newChildren) {
         if (!oldChildren[key]) {
             model.add(newChildren[key]);
         }
     }
-    for (let key in oldChildren) {
+    for (const key in oldChildren) {
         if (!newChildren[key]) {
             model.remove(oldChildren[key]);
         }

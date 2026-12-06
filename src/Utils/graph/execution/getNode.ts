@@ -36,7 +36,7 @@ export function findNodesOfTypes(tree: { nodes: NodeCollection }, nodeType: stri
 
 export function getNodeTypeDefinition(tree: { nodes: NodeCollection, customNodes: { [key: string]: NodeDefinition } }, node: string | NodeData) {
     const type = typeof node === "string" ? node : node.type;
-    var result = NodeLibrary[type] || tree.customNodes[type];
+    const result = NodeLibrary[type] || tree.customNodes[type];
     console.assert(result != null, `${type} is not a valid node type.`);
     return result;
 }

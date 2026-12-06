@@ -15,14 +15,14 @@ export const BoolNode: NodeDefinition = {
             type: "number",
             defaultValue: 0.5,
         },
-        Port.CacheId(),
-        Port.Hidden.Version()
+        Port.cacheId(),
+        Port.Hidden.version()
     ],
     dataOutputs: [{ id: "value", type: "bool", defaultValue: 0 }],
 
     settings: [],
     getData: (portId, node, context) => {
-        var probability = context.getInputValueNumber(node, "probability");
+        const probability = context.getInputValueNumber(node, "probability");
         const r = readFromCacheWithVersion(context, node, () => context.RNG.next());
         return r < probability;
     },

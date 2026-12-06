@@ -1,9 +1,9 @@
 import { IconColorFilter } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { clamp01 } from "../../Utils/math/clamp01";
 import { hslToRgb } from "../../Utils/math/colorUtils";
-import { Constraints } from "../../Utils/ui/applyConstraints";
 
 export const HSLNode: NodeDefinition = {
     id: "Color/HSL",
@@ -11,19 +11,21 @@ export const HSLNode: NodeDefinition = {
     icon: IconColorFilter,
     tags: ["Color"],
     dataInputs: [
-        { id: "hue", type: "number", defaultValue: 0, constrains: [Constraints.Mod1()] },
-        { id: "saturation", type: "number", defaultValue: 1, constrains: [Constraints.Clamp01()] },
-        { id: "lightness", type: "number", defaultValue: 1, constrains: [Constraints.Clamp01()] },
-        { id: "alpha", type: "number", defaultValue: 1, constrains: [Constraints.Clamp01()] },
+        Port.slider("hue", 0),
+        Port.slider("saturation", 1),
+        Port.slider("lightness", 1),
+        Port.slider("alpha", 1),
     ],
-    dataOutputs: [{ id: "color", type: "color", defaultValue: 1 }],
+    dataOutputs: [
+        Port.color()
+    ],
 
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {
-        var hue = context.getInputValueNumber(node, "hue");
-        var saturation = context.getInputValueNumber(node, "saturation");
-        var lightness = context.getInputValueNumber(node, "lightness");
+        const hue = context.getInputValueNumber(node, "hue");
+        const saturation = context.getInputValueNumber(node, "saturation");
+        const lightness = context.getInputValueNumber(node, "lightness");
         const alpha = context.getInputValueNumber(node, "alpha");
         return hslToRgb(hue % 1, clamp01(saturation), clamp01(lightness), alpha);
     },

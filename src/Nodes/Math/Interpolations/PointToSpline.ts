@@ -28,7 +28,7 @@ export const PointsToSplineNode: NodeDefinition = {
         const strenght = context.getInputValueNumber(node, "strenght");
 
         const result: Vector2[] = []
-        var count = points.length
+        const count = points.length
         if (count < 2) {
             return []
         }
@@ -41,12 +41,12 @@ export const PointsToSplineNode: NodeDefinition = {
             const prev = i > 0 ? points[i - 1] : (loop ? points[count - 1] : element);
             const next = i < count - 1 ? points[i + 1] : (loop ? points[0] : element);
 
-            var dir = vectorSubstraction(next, prev);
+            const dir = vectorSubstraction(next, prev);
             //var projected = vectorProject(vectorSubstraction(element, prev), dir);
             //var cp1 = vectorAddition(element, vectorScale(vectorSubstraction(prev, projected), strenght));
-            var cp1 = vectorAddition(element, vectorScale(dir, -strenght));
+            const cp1 = vectorAddition(element, vectorScale(dir, -strenght));
             //var cp2 = vectorAddition(element, vectorScale(vectorSubstraction(next, projected), strenght));
-            var cp2 = vectorAddition(element, vectorScale(dir, strenght));
+            const cp2 = vectorAddition(element, vectorScale(dir, strenght));
             result.push([...cp1])
             result.push([...element])
 

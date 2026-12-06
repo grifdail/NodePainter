@@ -3,7 +3,7 @@ import { Input } from "../../StyledComponents/Input";
 import { applyConstraint, ConstrainDeclaration } from "../../../Utils/ui/applyConstraints";
 
 export function TextInput({ onChange, value, disabled = false, constrains }: { onChange: (value: string) => void; value: string; disabled?: boolean; constrains?: ConstrainDeclaration[] }) {
-  var [rawField, setRawField] = useState(value);
+  const [rawField, setRawField] = useState(value);
 
   useEffect(() => {
     setRawField(value && value.toString());

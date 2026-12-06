@@ -24,14 +24,14 @@ export const FreecamControllerNode: NodeDefinition = {
         Port.vector2("startRotation", [0, 0], "Euler angle around vertical and horizontal axis"),
         Port.vector2("cameraSensibility", [1, 1]),
         Port.number("movementSpeed", 1),
-        Port.Tick(),
-        Port.Reset(),
-        Port.CacheId()],
+        Port.tick(),
+        Port.reset(),
+        Port.cacheId()],
     dataOutputs: [Port.vector3("position"), Port.quaternion("rotation")],
     tags: ["State"],
     settings: [],
     getData(portId, node, context) {
-        // eslint-disable-next-line react-hooks/rules-of-hooks
+         
         const result = readFromCacheWithVersion<CameraControllerState>(context, node, (previous) => {
 
             const cameraInput = context.getInputValueVector2(node, "cameraInput");
@@ -48,15 +48,15 @@ export const FreecamControllerNode: NodeDefinition = {
             }
 
             //Update rotation
-            var newEuler: Vector2 = [
+            const newEuler: Vector2 = [
                 trueMod(previous.euler[0] - cameraInput[0] * cameraSensibility[0] * context.deltaTime, Math.PI * 2),
                 clamp(previous.euler[1] - cameraInput[1] * cameraSensibility[1] * context.deltaTime, -Math.PI / 2, Math.PI / 2),
             ]
-            var newQuat = eulerToTQuat([newEuler[1], newEuler[0], 0], "YXZ")
+            const newQuat = eulerToTQuat([newEuler[1], newEuler[0], 0], "YXZ")
 
             //Update movement
-            var forward = new TVector3(movementInput[0], movementInput[1], -movementInput[2]).applyQuaternion(newQuat)
-            var newPosition = vectorAddition(
+            const forward = new TVector3(movementInput[0], movementInput[1], -movementInput[2]).applyQuaternion(newQuat)
+            const newPosition = vectorAddition(
                 previous.position,
                 vectorScale(
                     forward.toArray(),

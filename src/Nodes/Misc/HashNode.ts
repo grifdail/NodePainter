@@ -25,7 +25,7 @@ export const HashNode: NodeDefinition = {
                 label: "Add new input",
                 icon: IconPlus,
                 onClick: function (node: NodeData): void {
-                    var nodeId = node.id;
+                    const nodeId = node.id;
                     useDialog.getState().open({
                         callback: function (button: any, fieldResult: { [key: string]: any } | undefined): void {
                             if (button === "cancel" || fieldResult === undefined) {
@@ -34,7 +34,7 @@ export const HashNode: NodeDefinition = {
 
                             useTree.getState().dangerouselyUpdateNode(nodeId, (node) => {
                                 console.log(Object.keys(node.dataInputs).length)
-                                var key = `input-${Object.keys(node.dataInputs).length + 1}`
+                                const key = `input-${Object.keys(node.dataInputs).length + 1}`
                                 node.dataInputs[key] = createPortConnection({
                                     id: key,
                                     type: fieldResult.type,
@@ -71,7 +71,7 @@ export const HashNode: NodeDefinition = {
     ],
     getData: (portId, node, context) => {
 
-        var inputs = Object.values(node.dataInputs).map(input => convertTypeValue(context.getInputValue(node, input.id, input.type), input.type, "string")).join("-");
+        const inputs = Object.values(node.dataInputs).map(input => convertTypeValue(context.getInputValue(node, input.id, input.type), input.type, "string")).join("-");
         return hashCode(inputs);
     },
 };
@@ -79,7 +79,7 @@ export const HashNode: NodeDefinition = {
 function hashCode(str: string) {
     let hash = 0;
     for (let i = 0, len = str.length; i < len; i++) {
-        let chr = str.charCodeAt(i);
+        const chr = str.charCodeAt(i);
         hash = (hash << 5) - hash + chr;
         hash |= 0; // Convert to 32bit integer
     }

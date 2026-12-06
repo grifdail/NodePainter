@@ -11,7 +11,7 @@ export const PrecomputeImage: NodeDefinition = {
     icon: IconPhoto,
     description: "Render the 'image' port first to an image you can use in the 'execute' port.",
 
-    dataInputs: [Port.drawing2d("drawing"), Port.CacheId()],
+    dataInputs: [Port.drawing2d("drawing"), Port.cacheId()],
     dataOutputs: [
         {
             id: "image",
@@ -32,7 +32,7 @@ export const PrecomputeImage: NodeDefinition = {
             img = new ImageData({ p5Graphics: context.p5.createGraphics(width, height) });
             context.blackboard[keyCache] = img;
         }
-        var oldTarget = context.target;
+        const oldTarget = context.target;
         context.target = img.p5Graphics;
         const drawing = context.getInputValueDrawing(node, "drawing");
         drawing();

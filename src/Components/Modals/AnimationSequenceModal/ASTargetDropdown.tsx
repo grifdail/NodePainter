@@ -23,7 +23,7 @@ export const ASTargetDropdown: React.FC<{
                 }}
                 onChange={(id: any) => {
                     const oldType = block.target.type;
-                    var portDef = animation.properties.find(p => p.id === id);
+                    const portDef = animation.properties.find(p => p.id === id);
                     let newBlock = block;
                     if (portDef) {
                         newBlock = {

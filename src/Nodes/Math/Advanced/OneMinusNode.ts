@@ -25,7 +25,7 @@ export const OneMinusNode: NodeDefinition = {
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {
-        var a = context.getInputValueNumber(node, "input");
+        const a = context.getInputValueNumber(node, "input");
         return 1 - a;
     },
     getShaderCode(node, context) {

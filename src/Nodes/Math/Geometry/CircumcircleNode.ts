@@ -27,17 +27,17 @@ export const CircumcircleNode: NodeDefinition = {
         const a = context.getInputValueVector2(node, "a");
         const b = context.getInputValueVector2(node, "b");
         const c = context.getInputValueVector2(node, "c");
-        var result = CircumcircleNode.fn?.(a, b, c) || { center: createVector2(), radius: 0 };
+        const result = CircumcircleNode.fn?.(a, b, c) || { center: createVector2(), radius: 0 };
 
         return result[portId];
 
     },
     fn: (a: Vector2, b: Vector2, c: Vector2) => {
-        let v1 = vectorSubstraction(c, b) as Vector2;
-        let v2 = vectorSubstraction(a, c) as Vector2;
-        let v3 = vectorSubstraction(b, a) as Vector2;
-        let v4 = vector2Perpendicular(v3);
-        let v = vectorAddition(vectorScale(vectorAddition(vectorScale(v4, (vectorDotProduct(v1, v2) / vectorDotProduct(v4, v2))), v3), 0.5), a);
+        const v1 = vectorSubstraction(c, b) as Vector2;
+        const v2 = vectorSubstraction(a, c) as Vector2;
+        const v3 = vectorSubstraction(b, a) as Vector2;
+        const v4 = vector2Perpendicular(v3);
+        const v = vectorAddition(vectorScale(vectorAddition(vectorScale(v4, (vectorDotProduct(v1, v2) / vectorDotProduct(v4, v2))), v3), 0.5), a);
         return {
             center: v,
             radius: vectorDistance(v, a)

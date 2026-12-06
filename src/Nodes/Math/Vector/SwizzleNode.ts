@@ -31,8 +31,8 @@ export const SwizzleNode: NodeDefinition = {
     settings: [{ id: "swizzle", type: "string", defaultValue: "xyz", constrains: [Constraints.SwizzleString()] }],
     ...generateOnChangeType([...portTypesWithTags(["common", "true-vector"], ["array"]), "vector4", "quaternion"], ["vec"], ["out"]),
     getData: (portId, node, context) => {
-        var a = context.getInputValueVector(node, "vec");
-        var vectorLength = PortTypeDefinitions[node.selectedType].vectorLength || 3;
+        const a = context.getInputValueVector(node, "vec");
+        const vectorLength = PortTypeDefinitions[node.selectedType].vectorLength || 3;
         return performSwizzle(a, node.settings.swizzle, vectorLength);
     },
     getShaderCode(node, context) {

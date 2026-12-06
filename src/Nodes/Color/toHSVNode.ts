@@ -13,7 +13,7 @@ export const ToHSVNode: NodeDefinition = {
     settings: [],
     getData: (portId, node, context) => {
         const color = context.getInputValueColor(node, "color");
-        var hsv = convert.rgb.hsv.raw(color[0] * 255, color[1] * 255, color[2] * 255);
+        const hsv = convert.rgb.hsv.raw(color[0] * 255, color[1] * 255, color[2] * 255);
         if (portId === "hue") {
             return hsv[0] / 360;
         }

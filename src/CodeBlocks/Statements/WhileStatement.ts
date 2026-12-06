@@ -12,7 +12,7 @@ export const WhileStatement: CodeBlockStatementGenerator = {
     }
   },
   create() {
-    var data: CodeBlockStatement = {
+    const data: CodeBlockStatement = {
       type: WhileStatement.id,
       parameters: {
         condition: {

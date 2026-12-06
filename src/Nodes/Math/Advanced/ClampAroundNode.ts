@@ -38,9 +38,9 @@ export const ClampAroundNode: NodeDefinition = {
     settings: [],
     getData: (portId, node, context) => {
         if (portId === "result") {
-            var value = context.getInputValueNumber(node, "value");
-            var target = context.getInputValueNumber(node, "target");
-            var range = context.getInputValueNumber(node, "range");
+            const value = context.getInputValueNumber(node, "value");
+            const target = context.getInputValueNumber(node, "target");
+            const range = context.getInputValueNumber(node, "range");
             return Math.max(Math.min(value, target + range), target - range)
         }
     },

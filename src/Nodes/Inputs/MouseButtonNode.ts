@@ -19,7 +19,7 @@ export const MouseButtonNode: NodeDefinition = {
         },
     ],
     getData: (portId, node, context) => {
-        var button = node.settings.button as string;
+        const button = node.settings.button as string;
         if (!context.p5.mouseIsPressed) {
             return false;
         }

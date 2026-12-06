@@ -15,10 +15,10 @@ export const TrailControllerNode: NodeDefinition = {
 
     dataInputs: [//
         Port.vector2("target"),
-        Port.Reset(),
-        Port.Tick(),
-        Port.Reset(),
-        Port.CacheId()],
+        Port.reset(),
+        Port.tick(),
+        Port.reset(),
+        Port.cacheId()],
     dataOutputs: [Port["array-vector2"]("trail")],
     tags: ["State"],
     settings: [
@@ -26,12 +26,12 @@ export const TrailControllerNode: NodeDefinition = {
     ],
     ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), ["target"], [], [], ["trail"]),
     getData(portId, node, context) {
-        // eslint-disable-next-line react-hooks/rules-of-hooks
+         
         return readFromCacheWithVersion<any[]>(context, node, (current) => {
             current ||= [];
             const target = context.getInputValue(node, "target", node.dataInputs.target.type);
             const count = node.settings.count;
-            var n = [target, ...current]
+            const n = [target, ...current]
             return n.length > count ? n.slice(0, count) : n;
         })
 

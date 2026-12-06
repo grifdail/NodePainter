@@ -7,7 +7,7 @@ import { toStringCodeBlockExpression } from "../../Utils/codeblock/toStringCodeB
 export const IfStatement: CodeBlockStatementGenerator = {
   id: "if",
   execute(block, context) {
-    var result = evaluateCodeBlockExpression(block.parameters.condition, context) as boolean;
+    const result = evaluateCodeBlockExpression(block.parameters.condition, context) as boolean;
     if (result) {
       executeStatementParameter(block.parameters.then, context);
     } else {
@@ -15,7 +15,7 @@ export const IfStatement: CodeBlockStatementGenerator = {
     }
   },
   create() {
-    var data: CodeBlockStatement = {
+    const data: CodeBlockStatement = {
       type: "if",
       parameters: {
         condition: {

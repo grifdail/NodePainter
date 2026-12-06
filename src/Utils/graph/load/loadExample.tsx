@@ -4,7 +4,7 @@ import { useDialog } from "../../../Hooks/useDialog";
 import { closeAllPopup } from "../../../Actions/navigationAction";
 
 export async function loadExample(exampleName: any) {
-    var id = exampleName.split("/");
+    const id = exampleName.split("/");
     if (id.length < 2) {
         useDialog.getState().openError(`${exampleName} is not a valid example to load`, () => {
             window.history.replaceState(null, "", "/");

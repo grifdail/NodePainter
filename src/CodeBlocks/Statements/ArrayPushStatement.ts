@@ -9,8 +9,8 @@ export const ArrayPushStatements: CodeBlockStatementGenerator[] = portTypesWithT
   var self: CodeBlockStatementGenerator = {
     id: `Array/Push/${type}`,
     execute(block, context) {
-      let result = evaluateCodeBlockExpression(block.parameters.value, context);
-      let variableName = evaluateCodeBlockExpression(block.parameters.target, context);
+      const result = evaluateCodeBlockExpression(block.parameters.value, context);
+      const variableName = evaluateCodeBlockExpression(block.parameters.target, context);
       if (context[variableName]) {
         context[variableName].value = [...context[variableName].value, result];
       } else {
@@ -18,7 +18,7 @@ export const ArrayPushStatements: CodeBlockStatementGenerator[] = portTypesWithT
       }
     },
     create() {
-      var data: CodeBlockStatement = {
+      const data: CodeBlockStatement = {
         type: self.id,
         parameters: {
           target: {

@@ -19,9 +19,9 @@ export const GenerateLinearGradientImage: NodeDefinition = {
         Port.gradient("gradient"),
         Port.vector2("start", [0, 0]),
         Port.vector2("end", [1, 0]),
-        Port.Dropdown("position", PositioningMode, PositioningMode.Relative),
-        Port.Hidden.CacheId(),
-        Port.Hidden.Version()
+        Port.dropdown("position", PositioningMode, PositioningMode.Relative),
+        Port.Hidden.cacheId(),
+        Port.Hidden.version()
     ],
     dataOutputs: [{ id: "output", type: "image", defaultValue: null }],
     tags: ["Image", "Color"],

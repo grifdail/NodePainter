@@ -67,7 +67,7 @@ export const Generate4PointGradientImage: NodeDefinition = {
         Port.color("color2", createColor(1, 0, 0)),
         Port.color("color3", createColor(0, 1, 0)),
         Port.color("color4", createColor(0, 0, 1)),
-        Port.Hidden.CacheId()
+        Port.Hidden.cacheId()
     ],
     dataOutputs: [{ id: "output", type: "image", defaultValue: null }],
     tags: ["Image", "Color"],
@@ -75,11 +75,11 @@ export const Generate4PointGradientImage: NodeDefinition = {
         SettingGenerator.resolution("resolution", { mode: "original" })
     ],
     getData(portId, node, context) {
-        var resolution = computeResolution(context, context.getSetting(node, "resolution"));
-        var color1 = context.getInputValueColor(node, "color1");
-        var color2 = context.getInputValueColor(node, "color2");
-        var color3 = context.getInputValueColor(node, "color3");
-        var color4 = context.getInputValueColor(node, "color4");
+        const resolution = computeResolution(context, context.getSetting(node, "resolution"));
+        const color1 = context.getInputValueColor(node, "color1");
+        const color2 = context.getInputValueColor(node, "color2");
+        const color3 = context.getInputValueColor(node, "color3");
+        const color4 = context.getInputValueColor(node, "color4");
 
         const data = readFromCacheWithVersion<[ImageData, Shader]>(context, node, (previous) => {
             const img = new ImageData({ p5Graphics: context.p5.createGraphics(resolution[0], resolution[1], context.p5.WEBGL) })

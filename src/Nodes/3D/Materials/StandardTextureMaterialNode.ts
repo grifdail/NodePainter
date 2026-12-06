@@ -24,8 +24,8 @@ export const StandardTextureMaterialNode: NodeDefinition = {
         Port.number("metalness", 0.5),
         Port.image("metalnessTexture"),
         Port.image("normalTexture"),
-        Port.CacheId(),
-        Port.Hidden.Version(),
+        Port.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {
@@ -91,7 +91,7 @@ export const StandardTextureMaterialNode: NodeDefinition = {
 };
 
 function setMaterial<T extends Material>(mat: T, props: keyof T, value: Texture | null) {
-    var old = mat[props];
+    const old = mat[props];
     if (old !== value) {
         mat[props] = value as any;
         mat.needsUpdate = true;

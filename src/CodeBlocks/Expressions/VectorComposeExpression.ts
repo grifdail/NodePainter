@@ -17,7 +17,7 @@ export const VectorComposeExpression: CodeBlockExpressionGenerator = {
       constantValue: 0,
       expression: null,
     });
-    var parameters: CodeBlockStatement["parameters"] = {};
+    const parameters: CodeBlockStatement["parameters"] = {};
     const vec = PortTypeDefinitions[type].vectorLength as number;
     for (let index = 0; index < vec; index++) {
       parameters[index.toString()] = createParameters(type === "color" ? "rgba"[index] : "xyzw"[index]);
@@ -31,7 +31,7 @@ export const VectorComposeExpression: CodeBlockExpressionGenerator = {
     return type === "vector2" || type === "vector3" || type === "color" || type === "vector4";
   },
   evaluate: function (statement: CodeBlockStatement, state: FunctionContext) {
-    var array: number[] = [];
+    const array: number[] = [];
     for (let index = 0; index < 4; index++) {
       if (statement.parameters[index.toString()]) {
         array.push(evaluateCodeBlockExpression(statement.parameters[index.toString()], state) as number);
@@ -41,7 +41,7 @@ export const VectorComposeExpression: CodeBlockExpressionGenerator = {
     return array;
   },
   toString(statement) {
-    var array: string[] = [];
+    const array: string[] = [];
     for (let index = 0; index < 4; index++) {
       if (statement.parameters[index.toString()]) {
         array.push(toStringCodeBlockExpression(statement.parameters[index.toString()]));

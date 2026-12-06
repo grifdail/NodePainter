@@ -28,7 +28,7 @@ export const InterpolateNode: NodeDefinition = {
                 label: "Add new input",
                 icon: IconPlus,
                 onClick: function (node: NodeData): void {
-                    var nodeId = node.id;
+                    const nodeId = node.id;
                     useDialog.getState().open({
                         callback: function (button: any, fieldResult: { [key: string]: any } | undefined): void {
                             if (button === "cancel" || fieldResult === undefined) {
@@ -82,7 +82,7 @@ export const InterpolateNode: NodeDefinition = {
     ],
     getData: (portId, node, context) => {
         const text = node.settings.text as string;
-        var inputs = Object.values(node.dataInputs);
+        const inputs = Object.values(node.dataInputs);
         return inputs.reduce((text, input) => text.replaceAll(`$${input.id}`, convertTypeValue(context.getInputValue(node, input.id, input.type), input.type, "string")), text);
     },
 };

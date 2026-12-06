@@ -15,24 +15,26 @@ export const BezierEasingNode: NodeDefinition = {
         Port.vector2("cp1", createVector2(0.3, 0), [Constraints.VectorComponentConstrain([[Constraints.Clamp01()], []])]),
         Port.vector2("cp2", createVector2(0.7, 1), [Constraints.VectorComponentConstrain([[Constraints.Clamp01()], []])])
     ],
-    dataOutputs: [{ id: "result", type: "number", defaultValue: 0 }],
+    dataOutputs: [
+        Port.number("result")
+    ],
 
     settings: [
         {
             type: "curve-preview", id: "preview", requirePort: ["cp1", "cp2"], height: 100, getValue(t, node) {
-                var cp1 = node.dataInputs.cp1.ownValue as Vector2;
-                var cp2 = node.dataInputs.cp2.ownValue as Vector2;
-                var easing = bezier(cp1[0], cp1[1], cp2[0], cp2[1]);
+                const cp1 = node.dataInputs.cp1.ownValue as Vector2;
+                const cp2 = node.dataInputs.cp2.ownValue as Vector2;
+                const easing = bezier(cp1[0], cp1[1], cp2[0], cp2[1]);
                 return easing(t);
             }
         }
     ],
 
     getData: (portId, node, context) => {
-        var input = context.getInputValueNumber(node, "input");
-        var cp1 = context.getInputValueVector2(node, "cp1");
-        var cp2 = context.getInputValueVector2(node, "cp2");
-        var easing = bezier(cp1[0], cp1[1], cp2[0], cp2[1]);
+        const input = context.getInputValueNumber(node, "input");
+        const cp1 = context.getInputValueVector2(node, "cp1");
+        const cp2 = context.getInputValueVector2(node, "cp2");
+        const easing = bezier(cp1[0], cp1[1], cp2[0], cp2[1]);
         return easing(input);
     },
 };

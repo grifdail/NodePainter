@@ -96,8 +96,8 @@ export function Graph() {
 
 function useMousePositionSpring(xyz: SpringValue<number[]>, mousePositionApi: SpringRef<{ mousePosition: [number, number] }>) {
     useEffect(() => {
-        var cb = (e: PointerEvent) => {
-            var now = xyz.get();
+        const cb = (e: PointerEvent) => {
+            const now = xyz.get();
             mousePositionApi.start({ mousePosition: [e.clientX * now[2] + now[0], e.clientY * now[2] + now[1]] });
         };
         window.addEventListener("pointermove", cb);
@@ -125,11 +125,11 @@ function usePortPosition(nodes: NodeData[], nodePositionSpring: { xy: SpringValu
 
             return Object.fromEntries(
                 nodes.map((node, i) => {
-                    var xy = nodePositionSpring[i].xy;
+                    const xy = nodePositionSpring[i].xy;
                     const p: Record<string, any> = { "self-in": xy.to((x, y) => [x + NODE_WIDTH * 0.5, y + NODE_HEADER_HEIGHT * 0.5]) }
                     let top_height = 0
                     for (const portId in node.dataOutputs) {
-                        let height = top_height;
+                        const height = top_height;
                         if (isPortVisible(node.dataOutputs[portId])) {
                             p[`${portId}-out`] = xy.to((x, y) => [x + NODE_WIDTH, y + NODE_HEADER_HEIGHT - EDGE_LINE_WIDTH * 0.5 + PORT_HEIGHT_WITH_SPACING * 0.5 + PORT_HEIGHT_WITH_SPACING * height])
                             top_height++
@@ -138,7 +138,7 @@ function usePortPosition(nodes: NodeData[], nodePositionSpring: { xy: SpringValu
                         }
                     }
                     for (const portId in node.dataInputs) {
-                        let height = top_height;
+                        const height = top_height;
                         if (isPortVisible(node.dataInputs[portId])) {
                             p[`${portId}-in`] = xy.to((x, y) => [x, y + NODE_HEADER_HEIGHT - EDGE_LINE_WIDTH * 0.5 + PORT_HEIGHT_WITH_SPACING * 0.5 + PORT_HEIGHT_WITH_SPACING * height])
                             top_height++
@@ -215,7 +215,7 @@ function useMoveNode(displayedNode: NodeData[], tree: TreeStore, nodePositionSpr
 function useNodeTap(onClickNodeEdgeCreation: (node: NodeData) => void) {
     return useCallback(
         function onTapNode(node: NodeData, e: MouseEvent<Element>): void {
-            var selection = useSelection.getState();
+            const selection = useSelection.getState();
             if (selection.isInSelectionMode || e.ctrlKey) {
                 selection.toggleNode(node.id);
             } else {

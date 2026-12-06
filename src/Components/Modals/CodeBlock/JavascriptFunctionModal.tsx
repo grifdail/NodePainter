@@ -89,8 +89,8 @@ const CodeEditor = ({ state }: { state: JavascriptFunctionModalStore }) => {
         if (!monacoRegistered) {
             monaco?.languages.registerCompletionItemProvider("javascript", {
                 provideCompletionItems: function (model, position) {
-                    var word = model.getWordUntilPosition(position);
-                    var range = {
+                    const word = model.getWordUntilPosition(position);
+                    const range = {
                         startLineNumber: position.lineNumber,
                         endLineNumber: position.lineNumber,
                         startColumn: word.startColumn,
@@ -112,7 +112,7 @@ const CodeEditor = ({ state }: { state: JavascriptFunctionModalStore }) => {
 
 
     function onChange() {
-        var newValue = editorRef.current?.getValue();
+        const newValue = editorRef.current?.getValue();
         if (newValue !== undefined && newValue !== code) {
 
             state.setCode(newValue)

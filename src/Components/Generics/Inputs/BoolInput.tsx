@@ -8,7 +8,6 @@ const BoolDiv = styled.div`
   justify-content: end;
   align-items: center;
   cursor: pointer;
-  height: 37px;
 
   background: ${InputBackgroundColor};
   border-radius: 24px;

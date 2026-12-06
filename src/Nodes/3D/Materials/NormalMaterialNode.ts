@@ -17,8 +17,8 @@ export const NormalMaterialNode: NodeDefinition = {
         "Material"
     ],
     dataInputs: [
-        Port.Hidden.CacheId(0),
-        Port.Hidden.Version(),],
+        Port.Hidden.cacheId(0),
+        Port.Hidden.version(),],
     dataOutputs: [
         {
             id: "out",

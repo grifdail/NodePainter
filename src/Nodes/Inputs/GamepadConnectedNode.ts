@@ -22,7 +22,7 @@ export const GamepadConnectedNode: NodeDefinition = {
             return false;
         }
 
-        var gamepadTarget = Math.floor(context.getInputValueNumber(node, "gamepad"));
+        const gamepadTarget = Math.floor(context.getInputValueNumber(node, "gamepad"));
         return gamepadTarget === 0 ? gamepads.length >= 1 : gamepads.length >= gamepadTarget
     },
 };

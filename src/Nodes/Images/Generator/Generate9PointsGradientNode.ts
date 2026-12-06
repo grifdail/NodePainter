@@ -69,7 +69,7 @@ export const Generate9PointGradientImage: NodeDefinition = {
     dataInputs: [
         Port["array-color"]("colors"),
 
-        Port.Hidden.CacheId()
+        Port.Hidden.cacheId()
     ],
     dataOutputs: [{ id: "output", type: "image", defaultValue: null }],
     tags: ["Image", "Color"],
@@ -77,8 +77,8 @@ export const Generate9PointGradientImage: NodeDefinition = {
         SettingGenerator.resolution("resolution", { mode: "original" })
     ],
     getData(portId, node, context) {
-        var resolution = computeResolution(context, context.getSetting(node, "resolution"));
-        var colors = context.getInputValueVectorArray(node, "colors");
+        const resolution = computeResolution(context, context.getSetting(node, "resolution"));
+        const colors = context.getInputValueVectorArray(node, "colors");
 
         const data = readFromCacheWithVersion<[ImageData, Shader]>(context, node, (previous) => {
             const img = new ImageData({ p5Graphics: context.p5.createGraphics(resolution[0], resolution[1], context.p5.WEBGL) })
@@ -94,7 +94,7 @@ export const Generate9PointGradientImage: NodeDefinition = {
         if (!colors.length) {
             throw new Error("Color array is empty")
         }
-        for (var i = 0; i < 9; i++) {
+        for (let i = 0; i < 9; i++) {
             shader.setUniform(`color${i + 1}`, colors[i % colors.length]);
         }
 

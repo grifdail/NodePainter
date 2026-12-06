@@ -61,13 +61,13 @@ export const GradientSetting: SettingComponent<GradientSettingDefinition> = {
             onChange([...list.slice(0, i), { ...list[i], color }, ...list.slice(i + 1, list.length)]);
         }
         function onChangePosition(i: number, pos: any): void {
-            var newList = [...list.slice(0, i), { ...list[i], pos: Math.min(1, Math.max(pos, 0)) }, ...list.slice(i + 1, list.length)];
+            const newList = [...list.slice(0, i), { ...list[i], pos: Math.min(1, Math.max(pos, 0)) }, ...list.slice(i + 1, list.length)];
             newList.sort((a: GradientStop, b: GradientStop) => a.pos - b.pos);
             onChange(newList);
         }
 
         function addNewColor(): void {
-            var newList = [...list, { pos: 1, color: createColor() }];
+            const newList = [...list, { pos: 1, color: createColor() }];
             newList.sort((a: GradientStop, b: GradientStop) => a.pos - b.pos);
             onChange(newList);
         }
@@ -93,7 +93,7 @@ export const GradientSetting: SettingComponent<GradientSettingDefinition> = {
         const paletteSorted = groupPaletteBySize(ownPalettes);
 
         function saveGradient() {
-            var name = window.prompt("What to name your palette ?", "palette");
+            const name = window.prompt("What to name your palette ?", "palette");
             if (name !== null || name !== "") {
                 saveGradientToStore(name as string, value);
             }
@@ -107,7 +107,7 @@ export const GradientSetting: SettingComponent<GradientSettingDefinition> = {
         }
 
         function makeLoop() {
-            var newList = [...list, { color: list[0].color, pos: 1 }];
+            const newList = [...list, { color: list[0].color, pos: 1 }];
             onChange(newList.map((stop, i) => ({ pos: i / (newList.length - 1), color: stop.color })));
         }
 

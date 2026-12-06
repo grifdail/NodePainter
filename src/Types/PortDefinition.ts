@@ -10,4 +10,5 @@ export type PortDefinition = {
     tooltip?: string;
     hidden?: boolean,
     options?: Record<string, any>
+    alternateInput?: string
 };

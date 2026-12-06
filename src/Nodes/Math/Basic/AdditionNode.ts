@@ -36,8 +36,8 @@ export const AdditionNode: NodeDefinition = {
     settings: [],
     ...generateOnChangeType(portTypesWithProperty("additionOperator"), ["a", "b"], ["out"]),
     getData: (portId, node, context) => {
-        var a = context.getInputValue(node, "a", node.selectedType);
-        var b = context.getInputValue(node, "b", node.selectedType);
+        const a = context.getInputValue(node, "a", node.selectedType);
+        const b = context.getInputValue(node, "b", node.selectedType);
         const operator = PortTypeDefinitions[node.selectedType].additionOperator;
         return operator ? operator(a, b) : PortTypeDefinitions[node.selectedType].createDefaultValue();
     },

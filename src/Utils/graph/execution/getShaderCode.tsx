@@ -48,7 +48,7 @@ export function buildRequirement(flattenNode: any, tree: SketchData) {
                     while (type?.executeAs != null) {
                         type = getNodeTypeDefinition(tree, type.executeAs);
                     }
-                    var requirement = type?.shaderRequirement;
+                    const requirement = type?.shaderRequirement;
                     if (requirement === undefined || requirement === null) {
                         return [];
                     }

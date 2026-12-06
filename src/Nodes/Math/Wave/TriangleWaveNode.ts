@@ -1,7 +1,7 @@
 import { IconWaveSine } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
-import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const TriangleWaveNode: NodeDefinition = {
     id: "Math/Wave/TriangleWave",
@@ -10,43 +10,22 @@ export const TriangleWaveNode: NodeDefinition = {
     featureLevel: 5,
     description: "Return the value of the triangle wave with a phase, frequency and amplitude. Easier than using Cos",
     dataInputs: [
-        {
-            id: "time",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "phase",
-            type: "number",
-            defaultValue: 0,
-            constrains: [Constraints.Clamp01()],
-        },
-        {
-            id: "frequency",
-            type: "number",
-            defaultValue: 1,
-        },
-        {
-            id: "amplitude",
-            type: "number",
-            defaultValue: 1,
-        },
+        Port.number("time"),
+        Port.slider("phase", 0),
+        Port.number("frequency"),
+        Port.number("amplitude")
     ],
     dataOutputs: [
-        {
-            id: "output",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("output"),
     ],
 
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {
-        var time = context.getInputValueNumber(node, "time");
-        var phase = context.getInputValueNumber(node, "phase");
-        var frequency = context.getInputValueNumber(node, "frequency");
-        var amplitude = context.getInputValueNumber(node, "amplitude");
+        const time = context.getInputValueNumber(node, "time");
+        const phase = context.getInputValueNumber(node, "phase");
+        const frequency = context.getInputValueNumber(node, "frequency");
+        const amplitude = context.getInputValueNumber(node, "amplitude");
         return Math.abs(((time * frequency + phase) % 1) - 0.5) * 2 * amplitude;
     },
     getShaderCode(node, context) {

@@ -36,8 +36,8 @@ export const DecomposeNode: NodeDefinition = {
     settings: [],
     availableTypes: portTypesWithProperty("componentNames"),
     onChangeType(node, type) {
-        var count = { vector2: 2, vector3: 3, vector4: 4, color: 4 }[type as string] as number;
-        for (var i = 0; i < 4; i++) {
+        const count = { vector2: 2, vector3: 3, vector4: 4, color: 4 }[type as string] as number;
+        for (let i = 0; i < 4; i++) {
             if (i >= count) {
                 if (node.dataOutputs[i.toString()] !== undefined) {
                     delete node.dataOutputs[i.toString()];
@@ -53,7 +53,7 @@ export const DecomposeNode: NodeDefinition = {
                     };
                     node.dataOutputs[i.toString()] = port;
                 }
-                var source = PortTypeDefinitions[type].componentNames || [];
+                const source = PortTypeDefinitions[type].componentNames || [];
                 port.label = source[i];
             }
         }
@@ -66,7 +66,7 @@ export const DecomposeNode: NodeDefinition = {
     },
 
     getData: (portId, node, context) => {
-        var vec = context.getInputValueVector(node, "vec");
+        const vec = context.getInputValueVector(node, "vec");
         if (portId === "0") {
             return vec[0];
         }

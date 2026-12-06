@@ -27,6 +27,7 @@ export const LerpNode: NodeDefinition = {
             id: "t",
             type: "number",
             defaultValue: 0.5,
+            alternateInput: "slider",
         },
     ],
     dataOutputs: [

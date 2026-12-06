@@ -35,16 +35,16 @@ export const ConicGradientCircleNode: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var gradient = context.getInputValueGradient(node, "gradient");
-        var radius = context.getInputValueNumber(node, "radius");
-        var angle = context.getInputValueNumber(node, "angle");
-        var center = context.getInputValueVector(node, "center");
+        const gradient = context.getInputValueGradient(node, "gradient");
+        const radius = context.getInputValueNumber(node, "radius");
+        const angle = context.getInputValueNumber(node, "angle");
+        const center = context.getInputValueVector(node, "center");
         return () => {
             context.target.noFill();
             context.target.noStroke();
             const ctx = context.target.drawingContext as CanvasRenderingContext2D;
 
-            var ctxGrad = ctx.createConicGradient(angle, center[0], center[1]);
+            const ctxGrad = ctx.createConicGradient(angle, center[0], center[1]);
             gradient.forEach((stop) => {
                 ctxGrad.addColorStop(stop.pos, toHex(stop.color));
             });

@@ -37,7 +37,7 @@ export function validateHex(hex: string) {
     return /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})?$/i.test(hex);
 }
 function componentToHex(c: number) {
-    var hex = Math.floor(c * 255).toString(16);
+    const hex = Math.floor(c * 255).toString(16);
     return hex.length === 1 ? "0" + hex : hex;
 }
 
@@ -50,7 +50,7 @@ export function invertColor(hex: string, bw: boolean): string {
         hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
     }
 
-    var r = parseInt(hex.slice(0, 2), 16),
+    const r = parseInt(hex.slice(0, 2), 16),
         g = parseInt(hex.slice(2, 4), 16),
         b = parseInt(hex.slice(4, 6), 16);
     if (bw) {
@@ -66,7 +66,7 @@ export function invertColor(hex: string, bw: boolean): string {
 }
 function padZero(str: string) {
     const len = 2;
-    var zeros = new Array(len).join("0");
+    const zeros = new Array(len).join("0");
     return (zeros + str).slice(-len);
 }
 export function hslToRgb(h: number, s: number, l: number, alpha: number = 1) {
@@ -84,8 +84,8 @@ export function hslToRgb(h: number, s: number, l: number, alpha: number = 1) {
     if (s === 0) {
         r = g = b = l; // achromatic
     } else {
-        var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-        var p = 2 * l - q;
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
 
         r = hue2rgb(p, q, h + 1 / 3);
         g = hue2rgb(p, q, h);

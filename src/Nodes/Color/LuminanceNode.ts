@@ -18,11 +18,11 @@ export const Luminance: NodeDefinition = {
 };
 
 function luminance(color: Color) {
-    var rgb = color.slice(0, 3);
-    var lum = [];
+    const rgb = color.slice(0, 3);
+    const lum = [];
 
-    for (var i = 0; i < rgb.length; i++) {
-        var chan = rgb[i];
+    for (let i = 0; i < rgb.length; i++) {
+        const chan = rgb[i];
         lum[i] = (chan <= 0.03928) ? chan / 12.92 : Math.pow(((chan + 0.055) / 1.055), 2.4);
     }
 

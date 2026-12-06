@@ -116,8 +116,8 @@ export const usePlayerPref = create<PlayerPrefStore>()(
                     set((state) => ({ hasSeenIntroPopup: true }));
                 },
                 getExportJson() {
-                    var s = get();
-                    var r: PlayerPrefExport = getExportJson(s, PLAYER_PREF_VERSION);
+                    const s = get();
+                    const r: PlayerPrefExport = getExportJson(s, PLAYER_PREF_VERSION);
                     return r;
                 },
                 loadJson(saveData) {

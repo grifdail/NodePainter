@@ -42,9 +42,9 @@ export const ScaleAddNode: NodeDefinition = {
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["value", "added"], ["out"]),
     getData: (portId, node, context) => {
-        var value = context.getInputValueVector(node, "value");
-        var scale = context.getInputValueNumber(node, "scale");
-        var added = context.getInputValueVector(node, "added");
+        const value = context.getInputValueVector(node, "value");
+        const scale = context.getInputValueNumber(node, "scale");
+        const added = context.getInputValueVector(node, "added");
         return enforceCorrectVectorTypeForNode(node, vectorAddition(vectorScale(value, scale), added));
     },
     getShaderCode(node, context) {

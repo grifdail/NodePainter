@@ -10,8 +10,8 @@ export const RandomSignNode: NodeDefinition = {
     icon: IconArrowsShuffle,
     tags: ["Random"],
     dataInputs: [
-        Port.CacheId(),
-        Port.Hidden.Version()
+        Port.cacheId(),
+        Port.Hidden.version()
     ],
     dataOutputs: [{ id: "sign", type: "number", defaultValue: 1 }],
 

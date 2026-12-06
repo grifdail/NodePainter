@@ -6,7 +6,7 @@ import { PortTypeDefinitions, portTypesWithTags } from "../../Types/PortTypeDefi
 import { convertTypeValue } from "../../Utils/graph/execution/convertTypeValue";
 
 const addNewPort = (node: NodeData) => {
-    var count = Object.entries(node.dataOutputs).length;
+    const count = Object.entries(node.dataOutputs).length;
     node.dataOutputs[`value-${count}`] = {
         id: `value-${count}`,
         type: node.selectedType,
@@ -52,7 +52,7 @@ export const ReadNode: NodeDefinition = {
         });
     },
     getData: (portId, node, context) => {
-        var id = parseInt(portId.replace("value-", ""));
+        const id = parseInt(portId.replace("value-", ""));
         if (!Number.isNaN(id)) {
             const nType = `array-${node.selectedType}` as PortType;
             const v = context.getInputValue<any[]>(node, "array", nType);
@@ -72,9 +72,9 @@ export const ReadNode: NodeDefinition = {
     contextMenu: {
         "Add a port": addNewPort,
         "Remove last port": (node) => {
-            var entries = Object.entries(node.dataOutputs);
+            const entries = Object.entries(node.dataOutputs);
             if (entries.length > 1) {
-                var [key] = entries[entries.length - 1];
+                const [key] = entries[entries.length - 1];
                 delete node.dataOutputs[key];
             }
         },

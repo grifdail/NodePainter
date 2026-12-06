@@ -13,6 +13,7 @@ export function createPortConnection(def: PortDefinition): PortConnection {
         constrains: def.constrains,
         tooltip: def.tooltip,
         hidden: def.hidden,
-        options: def.options
+        options: def.options,
+        altenateInput: def.alternateInput,
     };
 }

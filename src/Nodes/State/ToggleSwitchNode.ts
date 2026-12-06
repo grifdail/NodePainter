@@ -9,7 +9,7 @@ export const ToggleSwitchNode: NodeDefinition = {
     icon: IconCircuitSwitchOpen,
     description: "Toggle between true and false when its inputs are true",
 
-    dataInputs: [Port.bool("on"), Port.bool("off"), Port.Tick(), Port.Reset(), Port.CacheId()],
+    dataInputs: [Port.bool("on"), Port.bool("off"), Port.tick(), Port.reset(), Port.cacheId()],
     dataOutputs: [Port.bool("out")],
     tags: ["State"],
     settings: [],
@@ -17,7 +17,7 @@ export const ToggleSwitchNode: NodeDefinition = {
         return readFromCacheWithVersion<boolean>(context, node, (previous) => {
             const on = context.getInputValueBoolean(node, "on");
             const off = context.getInputValueBoolean(node, "off");
-            // eslint-disable-next-line react-hooks/rules-of-hooks
+             
 
             if (off || previous === undefined) {
                 return false;

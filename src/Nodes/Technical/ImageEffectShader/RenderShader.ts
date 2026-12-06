@@ -14,7 +14,7 @@ export const RenderShader: NodeDefinition = {
     hideInLibrary: true,
     icon: IconPhoto,
     description: "Render a shader to an image an image",
-    dataInputs: [Port.CacheId()],
+    dataInputs: [Port.cacheId()],
     dataOutputs: [{ id: "image", type: "image", defaultValue: null }],
     tags: ["Shader"],
 

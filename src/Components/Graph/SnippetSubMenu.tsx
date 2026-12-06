@@ -77,7 +77,7 @@ export function SnippetSubMenu({ worldPosition }: { worldPosition: [number, numb
 }
 
 export const cutSelection = () => {
-    var result = copySelection();
+    const result = copySelection();
     if (!result) {
         return;
     }
@@ -92,23 +92,23 @@ function saveSelectionAsSnippet(): void {
 }
 
 export const copySelection = () => {
-    var selection = useSelection.getState().nodes;
+    const selection = useSelection.getState().nodes;
     const tree = useTree.getState();
     if (!validateSnipet(selection, tree)) {
         return false;
     }
-    var output = JSON.stringify(extractSnipet("test", selection, tree));
+    const output = JSON.stringify(extractSnipet("test", selection, tree));
     copyToClipboard(output);
     return true;
 };
 
 export const duplicateSelection = (worldPosition: [number, number] = [0, 0]) => {
-    var selection = useSelection.getState().nodes;
+    const selection = useSelection.getState().nodes;
     const tree = useTree.getState();
     if (selection.includes(START_NODE)) {
         return;
     }
-    var snippet = extractSnipet("test", selection, tree);
+    const snippet = extractSnipet("test", selection, tree);
     tree.loadSnipets(snippet, worldPosition[0], worldPosition[1], tree.editedGraph, (newNodes) => {
         useSelection.getState().setSelection(Object.values(newNodes));
     });

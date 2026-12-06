@@ -60,7 +60,7 @@ export const useDialog = create<DialogStore>()((set, get) => {
       });
     },
     clickButton(dialogId, button) {
-      var d = get().dialogs.find((item) => item.id === dialogId);
+      const d = get().dialogs.find((item) => item.id === dialogId);
       if (d) {
         d.callback(button, d.fieldResult);
       }
@@ -79,7 +79,7 @@ export const useDialog = create<DialogStore>()((set, get) => {
       );
     },
     openConfirm(callback, header = "Confirm", text = "Are you sure?", textConfirm = "confirm", textCancel = "cancel") {
-      var d: DialogData = {
+      const d: DialogData = {
         text: text,
         header: header,
         callback: (button: any, fieldResult: { [key: string]: any } | undefined) => {
@@ -102,7 +102,7 @@ export const useDialog = create<DialogStore>()((set, get) => {
       get().open(d);
     },
     openError(message: string = "Something went wrong", callback: () => void = () => {}) {
-      var d: DialogData = {
+      const d: DialogData = {
         text: message,
         header: "Error",
         callback: (button: any, fieldResult: { [key: string]: any } | undefined) => {

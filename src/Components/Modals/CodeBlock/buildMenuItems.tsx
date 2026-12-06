@@ -6,14 +6,14 @@ type MenuTree = {
 };
 
 export function buildMenuItems<T extends CodeBlockGenerator>(CodeBlockStatementTypes: { [k: string]: T }, addStatement: (type: string) => void, filter?: (gen: T) => boolean) {
-  var build: MenuTree = {};
+  const build: MenuTree = {};
 
   function addToPath(path: string[], target: MenuTree, value: any) {
     if (path.length <= 1) {
       target[path[0]] = { isGroup: false, name: path[0], value: value };
       return;
     }
-    var firstPath = path[0];
+    const firstPath = path[0];
     let firstTarget = target[firstPath];
     if (!firstTarget || !firstTarget.isGroup) {
       firstTarget = { isGroup: true, values: {}, name: path[0] };
@@ -26,7 +26,7 @@ export function buildMenuItems<T extends CodeBlockGenerator>(CodeBlockStatementT
     if (filter && !filter(gen)) {
       return;
     }
-    var path = gen.id.split("/");
+    const path = gen.id.split("/");
     addToPath(path, build, gen);
   });
 

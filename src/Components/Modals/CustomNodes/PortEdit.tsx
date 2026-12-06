@@ -74,7 +74,7 @@ export function PortEdit({ port, onChangePort, onDeletePort, index, availableTyp
 
     const setPortType = (value: string) => {
         if (onChangePort) {
-            var newNode = { ...port, type: value as PortType, defaultValue: PortTypeDefinitions[value as PortType].createDefaultValue() };
+            const newNode = { ...port, type: value as PortType, defaultValue: PortTypeDefinitions[value as PortType].createDefaultValue() };
             onChangePort(index, newNode);
         }
     };

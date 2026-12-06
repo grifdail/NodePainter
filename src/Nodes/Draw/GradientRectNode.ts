@@ -42,20 +42,20 @@ export const GradientRectNode: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var gradient = context.getInputValueGradient(node, "gradient");
-        var gradientDirection = context.getInputValueNumber(node, "direction");
-        var p1 = context.getInputValueVector(node, "corner");
-        var width = context.getInputValueNumber(node, "width");
-        var height = context.getInputValueNumber(node, "height");
+        const gradient = context.getInputValueGradient(node, "gradient");
+        const gradientDirection = context.getInputValueNumber(node, "direction");
+        const p1 = context.getInputValueVector(node, "corner");
+        const width = context.getInputValueNumber(node, "width");
+        const height = context.getInputValueNumber(node, "height");
         return () => {
             context.target.noFill();
             context.target.noStroke();
             const ctx = context.target.drawingContext as CanvasRenderingContext2D;
-            var c = Math.cos(gradientDirection);
-            var s = Math.sin(gradientDirection);
-            var px = p1[0] + width * 0.5;
-            var py = p1[1] + height * 0.5;
-            var ctxGrad = ctx.createLinearGradient(px - c * width * 0.5, py - s * height * 0.5, px + c * width * 0.5, py + s * height * 0.5);
+            const c = Math.cos(gradientDirection);
+            const s = Math.sin(gradientDirection);
+            const px = p1[0] + width * 0.5;
+            const py = p1[1] + height * 0.5;
+            const ctxGrad = ctx.createLinearGradient(px - c * width * 0.5, py - s * height * 0.5, px + c * width * 0.5, py + s * height * 0.5);
             gradient.forEach((stop) => {
                 ctxGrad.addColorStop(stop.pos, toHex(stop.color, true));
             });

@@ -2,7 +2,7 @@ import { ColorPairingCollection, ColorPalette, Gradient, GradientCollection, Pal
 
 function C(num: number) {
     num >>>= 0;
-    var b = num & 0xff,
+    const b = num & 0xff,
         g = (num & 0xff00) >>> 8,
         r = (num & 0xff0000) >>> 16;
     return createColor(r / 255, g / 255, b / 255, 1);

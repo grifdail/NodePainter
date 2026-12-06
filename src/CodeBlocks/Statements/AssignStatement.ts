@@ -6,8 +6,8 @@ import { toStringCodeBlockExpression } from "../../Utils/codeblock/toStringCodeB
 export const AssignStatement: CodeBlockStatementGenerator = {
   id: `Assign`,
   execute(block, context) {
-    let result = evaluateCodeBlockExpression(block.parameters.value, context);
-    let variableName = evaluateCodeBlockExpression(block.parameters.target, context);
+    const result = evaluateCodeBlockExpression(block.parameters.value, context);
+    const variableName = evaluateCodeBlockExpression(block.parameters.target, context);
     if (context[variableName]) {
       context[variableName].value = result;
     } else {
@@ -15,7 +15,7 @@ export const AssignStatement: CodeBlockStatementGenerator = {
     }
   },
   create() {
-    var data: CodeBlockStatement = {
+    const data: CodeBlockStatement = {
       type: AssignStatement.id,
       parameters: {
         target: {

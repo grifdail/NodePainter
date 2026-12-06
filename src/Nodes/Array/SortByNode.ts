@@ -71,8 +71,8 @@ export const SortByNode: NodeDefinition = {
         if (array.length === 0) {
             return [];
         }
-        var descending = node.settings.descending;
-        var sortingArray = []
+        const descending = node.settings.descending;
+        const sortingArray = []
         context.blackboard[`${node.id}-count`] = array.length;
         context.pushIterationLevel()
         for (let i = 0; i < array.length; i++) {

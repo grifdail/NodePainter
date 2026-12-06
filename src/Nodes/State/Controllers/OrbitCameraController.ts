@@ -30,14 +30,14 @@ export const OrbitCameraControllerNode: NodeDefinition = {
         Port.vector2("cameraSensibility", [1, 1]),
         Port.number("minAltitude", 0, [Constraints.Clamp(-Math.PI * 0.5, -Math.PI * 0.5)]),
         Port.number("maxAltitude", Math.PI / 2, [Constraints.Clamp(-Math.PI * 0.5, -Math.PI * 0.5)]),
-        Port.Tick(),
-        Port.Reset(),
-        Port.CacheId()],
+        Port.tick(),
+        Port.reset(),
+        Port.cacheId()],
     dataOutputs: [Port.vector3("position"), Port.quaternion("rotation")],
     tags: ["State"],
     settings: [],
     getData(portId, node, context) {
-        // eslint-disable-next-line react-hooks/rules-of-hooks
+         
         const result = readFromCacheWithVersion<OrbitState>(context, node, (previous) => {
             const target = context.getInputValueVector3(node, "target");
             const cameraInput = context.getInputValueVector2(node, "cameraInput");

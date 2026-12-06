@@ -25,7 +25,7 @@ export function useTimelineModalControlls(defaultValue: TimelineData) {
     }, [])
 
     const setKeyframe = useCallback((track: string, index: number) => {
-        var keyFrame = timeline[track]?.keyframes[index]
+        const keyFrame = timeline[track]?.keyframes[index]
         if (keyFrame) {
             setCursorRaw(keyFrame.pos);
 
@@ -48,7 +48,7 @@ export function useTimelineModalControlls(defaultValue: TimelineData) {
             [name]: t
         })
         if (selectKey !== undefined) {
-            var keyFrame = t?.keyframes[selectKey]
+            const keyFrame = t?.keyframes[selectKey]
             setCursorRaw(keyFrame.pos);
             setEditedKeyFrameRaw({ track: name, index: selectKey });
         }

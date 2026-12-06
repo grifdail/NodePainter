@@ -40,7 +40,7 @@ export const NoiseTextureNode: NodeDefinition = {
     ],
     getData(portId, data, context) {
         if (data.settings.image != null) {
-            var key = `${data.id}-image-cache`;
+            const key = `${data.id}-image-cache`;
             if (!context.blackboard[key]) {
                 const img = new ImageData({ url: data.settings.image });
                 context.blackboard[key] = img;
@@ -98,7 +98,7 @@ function generateNoiseTexture(dim: Vector2, alphaOnly: boolean, clip: number, se
 }
 
 function useClip(clip: number, rand: Rand) {
-    var v = rand.next();
+    const v = rand.next();
     if (v < clip) {
         return 0;
     } else {

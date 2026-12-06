@@ -121,8 +121,8 @@ export const Tools: { [key in PaintingTool]: PaintingToolDef } = {
         graphic.noStroke();
         graphic.fill(toHex(paintingState.color, true));
       }
-      var w = Math.abs(mouse[0] - startClick[0]);
-      var h = Math.abs(mouse[1] - startClick[1]);
+      let w = Math.abs(mouse[0] - startClick[0]);
+      let h = Math.abs(mouse[1] - startClick[1]);
       if (p5.keyIsDown(p5.SHIFT)) {
         h = w = Math.min(w, h);
       }

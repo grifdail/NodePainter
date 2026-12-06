@@ -7,7 +7,7 @@ export const useViewbox = create<ViewboxStore>()((set, get) => ({
   scale: 1,
   set: (x, y, scale) => set((state) => ({ x, y, scale })),
   center: () => {
-    var view = get();
+    const view = get();
     return [view.x + window.innerWidth * 0.5 * view.scale, view.y + window.innerHeight * 0.5 * view.scale];
   },
 }));

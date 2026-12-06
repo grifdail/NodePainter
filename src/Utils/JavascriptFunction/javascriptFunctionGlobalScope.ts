@@ -48,13 +48,13 @@ export function createDependencyProposals(range: { startLineNumber: number; endL
 }
 
 export function evalFunction(code: string) {
-    var fullCode = `
+    const fullCode = `
         ${Object.keys(GlobalScope).map(key => `const ${key} = GlobalScope.${key};`).join("\n")}
         
         ${code}`;
 
 
-    // eslint-disable-next-line no-new-func
-    var fn = new Function("GlobalScope", fullCode);
+     
+    const fn = new Function("GlobalScope", fullCode);
     return fn(GlobalScope);
 }

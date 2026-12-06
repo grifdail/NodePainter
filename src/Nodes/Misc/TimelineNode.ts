@@ -25,7 +25,7 @@ export const TimelineNode: NodeDefinition = {
             defaultValue: {},
             onChange(node, newValue, oldValue, definitions) {
                 const data = newValue as TimelineData;
-                var tree = useTree.getState();
+                const tree = useTree.getState();
                 const newPort = Object.entries(data).map(([trackName, track]) => {
                     const t: PortDefinition = {
                         id: trackName,

@@ -20,8 +20,8 @@ export const ShuffleNode: NodeDefinition = {
             defaultValue: [],
         },
         Port.bool("cycle", false, "If this is on, all item are guaranted to move"),
-        Port.CacheId(),
-        Port.Hidden.Version()
+        Port.cacheId(),
+        Port.Hidden.version()
     ],
     dataOutputs: [Port["array-color"]("out")],
     settings: [],
@@ -36,7 +36,7 @@ export const ShuffleNode: NodeDefinition = {
 };
 
 function shuffle<T>(array: T[], rng: Rand) {
-    var r = [...array];
+    const r = [...array];
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(rng.next() * (i + 1));
         [r[i], r[j]] = [r[j], r[i]];
@@ -45,7 +45,7 @@ function shuffle<T>(array: T[], rng: Rand) {
 }
 
 function shuffleOneCycle<T>(array: T[], rng: Rand) {
-    var r = [...array];
+    const r = [...array];
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(rng.next() * (i));
         [r[i], r[j]] = [r[j], r[i]];

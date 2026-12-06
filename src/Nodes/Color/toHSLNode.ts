@@ -13,7 +13,7 @@ export const ToHSLNode: NodeDefinition = {
     settings: [],
     getData: (portId, node, context) => {
         const color = context.getInputValueColor(node, "color");
-        var hsl = convert.rgb.hsl(color[0] * 255, color[1] * 255, color[2] * 255);
+        const hsl = convert.rgb.hsl(color[0] * 255, color[1] * 255, color[2] * 255);
         if (portId === "hue") {
             return hsl[0];
         }

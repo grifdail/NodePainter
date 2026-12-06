@@ -42,7 +42,7 @@ export const SquareGridNode: NodeDefinition = {
             return result
         }
         const dt = vectorSubstraction(end, start)
-        var cSize = createVector2(1 / size[0] * dt[0], 1 / size[1] * dt[0]);
+        const cSize = createVector2(1 / size[0] * dt[0], 1 / size[1] * dt[0]);
         if (portId === "cell-dim") {
             return cSize;
         } else {

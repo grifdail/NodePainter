@@ -3,7 +3,7 @@ import { NodeDefinition } from "../Types/NodeDefinition";
 import { generateShaderCodeFromNodeData } from "../Utils/graph/execution/generateShaderCodeFromNodeData";
 
 export function createOperation(id: string, evalOperation: (a: number, b: number) => number, description?: string, icon?: Icon, shaderCode?: (a: string, b: string) => string): NodeDefinition {
-    var result: NodeDefinition = {
+    const result: NodeDefinition = {
         id: id,
         tags: ["Math"],
         icon: icon || IconMathSymbols,

@@ -10,9 +10,9 @@ export function useEdgeCreation() {
     const [getNode, addEdge, removeDataConnection] = useTree((state) => [state.getNode, state.addEdge, state.removeDataConnection]);
     const createEdge = useCallback(
         function createEdge(left: PortSelection, right: PortSelection) {
-            var leftType = getNode(left.node).dataOutputs[left.port]?.type;
+            const leftType = getNode(left.node).dataOutputs[left.port]?.type;
 
-            var rightType = getNode(right.node).dataInputs[right.port].type;
+            const rightType = getNode(right.node).dataInputs[right.port].type;
 
             if (canConvertCode(leftType, rightType)) {
                 addEdge(left.node, left.port, right.node, right.port);
@@ -24,13 +24,13 @@ export function useEdgeCreation() {
     const onClickPort = useCallback(
         function (node: string, port: string, location: PortRole, type: PortType) {
             const portSelection = usePortSelection.getState();
-            var right: PortSelection = { node, port, location, type };
+            const right: PortSelection = { node, port, location, type };
             if (!portSelection.hasSelection && location === "input" && getNode(node).dataInputs[port].hasConnection) {
                 removeDataConnection(node, port);
                 return;
             }
             if (portSelection.hasSelection) {
-                var left = portSelection;
+                const left = portSelection;
                 if (left.node === right.node && left.port === right.port) {
                     portSelection.reset();
                     return;
@@ -53,13 +53,13 @@ export function useEdgeCreation() {
         function (node: NodeData) {
             const portSelection = usePortSelection.getState();
             if (portSelection.hasSelection) {
-                var selected = portSelection;
+                const selected = portSelection;
                 if (selected.node === node.id) {
                     portSelection.reset();
                     return;
                 }
 
-                var selectedNodeType = useTree.getState().getNodeTypeDefinition(node);
+                const selectedNodeType = useTree.getState().getNodeTypeDefinition(node);
 
                 if (selected.location === "input") {
                     const goodTypes = selectedNodeType.dataOutputs.filter((port) => port.type === selected.type);

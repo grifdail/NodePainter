@@ -246,3 +246,13 @@ export function vectorMin<T extends Vector>(a: T, b: T): T {
 export function vectorComponentSquareRoot<T extends Vector>(a: T): T {
     return vectorMap(a, (b, a) => Math.max(a, b))
 }
+
+
+
+export function Vector3One(): Vector3 {
+    return [1, 1, 1] as Vector3;
+}
+
+export function Vector2One(): Vector2 {
+    return [1, 1];
+}

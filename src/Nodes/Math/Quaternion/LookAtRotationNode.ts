@@ -22,7 +22,7 @@ export const LookAtRotationNode: NodeDefinition = {
     const target = context.getInputValueVector3(node, "target");
     const up = context.getInputValueVector3(node, "up");
     m.lookAt(new Vector3(...eye), new Vector3(...target), new Vector3(...up));
-    var tq = new Quaternion().setFromRotationMatrix(m);
+    const tq = new Quaternion().setFromRotationMatrix(m);
     return toQuaternion(tq);
   },
 };

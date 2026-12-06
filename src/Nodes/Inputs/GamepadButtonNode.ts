@@ -78,14 +78,14 @@ export const GamepadButtonNode: NodeDefinition = {
         },
     ],
     getData: (portId, node, context) => {
-        var key = node.settings.key as string;
+        const key = node.settings.key as string;
 
         const gamepads = getGamepads(context)
         if (!gamepads) {
             return false;
         }
 
-        var gamepadTarget = Math.floor(context.getInputValueNumber(node, "gamepad"));
+        const gamepadTarget = Math.floor(context.getInputValueNumber(node, "gamepad"));
         if (gamepadTarget <= 0) {
             return gamepads.some(evalButton)
         } else {
@@ -97,7 +97,7 @@ export const GamepadButtonNode: NodeDefinition = {
         }
 
         function evalButton(gamepad: Gamepad) {
-            var mapping = MAPPING[gamepad.id] || MAPPING["standard"]
+            const mapping = MAPPING[gamepad.id] || MAPPING["standard"]
             return gamepad.buttons[mapping[key as keyof GamepadMapping]]?.pressed || false;
         }
     },

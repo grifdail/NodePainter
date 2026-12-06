@@ -53,12 +53,12 @@ export const BezierSubsetNode: NodeDefinition = {
     settings: [],
 
     getData: (portId, data, context) => {
-        var tStart = context.getInputValueNumber(data, "tStart");
-        var tEnd = context.getInputValueNumber(data, "tEnd");
-        var start = context.getInputValueVector2(data, "start");
-        var cp1 = context.getInputValueVector2(data, "cp1");
-        var cp2 = context.getInputValueVector2(data, "cp2");
-        var end = context.getInputValueVector2(data, "end");
+        const tStart = context.getInputValueNumber(data, "tStart");
+        const tEnd = context.getInputValueNumber(data, "tEnd");
+        const start = context.getInputValueVector2(data, "start");
+        const cp1 = context.getInputValueVector2(data, "cp1");
+        const cp2 = context.getInputValueVector2(data, "cp2");
+        const end = context.getInputValueVector2(data, "end");
         const { ppp: startOut, pp2: halfCurveCP1, p3: halfCurveCP2 } = QuadraticBezierPoints(start, cp1, tStart, cp2, end);
         const { ppp: endOut, p1, pp1 } = QuadraticBezierPoints(startOut, halfCurveCP1, inverseLerp(tStart, 1, tEnd), halfCurveCP2, end);
         if (portId === "startOut") {

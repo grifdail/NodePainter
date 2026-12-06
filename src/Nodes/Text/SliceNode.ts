@@ -1,5 +1,6 @@
 import { IconFileText } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 
 export const SliceNode: NodeDefinition = {
     id: "Text/Slice",
@@ -8,12 +9,13 @@ export const SliceNode: NodeDefinition = {
     icon: IconFileText,
     tags: ["Text"],
     dataInputs: [
-        { id: "text", type: "string", defaultValue: "hello" },
-        { id: "start", type: "number", defaultValue: 0 },
-        { id: "end", type: "number", defaultValue: 1 },
+        Port.string("text", "hello"),
+        Port.number("start", 0),
+        Port.number("end", 1)
     ],
-    dataOutputs: [{ id: "result", type: "string", defaultValue: "" }],
-
+    dataOutputs: [
+        Port.string("result")
+    ],
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {

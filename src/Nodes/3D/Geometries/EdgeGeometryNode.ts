@@ -16,8 +16,8 @@ export const EdgeGeometryNode: NodeDefinition = {
     dataInputs: [
         Port.mesh("geometry"),
         Port.number("cutoff", 1),
-        Port.CacheId(0),
-        Port.Hidden.Version(),
+        Port.cacheId(0),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {

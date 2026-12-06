@@ -19,7 +19,7 @@ export const GenerateGradientNode: NodeDefinition = {
 
     settings: [],
     getData: (portId, node, context) => {
-        var list: Gradient = [];
+        const list: Gradient = [];
         for (let i = 0; i < 10; i++) {
             if (node.dataInputs[`color-${i}`] && node.dataInputs[`pos-${i}`]) {
                 list.push({
@@ -33,17 +33,17 @@ export const GenerateGradientNode: NodeDefinition = {
     },
     contextMenu: {
         "Add color": (node) => {
-            var count = Object.keys(node.dataInputs).length / 2;
+            const count = Object.keys(node.dataInputs).length / 2;
             if (count > 10) {
                 return;
             }
-            var keyColor = `color-${count}`;
+            const keyColor = `color-${count}`;
             node.dataInputs[keyColor] = createPortConnection({
                 id: keyColor,
                 type: "color",
                 defaultValue: createColor(1, 1, 1),
             });
-            var keyPos = `pos-${count}`;
+            const keyPos = `pos-${count}`;
             node.dataInputs[keyPos] = createPortConnection({
                 id: keyPos,
                 type: "number",
@@ -51,12 +51,12 @@ export const GenerateGradientNode: NodeDefinition = {
             });
         },
         "Remove last color": (node) => {
-            var count = Object.keys(node.dataInputs).length / 2;
+            const count = Object.keys(node.dataInputs).length / 2;
             if (count <= 2) {
                 return;
             }
-            var keyColor = `color-${count - 1}`;
-            var keyPos = `pos-${count - 1}`;
+            const keyColor = `color-${count - 1}`;
+            const keyPos = `pos-${count - 1}`;
             delete node.dataInputs[keyColor];
             delete node.dataInputs[keyPos];
         },

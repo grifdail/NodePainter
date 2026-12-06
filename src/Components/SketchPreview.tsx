@@ -50,10 +50,10 @@ const Preview = styled.div<{ scale: number }>`
 `;
 
 export function SketchPreview({ close }: { close: () => void }) {
-    var tree = useTree();
-    var dim = useWindowSize();
-    var start = tree.getNode(START_NODE);
-    var cleanup = useRef(() => { });
+    const tree = useTree();
+    const dim = useWindowSize();
+    const start = tree.getNode(START_NODE);
+    const cleanup = useRef(() => { });
 
     useEffect(() => {
         return () => {
@@ -63,7 +63,7 @@ export function SketchPreview({ close }: { close: () => void }) {
         };
     }, []);
 
-    var smallestDim = Math.min(1, Math.min(dim.width || start.settings.width || 400, dim.height || start.settings.height || 400) / 450);
+    const smallestDim = Math.min(1, Math.min(dim.width || start.settings.width || 400, dim.height || start.settings.height || 400) / 450);
     return (
         <Preview
             scale={smallestDim}
@@ -86,9 +86,9 @@ type MySketchProps = SketchProps & {
 
 export const sketch: Sketch<MySketchProps> = (p5) => {
     let tree: TreeStore | null = null;
-    var context: ExecutionContext = createExecutionContext(tree as unknown as SketchData, p5 as P5CanvasInstance);
-    var seed = 0;
-    var close = () => { };
+    let context: ExecutionContext = createExecutionContext(tree as unknown as SketchData, p5 as P5CanvasInstance);
+    let seed = 0;
+    let close = () => { };
     p5.setup = () => { };
 
     p5.updateWithProps = (props: MySketchProps) => {
@@ -98,7 +98,7 @@ export const sketch: Sketch<MySketchProps> = (p5) => {
         }
         context = createExecutionContext(tree, p5 as P5CanvasInstance);
         seed = Date.now();
-        var start = tree.getNode(START_NODE);
+        const start = tree.getNode(START_NODE);
         p5.createCanvas(start.settings.width || 400, start.settings.height || 400);
         context.initializeSeed(start);
         props.setCleanup(context.endOfRunCleanup);

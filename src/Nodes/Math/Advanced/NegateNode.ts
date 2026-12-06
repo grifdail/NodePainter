@@ -31,7 +31,7 @@ export const NegateNode: NodeDefinition = {
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["input"], ["out"]),
     getData: (portId, node, context) => {
-        var input = context.getInputValueVector(node, "input");
+        const input = context.getInputValueVector(node, "input");
         return enforceCorrectVectorTypeForNode(node, vectorScale(input, -1));
     },
     getShaderCode(node, context) {

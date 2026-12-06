@@ -1,7 +1,7 @@
 import { IconWaveSine } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
-import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const SineWaveNode: NodeDefinition = {
     id: "Math/Wave/SineWave",
@@ -10,33 +10,11 @@ export const SineWaveNode: NodeDefinition = {
     featureLevel: 5,
     description: "Return the value of the sine wave with a phase, frequency and amplitude. Easier than using Cos",
     dataInputs: [
-        {
-            id: "time",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "phase",
-            type: "number",
-            defaultValue: 0,
-
-            constrains: [Constraints.Clamp01()],
-        },
-        {
-            id: "frequency",
-            type: "number",
-            defaultValue: 1,
-        },
-        {
-            id: "amplitude",
-            type: "number",
-            defaultValue: 1,
-        },
-        {
-            id: "positive",
-            type: "bool",
-            defaultValue: true,
-        },
+        Port.number("time"),
+        Port.slider("phase", 0),
+        Port.number("frequency"),
+        Port.number("amplitude"),
+        Port.bool("positive", true),
     ],
     dataOutputs: [
         {
@@ -49,12 +27,12 @@ export const SineWaveNode: NodeDefinition = {
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {
-        var time = context.getInputValueNumber(node, "time");
-        var phase = context.getInputValueNumber(node, "phase");
-        var frequency = context.getInputValueNumber(node, "frequency");
-        var amplitude = context.getInputValueNumber(node, "amplitude");
-        var positive = context.getInputValueNumber(node, "positive");
-        var t = Math.cos((time + phase) * 2 * Math.PI * frequency);
+        const time = context.getInputValueNumber(node, "time");
+        const phase = context.getInputValueNumber(node, "phase");
+        const frequency = context.getInputValueNumber(node, "frequency");
+        const amplitude = context.getInputValueNumber(node, "amplitude");
+        const positive = context.getInputValueNumber(node, "positive");
+        const t = Math.cos((time + phase) * 2 * Math.PI * frequency);
         return positive ? (t * 0.5 + 0.5) * amplitude : t * amplitude;
     },
     getShaderCode(node, context) {

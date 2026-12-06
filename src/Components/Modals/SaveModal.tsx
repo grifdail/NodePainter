@@ -29,7 +29,7 @@ const MainDiv = styled.div`
 
 export function SaveModal({ close }: { close: () => void }) {
     const [shortJson, toggleShotJson] = useToggle(false);
-    var saveTemplate: SketchSave = useTree((state) => state.exportTemplate)();
+    const saveTemplate: SketchSave = useTree((state) => state.exportTemplate)();
     const json = useMemo(() => JSON.stringify(saveTemplate, null, shortJson ? undefined : 4), [saveTemplate, shortJson]);
     const [lastValue, clip] = useCopyToClipboard();
     const [{ hasUrl, url: decodeUrl, loading }, setUrlState] = useState({ hasUrl: false, loading: true, url: "" });
@@ -38,9 +38,9 @@ export function SaveModal({ close }: { close: () => void }) {
     useEffect(() => {
         compressSketchJson(saveTemplate).then(
             (data) => {
-                var url = new URL(window.location.href);
+                const url = new URL(window.location.href);
                 url.searchParams.append("parse", data);
-                var result = url.toString();
+                const result = url.toString();
                 if (result.length >= MAX_URL_LENGTH) {
                     return setUrlState({ url: "", hasUrl: false, loading: false });
                 } else {

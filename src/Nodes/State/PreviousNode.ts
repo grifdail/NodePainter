@@ -12,7 +12,7 @@ export const PreviousNode: NodeDefinition = {
     icon: DoubleIconGen(IconStatusChange, IconArrowNarrowLeft),
     description: "Output the value of the input at the previous call",
 
-    dataInputs: [Port.bool("in"), Port.Tick(), Port.Reset(), Port.CacheId()],
+    dataInputs: [Port.bool("in"), Port.tick(), Port.reset(), Port.cacheId()],
     dataOutputs: [Port.bool("out")],
     tags: ["State"],
     ...generateOnChangeType(portTypesWithTags(["common"]), ["in"], ["out"]),
@@ -20,7 +20,7 @@ export const PreviousNode: NodeDefinition = {
     getData(portId, node, context) {
         return readFromCacheWithVersion<[any, any]>(context, node, (previous) => {
             const current = context.getInputValue(node, "in", node.selectedType);
-            // eslint-disable-next-line react-hooks/rules-of-hooks
+             
             if (previous === undefined) {
                 previous = [current, current]
             }

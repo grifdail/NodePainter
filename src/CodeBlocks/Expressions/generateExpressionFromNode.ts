@@ -37,9 +37,9 @@ function generateExpressionFromNodeData(def: NodeDefinition, nodeData: NodeData,
             return Object.values(nodeData.dataOutputs)[0].type === type;
         },
         evaluate: function (statement: CodeBlockStatement, state: FunctionContext) {
-            var option = Object.fromEntries(def.dataInputs.map((port) => [port.id, evaluateCodeBlockExpression(statement.parameters[port.id], state)]));
+            const option = Object.fromEntries(def.dataInputs.map((port) => [port.id, evaluateCodeBlockExpression(statement.parameters[port.id], state)]));
 
-            var data = def.getData?.(def.dataOutputs[0].id, nodeData, generateFakeContext(state, def, option, nodeData));
+            const data = def.getData?.(def.dataOutputs[0].id, nodeData, generateFakeContext(state, def, option, nodeData));
             return data;
         },
         toString(statement) {
@@ -58,7 +58,7 @@ function generateExpressionFromNodeData(def: NodeDefinition, nodeData: NodeData,
 export function generateExpressionFromNode(def: NodeDefinition): CodeBlockExpressionGenerator[] {
     if (def.availableTypes && def.availableTypes.length > 1 && def.onChangeType) {
         return def.availableTypes.map((mode) => {
-            var nodeData = createNodeData(def, 0, 0, def.id);
+            const nodeData = createNodeData(def, 0, 0, def.id);
             if (def.onChangeType) {
                 def.onChangeType(nodeData, mode);
             }

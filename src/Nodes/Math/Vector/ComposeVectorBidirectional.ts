@@ -20,8 +20,8 @@ export const ComposeBidirectionalNode: NodeDefinition = {
     settings: [],
     availableTypes: portTypesWithProperty("componentNames"),
     onChangeType(node, type) {
-        var count = PortTypeDefinitions[type].vectorLength || 4;
-        for (var i = 0; i < 4; i++) {
+        const count = PortTypeDefinitions[type].vectorLength || 4;
+        for (let i = 0; i < 4; i++) {
             if (i >= count) {
                 if (node.dataInputs[`${i}-positive`] !== undefined) {
                     delete node.dataInputs[`${i}-positive`];
@@ -48,7 +48,7 @@ export const ComposeBidirectionalNode: NodeDefinition = {
                 });
                 node.dataInputs[id] = port;
             }
-            var source = PortTypeDefinitions[type].componentNames || [];
+            const source = PortTypeDefinitions[type].componentNames || [];
             port.label = `${source[i]}-${suffix}`;
         }
     },
@@ -56,7 +56,7 @@ export const ComposeBidirectionalNode: NodeDefinition = {
         return def.availableTypes?.includes(output) ? output : null;
     },
     getData: (portId, node, context) => {
-        var vectorLength = PortTypeDefinitions[node.selectedType].vectorLength || 2;
+        const vectorLength = PortTypeDefinitions[node.selectedType].vectorLength || 2;
         return new Array(vectorLength).fill(null).map((_, i) => context.getInputValueNumber(node, `${i}-positive`) - context.getInputValueNumber(node, `${i}-negative`));
     },
     getShaderCode(node, context) {

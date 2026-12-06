@@ -37,16 +37,16 @@ export const RadialGradientCircleNode: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var gradient = context.getInputValueGradient(node, "gradient");
-        var radius = context.getInputValueNumber(node, "radius");
-        var start = context.getInputValueNumber(node, "start-ratio");
-        var center = context.getInputValueVector(node, "center");
+        const gradient = context.getInputValueGradient(node, "gradient");
+        const radius = context.getInputValueNumber(node, "radius");
+        const start = context.getInputValueNumber(node, "start-ratio");
+        const center = context.getInputValueVector(node, "center");
         return () => {
             context.target.noFill();
             context.target.noStroke();
             const ctx = context.target.drawingContext as CanvasRenderingContext2D;
 
-            var ctxGrad = ctx.createRadialGradient(center[0], center[1], start * radius, center[0], center[1], radius);
+            const ctxGrad = ctx.createRadialGradient(center[0], center[1], start * radius, center[0], center[1], radius);
             gradient.forEach((stop) => {
                 ctxGrad.addColorStop(stop.pos, toHex(stop.color, true));
             });

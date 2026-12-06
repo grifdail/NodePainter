@@ -1,8 +1,8 @@
 import { IconColorFilter } from "@tabler/icons-react";
 import convert from "color-convert";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 import { createColor } from "../../Types/vectorDataType";
-import { Constraints } from "../../Utils/ui/applyConstraints";
 
 export const CMYKNode: NodeDefinition = {
     id: "Color/CMYK",
@@ -10,11 +10,11 @@ export const CMYKNode: NodeDefinition = {
     icon: IconColorFilter,
     tags: ["Color"],
     dataInputs: [
-        { id: "cyan", type: "number", defaultValue: 1, constrains: [Constraints.Clamp01()] },
-        { id: "magenta", type: "number", defaultValue: 1, constrains: [Constraints.Clamp01()] },
-        { id: "yellow", type: "number", defaultValue: 1, constrains: [Constraints.Clamp01()] },
-        { id: "black", type: "number", defaultValue: 0.5, constrains: [Constraints.Clamp01()] },
-        { id: "alpha", type: "number", defaultValue: 0.5, constrains: [Constraints.Clamp01()] },
+        Port.slider("cyan", 1),
+        Port.slider("magenta", 1),
+        Port.slider("yellow", 1),
+        Port.slider("black", 0.5),
+        Port.slider("alpha", 0.5),
     ],
     dataOutputs: [{ id: "color", type: "color", defaultValue: 1 }],
 

@@ -13,4 +13,5 @@ export type PortConnection = {
     tooltip?: string;
     hidden?: boolean
     options?: Record<string, any>
+    altenateInput?: string,
 };

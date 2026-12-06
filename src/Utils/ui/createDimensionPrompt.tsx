@@ -3,7 +3,7 @@ import { DialogData, useDialog } from "../../Hooks/useDialog";
 
 
 export function createDimensionPrompt(callback: (width: number, height: number) => void) {
-    var modal: DialogData = {
+    const modal: DialogData = {
         callback: function (button: any, fieldResult: { [key: string]: any; } | undefined): void {
             if (button === "cancel" || fieldResult === undefined) {
                 return;

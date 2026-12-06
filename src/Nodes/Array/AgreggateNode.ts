@@ -10,8 +10,8 @@ import { PortTypeDefinitions, portTypesWithTags } from "../../Types/PortTypeDefi
 import { createPortConnection } from "../../Utils/graph/modification/createPortConnection";
 
 const createIndexNode = ({ id, positionX, positionY, dataInputs }: NodeData): void => {
-    var typeValue = dataInputs["in"].type.slice("array-".length) as PortType;
-    var typeAccumulator = dataInputs["accumulator"].type as PortType;
+    const typeValue = dataInputs["in"].type.slice("array-".length) as PortType;
+    const typeAccumulator = dataInputs["accumulator"].type as PortType;
     setTimeout(() => {
         useTree.getState().createBlackboardNode(
             [
@@ -70,8 +70,8 @@ export const AgreggateNode: NodeDefinition = {
                     useTree.getState().deleteNode(node.id);
                     return;
                 }
-                var input = fieldResult["input"] as PortType;
-                var output = fieldResult["output"] as PortType;
+                const input = fieldResult["input"] as PortType;
+                const output = fieldResult["output"] as PortType;
                 useTree.getState().dangerouselyUpdateNode(node.id, (node) => {
                     node.dataInputs["in"] = createPortConnection({
                         id: "in",

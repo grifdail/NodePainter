@@ -11,7 +11,7 @@ export const evaluateCodeBlockExpression = (expression: CodeBlockParameterField,
       if (expression.expression === null) {
         return expression.constantValue;
       } else {
-        var exp = expression.expression;
+        const exp = expression.expression;
         return CodeBlockExpressionTypes[exp.type].evaluate(exp, context);
       }
     case "option":

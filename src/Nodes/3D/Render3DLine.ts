@@ -23,8 +23,8 @@ export const Render3DLine: NodeDefinition = {
             type: "material",
             defaultValue: createDefaultMaterial(),
         },
-        Port.Hidden.CacheId(),
-        Port.Hidden.Version(),
+        Port.Hidden.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {
@@ -36,15 +36,15 @@ export const Render3DLine: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var material = processMaterial(context.getInputValueMaterial(node, "material"), context, node);
-        var start = context.getInputValueVector3(node, "start");
-        var end = context.getInputValueVector3(node, "end");
-        var size = context.getInputValueNumber(node, "size");
+        const material = processMaterial(context.getInputValueMaterial(node, "material"), context, node);
+        const start = context.getInputValueVector3(node, "start");
+        const end = context.getInputValueVector3(node, "end");
+        const size = context.getInputValueNumber(node, "size");
         const element = readFromCacheWithVersion(context, node, () => {
             const self = new Mesh(new CylinderGeometry(1, 1, 1, 32, 1, false), material as Material);
             return self;
         })
-        var dt = vectorSubstraction(end, start);
+        const dt = vectorSubstraction(end, start);
         element.position.set((start[0] + end[0]) * 0.5, (start[1] + end[1]) * 0.5, (start[2] + end[2]) * 0.5);
         element.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(...vectorNormalize(dt)));
         element.scale.set(size * 0.5, vectorMagnitude(dt), size * 0.5);

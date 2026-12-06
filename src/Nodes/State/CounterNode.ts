@@ -17,7 +17,7 @@ export const CounterNode: NodeDefinition = {
         Port.number("min", 0),
         Port.number("max", 100),
         Port.number("default", 0),
-        Port.Tick(), Port.Reset(), Port.CacheId()],
+        Port.tick(), Port.reset(), Port.cacheId()],
     dataOutputs: [Port.number("count")],
     tags: ["State"],
     settings: [],

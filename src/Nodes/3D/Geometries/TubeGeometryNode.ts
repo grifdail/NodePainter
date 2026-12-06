@@ -37,8 +37,8 @@ export const TubeGeometryNode: NodeDefinition = {
         Port.number("radius", 1),
         Port.bool("closed", true),
         Port.vector3("curve"),
-        Port.CacheId(),
-        Port.Version()
+        Port.cacheId(),
+        Port.version()
     ],
     dataOutputs: [Port.mesh("output")],
     tags: ["3D", "Geometry"],
@@ -56,8 +56,8 @@ export const TubeGeometryNode: NodeDefinition = {
     getData(portId, node, context) {
         let dimension = context.getInputValueVector2(node, "detail");
         dimension = applyConstraint(dimension, dimension, [Constraints.VecInteger(), Constraints.VecGreaterThan(1)]);
-        let closed = context.getInputValueBoolean(node, "closed");
-        let radius = context.getInputValueNumber(node, "radius");
+        const closed = context.getInputValueBoolean(node, "closed");
+        const radius = context.getInputValueNumber(node, "radius");
         const geo = readFromCacheWithVersion(context, node, () => {
 
             context.pushIterationLevel()

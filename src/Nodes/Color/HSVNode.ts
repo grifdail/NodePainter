@@ -1,9 +1,9 @@
 import { IconColorFilter } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { clamp01 } from "../../Utils/math/clamp01";
 import { hsvToRgb } from "../../Utils/math/colorUtils";
-import { Constraints } from "../../Utils/ui/applyConstraints";
 
 export const HSVNode: NodeDefinition = {
     id: "Color/HSV",
@@ -11,10 +11,10 @@ export const HSVNode: NodeDefinition = {
     icon: IconColorFilter,
     tags: ["Color"],
     dataInputs: [
-        { id: "hue", type: "number", defaultValue: 0, constrains: [Constraints.Mod1()] },
-        { id: "saturation", type: "number", defaultValue: 1, constrains: [Constraints.Clamp01()] },
-        { id: "value", type: "number", defaultValue: 1, constrains: [Constraints.Clamp01()] },
-        { id: "alpha", type: "number", defaultValue: 1, constrains: [Constraints.Clamp01()] },
+        Port.slider("hue", 0),
+        Port.slider("saturation", 1),
+        Port.slider("value", 1),
+        Port.slider("alpha", 1),
     ],
     dataOutputs: [{ id: "color", type: "color", defaultValue: 1 }],
 

@@ -169,24 +169,24 @@ export const BloomNode: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var imageData = context.getInputValueImage(node, "image");
-        var amount = context.getInputValueNumber(node, "amount");
-        var blurAmount = context.getInputValueNumber(node, "blurAmount");
+        const imageData = context.getInputValueImage(node, "image");
+        const amount = context.getInputValueNumber(node, "amount");
+        const blurAmount = context.getInputValueNumber(node, "blurAmount");
         if (!imageData || !imageData.getP5CompatibleSource(context.p5)) {
             return null;
         }
-        let image = imageData.getP5Uniform(context.p5) as p5.Graphics;
-        let shaderBlurH = createShaderFromCache(context, KEY_BLUR_SHADER_H, EFFECT_VERTEX_SHADER, BLUR_FRAGMENT_SHADER);
-        let shaderBlurV = createShaderFromCache(context, KEY_BLUR_SHADER_V, EFFECT_VERTEX_SHADER, BLUR_FRAGMENT_SHADER);
-        let shaderBloom = createShaderFromCache(context, KEY_BLOOM_SHADER, EFFECT_VERTEX_SHADER, BLOOM_FRAGMENT_SHADER);
+        const image = imageData.getP5Uniform(context.p5) as p5.Graphics;
+        const shaderBlurH = createShaderFromCache(context, KEY_BLUR_SHADER_H, EFFECT_VERTEX_SHADER, BLUR_FRAGMENT_SHADER);
+        const shaderBlurV = createShaderFromCache(context, KEY_BLUR_SHADER_V, EFFECT_VERTEX_SHADER, BLUR_FRAGMENT_SHADER);
+        const shaderBloom = createShaderFromCache(context, KEY_BLOOM_SHADER, EFFECT_VERTEX_SHADER, BLOOM_FRAGMENT_SHADER);
         const keyCache = `${node.id}-image-cache`;
-        let firstPass = getPassBuffer(context, KEY_FIRST_PASS, image);
-        let secondPass = getPassBuffer(context, KEY_SECOND_PASS, image);
-        let target = getPassBuffer(context, keyCache, image);
+        const firstPass = getPassBuffer(context, KEY_FIRST_PASS, image);
+        const secondPass = getPassBuffer(context, KEY_SECOND_PASS, image);
+        const target = getPassBuffer(context, keyCache, image);
 
-        let firstPassImage = firstPass.getP5() as p5.Graphics;
-        let secondPassImage = secondPass.getP5() as p5.Graphics;
-        let targetPassImage = target.getP5() as p5.Graphics;
+        const firstPassImage = firstPass.getP5() as p5.Graphics;
+        const secondPassImage = secondPass.getP5() as p5.Graphics;
+        const targetPassImage = target.getP5() as p5.Graphics;
         if (firstPassImage == null || secondPassImage == null || targetPassImage == null || image == null) {
             return;
         }

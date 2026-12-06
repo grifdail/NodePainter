@@ -8,7 +8,7 @@ import { DropdownInput } from "../../Generics/Inputs/DropdownInput";
 import { PortType } from "../../../Types/PortType";
 
 export const CodeBlockVariableSelector = ({ type, value, onChange }: { type: PortType | "any"; value?: string; onChange: (name: string) => void }) => {
-  var availableVariables = useContext(NodeVariableContext);
+  const availableVariables = useContext(NodeVariableContext);
   if (!availableVariables) {
     return null;
   }
@@ -25,7 +25,7 @@ export const CodeBlockVariableSelector = ({ type, value, onChange }: { type: Por
       passtrough={{
         options: filterredVariable,
         templateRaw: (option: PortDefinition, args: any) => {
-          var Icon = PortTypeDefinitions[option.type].icon;
+          const Icon = PortTypeDefinitions[option.type].icon;
           return (
             <MenuItem
               key={option.id}

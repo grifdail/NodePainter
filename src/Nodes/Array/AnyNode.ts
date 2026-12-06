@@ -77,7 +77,7 @@ export const AnyNode: NodeDefinition = {
             context.blackboard[`${node.id}-index`] = i;
             context.blackboard[`${node.id}-value`] = array[i];
             context.setIterationIndex(i);
-            var result = context.getInputValueBoolean(node, "evaluate");
+            const result = context.getInputValueBoolean(node, "evaluate");
             if (result) {
                 context.popIterationLevel();
                 return true;

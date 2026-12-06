@@ -34,8 +34,8 @@ export const TaxicabDistanceNode: NodeDefinition = {
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["a", "b"], []),
     getData: (portId, node, context) => {
-        var a = context.getInputValueVector(node, "a");
-        var b = context.getInputValueVector(node, "b");
+        const a = context.getInputValueVector(node, "a");
+        const b = context.getInputValueVector(node, "b");
         return a.reduce((acc, _, i) => acc + Math.abs(a[i] - b[i]), 0);
     },
 };

@@ -51,10 +51,10 @@ export const IntegrateSpringNode: NodeDefinition = {
         const velocityScale = context.getInputValueNumber(node, "velocityScale");
 
 
-        var delta = vectorSubstraction(target, position);
-        var acceleration = vectorScale(delta, stiffness * deltaTime);
-        var nextVelocity = vectorLimitMagnitude(vectorScale(vectorAddition(velocity, vectorScale(acceleration, deltaTime)), Math.pow(damping, deltaTime)), maxVelocity)
-        var nextPosition = vectorAddition(position, vectorScale(nextVelocity, velocityScale * deltaTime))
+        const delta = vectorSubstraction(target, position);
+        const acceleration = vectorScale(delta, stiffness * deltaTime);
+        const nextVelocity = vectorLimitMagnitude(vectorScale(vectorAddition(velocity, vectorScale(acceleration, deltaTime)), Math.pow(damping, deltaTime)), maxVelocity)
+        const nextPosition = vectorAddition(position, vectorScale(nextVelocity, velocityScale * deltaTime))
         if (portId === "next-position") {
             return enforceCorrectVectorTypeForNode(node, nextPosition);
         } else {

@@ -126,12 +126,12 @@ export const BlurNode: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var imageData = context.getInputValueImage(node, "image");
-        var blurAmount = context.getInputValueNumber(node, "amount");
+        const imageData = context.getInputValueImage(node, "image");
+        const blurAmount = context.getInputValueNumber(node, "amount");
         if (!imageData || !imageData.getP5Uniform(context.p5)) {
             return null;
         }
-        let image = imageData.getP5Uniform(context.p5) as p5.Graphics;
+        const image = imageData.getP5Uniform(context.p5) as p5.Graphics;
         let shaderH = context.blackboard[KEY_BLUR_SHADER_H] as p5.Shader;
         if (!shaderH) {
             shaderH = context.p5.createShader(EFFECT_VERTEX_SHADER, BLUR_FRAGMENT_SHADER);
@@ -143,11 +143,11 @@ export const BlurNode: NodeDefinition = {
             context.blackboard[KEY_BLUR_SHADER_V] = shaderV;
         }
         const keyCache = `${node.id}-image-cache`;
-        let firstPass = getPassBuffer(context, KEY_FIRST_PASS, image);
-        let target = getPassBuffer(context, keyCache, image);
+        const firstPass = getPassBuffer(context, KEY_FIRST_PASS, image);
+        const target = getPassBuffer(context, keyCache, image);
 
-        let firstPassImage = firstPass.getP5CompatibleSource(context.p5) as p5.Graphics;
-        let targetPassImage = target.getP5CompatibleSource(context.p5) as p5.Graphics;
+        const firstPassImage = firstPass.getP5CompatibleSource(context.p5) as p5.Graphics;
+        const targetPassImage = target.getP5CompatibleSource(context.p5) as p5.Graphics;
 
         shaderH.setUniform("tex0", image);
         shaderH.setUniform("texelSize", [blurAmount / image.width, blurAmount / image.height]);

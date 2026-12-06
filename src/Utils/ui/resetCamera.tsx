@@ -12,9 +12,9 @@ export const resetCamera = () => {
         return new BoundingBox(node.positionY, node.positionX + NODE_WIDTH, node.positionY + GetNodeHeight(node, tree.getNodeTypeDefinition(node)), node.positionX);
     };
 
-    var firstNode = Object.values(tree.nodes).find((node) => node.graph === tree.editedGraph);
+    const firstNode = Object.values(tree.nodes).find((node) => node.graph === tree.editedGraph);
 
-    var defaultBB = firstNode ? toBoundingBox(firstNode) : new BoundingBox(0, 100, 100, 0);
+    const defaultBB = firstNode ? toBoundingBox(firstNode) : new BoundingBox(0, 100, 100, 0);
 
     const boundingBox = Object.values(tree.nodes)
         .filter((node) => node.graph === tree.editedGraph)
@@ -23,7 +23,7 @@ export const resetCamera = () => {
         .grow(100, 200, 100, 200);
     const windowWidth = window.innerWidth;
     const windowHeight = window.innerHeight;
-    var scale = Math.max(boundingBox.width() / windowWidth, boundingBox.height() / windowHeight, 1);
+    const scale = Math.max(boundingBox.width() / windowWidth, boundingBox.height() / windowHeight, 1);
     useViewbox.getState().set(boundingBox.left - Math.max(0, windowWidth - boundingBox.width() / scale) * 0.5 * scale, boundingBox.top - Math.max(0, windowHeight - boundingBox.height() / scale) * 0.5 * scale, scale);
 };
 
@@ -39,6 +39,6 @@ export const focusCameraOnNode = (node: string | NodeData) => {
 
     const windowWidth = window.innerWidth;
     const windowHeight = window.innerHeight;
-    var scale = 1;
+    const scale = 1;
     useViewbox.getState().set(node.positionX - windowWidth * 0.5, node.positionY - windowHeight * 0.5, scale);
 };

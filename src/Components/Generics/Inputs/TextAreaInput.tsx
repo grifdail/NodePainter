@@ -27,7 +27,7 @@ const StyledTextare = styled.textarea`
 `;
 
 export function TextAreaInput({ onChange, value, disabled = false, constrains }: { onChange: (value: string) => void; value: string; disabled?: boolean; constrains?: ConstrainDeclaration[] }) {
-    var [rawField, setRawField] = useState(value);
+    const [rawField, setRawField] = useState(value);
 
     useEffect(() => {
         setRawField(value && value.toString());

@@ -9,13 +9,13 @@ import { useWindowSize } from "@uidotdev/usehooks";
 import { computeNewScale } from "./computeNewScale";
 
 export function useSVGMapDrag(): [SpringValue<number[]>, (...args: any[]) => ReactDOMAttributes, BoundingBox, number] {
-    var viewBox = useViewbox();
+    const viewBox = useViewbox();
     const screenResolution = useWindowSize();
     const baseScreenResolution = { x: screenResolution.width || 1024, y: screenResolution.height || 700 };
     const viewBoxBoundingBox = new BoundingBox(viewBox.y, viewBox.x + baseScreenResolution.x * viewBox.scale, viewBox.y + baseScreenResolution.y * viewBox.scale, viewBox.x).scale(3).grow(500);
 
 
-    var { isInSelectionMode, startSelection, endSelection } = useSelection();
+    const { isInSelectionMode, startSelection, endSelection } = useSelection();
 
     const [{ xyz }, api] = useSpring(() => ({ xyz: [viewBox.x, viewBox.y, viewBox.scale] }), [viewBox]);
 
@@ -52,14 +52,14 @@ export function useSVGMapDrag(): [SpringValue<number[]>, (...args: any[]) => Rea
                 api.start({ xyz: computeNewScale(viewBox, scale, origin) });
             },
             onPinchEnd: ({ origin, movement: [scale] }) => {
-                var [x, y, s] = computeNewScale(viewBox, scale, origin);
+                const [x, y, s] = computeNewScale(viewBox, scale, origin);
                 viewBox.set(x, y, s);
             },
             onWheel: ({ event: { pageX, pageY, ...event }, movement: [_, distance], ctrlKey }) => {
                 api.start({ xyz: computeNewScale(viewBox, Math.exp(-distance / 1000), [pageX, pageY]) });
             },
             onWheelEnd: ({ event: { pageX, pageY }, movement: [_, distance] }) => {
-                var [x, y, s] = computeNewScale(viewBox, Math.exp(-distance / 1000), [pageX, pageY]);
+                const [x, y, s] = computeNewScale(viewBox, Math.exp(-distance / 1000), [pageX, pageY]);
                 viewBox.set(x, y, s);
             },
         },

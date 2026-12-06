@@ -6,7 +6,7 @@ export function computeResolution(context: ExecutionContext, setting: Resolution
     if (setting.mode === "static") {
         return [Math.floor(setting.width), Math.floor(setting.height)];
     }
-    var { width, height } = context.p5;
+    const { width, height } = context.p5;
     if (setting.mode === "original") {
         return [width, height]
     } else {

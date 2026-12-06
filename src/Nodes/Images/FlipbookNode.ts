@@ -32,7 +32,7 @@ export const FlipbookNode: NodeDefinition = {
         }
         const keyid = `${data.id}-imageId`;
         const imageId = Math.floor(context.getInputValueNumber(data, "image")) % data.settings.flipbook.length;
-        var previousImageId = context.blackboard[keyid];
+        const previousImageId = context.blackboard[keyid];
         if (previousImageId !== imageId) {
             context.blackboard[keyid] = imageId
             drawFrame(img.p5Graphics, data.settings.flipbook, imageId);
@@ -44,7 +44,7 @@ export const FlipbookNode: NodeDefinition = {
     },
 };
 function drawFrame(p5: Graphics, flipbook: Flipbook, imageId: number) {
-    var frame = flipbook[imageId];
+    const frame = flipbook[imageId];
     p5.clear();
     p5.strokeCap(p5.ROUND)
     p5.noFill();

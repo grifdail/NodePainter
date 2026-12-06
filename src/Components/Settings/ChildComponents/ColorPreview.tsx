@@ -30,12 +30,12 @@ const MenuItemWithPreview = styled(MenuItem)`
 `;
 
 export const GradientPreview = ({ gradient }: { gradient: Gradient }) => {
-    var str = gradient.map((stop) => `${toHex(stop.color, true)} ${Math.floor(stop.pos * 100)}%`).join(",");
+    const str = gradient.map((stop) => `${toHex(stop.color, true)} ${Math.floor(stop.pos * 100)}%`).join(",");
     return <GradientDiv gradient={str}></GradientDiv>;
 };
 
 export const PalettePreview = ({ palette }: { palette: ColorPalette }) => {
-    var str = palette.map((color, i) => `${toHex(color, true)} ${Math.floor((i / palette.length) * 100)}%, ${toHex(color, true)} ${Math.floor(((i + 1) / palette.length) * 100)}%`).join(", ");
+    const str = palette.map((color, i) => `${toHex(color, true)} ${Math.floor((i / palette.length) * 100)}%, ${toHex(color, true)} ${Math.floor(((i + 1) / palette.length) * 100)}%`).join(", ");
     return <GradientDiv gradient={str}></GradientDiv>;
 };
 

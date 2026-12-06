@@ -19,8 +19,8 @@ export const EasingNode: NodeDefinition = {
     ],
 
     getData: (portId, node, context) => {
-        var input = context.getInputValueNumber(node, "input");
-        var funcName = node.settings.easing as EasingFunctionType;
+        const input = context.getInputValueNumber(node, "input");
+        const funcName = node.settings.easing as EasingFunctionType;
         return evaluate(funcName, input);
     },
 };

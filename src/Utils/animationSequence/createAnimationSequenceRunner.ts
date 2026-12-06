@@ -15,7 +15,7 @@ export function createAnimationSequenceRunner(model: AnimationSequenceData, inpu
 
     return function (inputs: FunctionContext, deltaTime: number) {
         if (!isDone) {
-            var result = root.next([inputs, deltaTime]);
+            const result = root.next([inputs, deltaTime]);
             if (result.done) {
                 console.log("animation done");
                 isDone = true;

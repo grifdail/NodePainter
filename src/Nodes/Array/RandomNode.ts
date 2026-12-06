@@ -20,8 +20,8 @@ export const RandomNode: NodeDefinition = {
             type: "array-number",
             defaultValue: [],
         },
-        Port.CacheId(),
-        Port.Hidden.Version()
+        Port.cacheId(),
+        Port.Hidden.version()
     ],
     dataOutputs: [{ id: "out", defaultValue: 0, type: "number" }],
 

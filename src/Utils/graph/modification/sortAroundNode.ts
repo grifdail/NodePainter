@@ -9,7 +9,7 @@ export const sortAroundNode = (tree: TreeStore, targetId: string) => {
   const nodePerColumn: { [id: string]: number } = { [rootNode.id]: 0 };
 
   function parseInput(rootnode: NodeData, currentColumn: number) {
-    var inputs = getInputNodes(tree, rootnode, tree.getNodeTypeDefinition(rootnode));
+    const inputs = getInputNodes(tree, rootnode, tree.getNodeTypeDefinition(rootnode));
     let childHeight = 0;
     inputs.forEach((node) => {
       if (node.id === targetId) {
@@ -21,7 +21,7 @@ export const sortAroundNode = (tree: TreeStore, targetId: string) => {
       } else {
         nodePerColumn[node.id] = Math.min(currentColumn - 1, nodePerColumn[node.id]);
       }
-      var height = parseInput(node, nodePerColumn[node.id]);
+      const height = parseInput(node, nodePerColumn[node.id]);
       childHeight += height;
     });
     return Math.max(GetNodeHeight(rootnode, tree.getNodeTypeDefinition(rootnode)), childHeight);
@@ -31,8 +31,8 @@ export const sortAroundNode = (tree: TreeStore, targetId: string) => {
 
   Object.entries(nodePerColumn).forEach(([key, columnId]) => {
     const node = tree.nodes[key];
-    var height = GetNodeHeight(node, tree.getNodeTypeDefinition(node));
-    var column = columns[columnId] || 0;
+    const height = GetNodeHeight(node, tree.getNodeTypeDefinition(node));
+    const column = columns[columnId] || 0;
     node.positionX = rootNode.positionX + columnId * 500;
     node.positionY = column;
     columns[columnId] = column + height + 100;
@@ -40,7 +40,7 @@ export const sortAroundNode = (tree: TreeStore, targetId: string) => {
 };
 
 function getInputNodes(tree: TreeStore, node: NodeData, nodeDef: NodeDefinition): NodeData[] {
-  var result = [];
+  const result = [];
 
   result.push(
     ...Object.values(node.dataInputs)

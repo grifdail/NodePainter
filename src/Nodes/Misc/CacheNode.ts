@@ -11,12 +11,12 @@ export const CacheNode: NodeDefinition = {
     icon: IconDeviceFloppy,
     tags: ["State"],
     alias: "Precompute",
-    dataInputs: [Port.number("value"), Port.CacheId(), Port.Version()],
+    dataInputs: [Port.number("value"), Port.cacheId(), Port.version()],
     dataOutputs: [Port.number("cached")],
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common"]), ["value"], ["cached"]),
     getData: (portId, node, context) => {
-        var target = readFromCacheWithVersion(context, node, () => context.getInputValue(node, "value", node.selectedType));
+        const target = readFromCacheWithVersion(context, node, () => context.getInputValue(node, "value", node.selectedType));
         return target;
     },
 };

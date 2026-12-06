@@ -40,7 +40,7 @@ export const ModelUploadSetting: SettingComponent<MeshUploadSettingDefinition> =
         const { getRootProps, getInputProps } = useDropzone({
             onDrop: (acceptedFiles, fileRejection) => {
                 if (acceptedFiles.length >= 1) {
-                    var file = acceptedFiles[0];
+                    const file = acceptedFiles[0];
 
                     const reader = new FileReader();
 

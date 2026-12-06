@@ -11,7 +11,7 @@ import { useTree } from "./useTree";
 export const useGraphHotkey = () => {
     const [, saveSketch] = useAllSavedSketch();
     useHotkeys("ctrl+alt+d", () => {
-        var tree = useTree.getState();
+        const tree = useTree.getState();
         const nodeLibrary = Object.values(tree.getNodeLibrary()).filter((item) => {
             if (item.hideInLibrary) {
                 return false;
@@ -19,7 +19,7 @@ export const useGraphHotkey = () => {
             return true;
         });
         const categories = nodeLibrary.reduce((old, value) => {
-            var cat = /(?:([\w/]+)\/)?\w+$/gi.exec(value.id)?.[1];
+            let cat = /(?:([\w/]+)\/)?\w+$/gi.exec(value.id)?.[1];
             if (!cat) {
                 cat = "noCat";
             }
@@ -32,11 +32,11 @@ export const useGraphHotkey = () => {
         }, {} as { [key: string]: NodeDefinition[] });
 
         let y = 400;
-        for (let cat in categories) {
+        for (const cat in categories) {
             let x = 0;
             let height = 400;
-            for (var node of categories[cat]) {
-                var nodeData = tree.addNode(node.id, x, y);
+            for (const node of categories[cat]) {
+                const nodeData = tree.addNode(node.id, x, y);
                 height = Math.max(GetNodeHeight(nodeData, node) + 100, height);
                 x += 400;
                 if (x > 10000) {
@@ -70,9 +70,9 @@ export const useGraphHotkey = () => {
     });
     useHotkeys("mod+a", (e) => {
         e.preventDefault();
-        var state = useTree.getState();
+        const state = useTree.getState();
 
-        var toSelect = Object.values(state.nodes)
+        const toSelect = Object.values(state.nodes)
             .filter((node) => node.graph === state.editedGraph)
             .map((node) => node.id);
 

@@ -55,8 +55,8 @@ export const TextNode: NodeDefinition = {
             type: "number",
             defaultValue: 25,
         },
-        Port.Dropdown("horizontal-align", HorizontalAlign),
-        Port.Dropdown("vertical-align", VerticalAlign),
+        Port.dropdown("horizontal-align", HorizontalAlign),
+        Port.dropdown("vertical-align", VerticalAlign),
         {
             ...Port.string("font", "sans-serif"),
             options: [
@@ -78,13 +78,13 @@ export const TextNode: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var color = context.getInputValueColor(node, "color");
-        var text = context.getInputValueString(node, "text");
-        var font = context.getInputValueString(node, "font");
-        var pos = context.getInputValueVector(node, "position");
-        var size = context.getInputValueNumber(node, "size");
-        var horizontalAling = context.getInputValueNumber(node, "horizontal-align");
-        var verticalAling = context.getInputValueNumber(node, "vertical-align");
+        const color = context.getInputValueColor(node, "color");
+        const text = context.getInputValueString(node, "text");
+        const font = context.getInputValueString(node, "font");
+        const pos = context.getInputValueVector(node, "position");
+        const size = context.getInputValueNumber(node, "size");
+        const horizontalAling = context.getInputValueNumber(node, "horizontal-align");
+        const verticalAling = context.getInputValueNumber(node, "vertical-align");
         return () => {
             context.target.fill(toP5Color(color, context.p5));
             context.target.noStroke();

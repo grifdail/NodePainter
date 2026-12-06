@@ -10,7 +10,7 @@ import { NODE_WIDTH } from "./NodeVisualConst";
 
 export function AlignMenu({ clickWorldPosition }: { clickWorldPosition: [number, number] }) {
     const nodes = useSelection((state) => state.nodes);
-    var align = useTree((state) => state.align);
+    const align = useTree((state) => state.align);
     const alignator = (cb: (boundingBox: BoundingBox, nodes: { node: NodeData; boundingBox: BoundingBox }[]) => void) => {
         return () => align(nodes, cb);
     };
@@ -51,7 +51,7 @@ export function AlignMenu({ clickWorldPosition }: { clickWorldPosition: [number,
                     const totalWidth = nodeSorted.reduce((old, node) => node.boundingBox.width() + old, 0);
                     const totalLeftOverSpace = box.width() - totalWidth;
                     const split = totalLeftOverSpace / (nodeSorted.length - 1);
-                    var tp = box.left;
+                    let tp = box.left;
                     nodeSorted.forEach((node) => {
                         node.node.positionX = tp;
                         tp += split + node.boundingBox.width();
@@ -65,7 +65,7 @@ export function AlignMenu({ clickWorldPosition }: { clickWorldPosition: [number,
                 onClick={alignator((box, nodes) => {
                     const nodeSorted = nodes.sort((a, b) => a.boundingBox.left - b.boundingBox.left);
                     const split = 100;
-                    var tp = box.left;
+                    let tp = box.left;
                     nodeSorted.forEach((node) => {
                         node.node.positionX = tp;
                         tp += split + node.boundingBox.width();
@@ -82,7 +82,7 @@ export function AlignMenu({ clickWorldPosition }: { clickWorldPosition: [number,
                 onClick={alignator((box, nodes) => {
                     const nodeSorted = nodes.sort((a, b) => b.boundingBox.left - a.boundingBox.left);
                     const split = 100;
-                    var tp = box.right;
+                    let tp = box.right;
                     nodeSorted.forEach((node) => {
                         node.node.positionX = tp - node.boundingBox.width();
                         tp -= split + node.boundingBox.width();
@@ -116,7 +116,7 @@ export function AlignMenu({ clickWorldPosition }: { clickWorldPosition: [number,
                     const totalHeight = nodeSorted.reduce((old, node) => node.boundingBox.height() + old, 0);
                     const totalLeftOverSpace = box.height() - totalHeight;
                     const split = totalLeftOverSpace / (nodeSorted.length - 1);
-                    var tp = box.top;
+                    let tp = box.top;
                     nodeSorted.forEach((node) => {
                         node.node.positionY = tp;
                         tp += split + node.boundingBox.height();
@@ -130,7 +130,7 @@ export function AlignMenu({ clickWorldPosition }: { clickWorldPosition: [number,
                 onClick={alignator((box, nodes) => {
                     const nodeSorted = nodes.sort((a, b) => a.boundingBox.bottom - b.boundingBox.bottom);
                     const split = 100;
-                    var tp = box.top;
+                    let tp = box.top;
                     nodeSorted.forEach((node) => {
                         node.node.positionY = tp;
                         tp += split + node.boundingBox.height();
@@ -147,7 +147,7 @@ export function AlignMenu({ clickWorldPosition }: { clickWorldPosition: [number,
                 onClick={alignator((box, nodes) => {
                     const nodeSorted = nodes.sort((a, b) => b.boundingBox.top - a.boundingBox.top);
                     const split = 100;
-                    var tp = box.bottom;
+                    let tp = box.bottom;
                     nodeSorted.forEach((node) => {
                         node.node.positionY = tp - node.boundingBox.height();
                         tp -= split + node.boundingBox.height();
@@ -168,9 +168,9 @@ export function AlignMenu({ clickWorldPosition }: { clickWorldPosition: [number,
                     const fullWidth = box.width();
                     const columnCount = Math.floor(fullWidth / (NODE_WIDTH + split));
                     const columnSize = fullWidth / columnCount;
-                    var start = box.left;
+                    const start = box.left;
                     nodeSorted.forEach((node) => {
-                        var column = Math.floor(((node.boundingBox.center()[0] - start) / fullWidth) * columnCount);
+                        const column = Math.floor(((node.boundingBox.center()[0] - start) / fullWidth) * columnCount);
                         node.node.positionX = start + column * columnSize;
                     });
                 })}>

@@ -12,7 +12,7 @@ window.addEventListener("load", async () => {
 
     setLoading()
 
-    var search = new URLSearchParams(window.location.search);
+    const search = new URLSearchParams(window.location.search);
 
     if (search.has("iframe")) {
         document.body.classList.add("iframe")
@@ -66,11 +66,11 @@ function setError() {
 }
 
 function updateHeader(name: string, author: string | undefined, comment: string | undefined) {
-    var header = document.querySelector("header") as HTMLElement;
+    const header = document.querySelector("header") as HTMLElement;
     (header.querySelector("h1") as HTMLElement).textContent = name;
     (header.querySelector("span") as HTMLElement).textContent = author || "unknown";
     (header.querySelector("p") as HTMLElement).hidden = author === undefined || author?.trim() === "unknown" || author?.trim() === "";
-    var search = new URLSearchParams(window.location.search);
+    const search = new URLSearchParams(window.location.search);
     (document.querySelector("a#link-app") as HTMLLinkElement).href = "/?load=" + search.get("load");
     (document.querySelector("p#comment") as HTMLParagraphElement).textContent = comment as string;
     setTitle(name)
@@ -87,9 +87,9 @@ async function loadFromUrl(encodedUrl: string | null) {
     if (!encodedUrl) {
         return null;
     }
-    var request = await fetch(encodedUrl);
+    const request = await fetch(encodedUrl);
     if (request.ok) {
-        var data = (await request.json()) as SketchSave;
+        const data = (await request.json()) as SketchSave;
         const upgradedData = upgradeSaveData(data);
         updateHeader(getSketchName(upgradedData), getSketchAuthor(data), getSketchComment(data))
         initGame(upgradedData);
@@ -101,11 +101,11 @@ async function loadFromUrl(encodedUrl: string | null) {
 function initGame(tree: SketchSave) {
     new p5((p5) => {
 
-        var context: ExecutionContext = createExecutionContext(tree, p5 as p5);
-        var seed = 0;
+        const context: ExecutionContext = createExecutionContext(tree, p5 as p5);
+        let seed = 0;
         p5.setup = () => {
             seed = Date.now();
-            var start = getNodeStart(tree);
+            const start = getNodeStart(tree);
             p5.createCanvas(start.settings.width || 400, start.settings.height || 400);
             context.RNG = new Rand(seed.toString());
             //Do we need cleanup ?

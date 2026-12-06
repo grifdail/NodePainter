@@ -28,8 +28,8 @@ export const IcosahedronGeometryNode: NodeDefinition = {
                 }
             ]
         },
-        Port.CacheId(),
-        Port.Hidden.Version(),
+        Port.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {

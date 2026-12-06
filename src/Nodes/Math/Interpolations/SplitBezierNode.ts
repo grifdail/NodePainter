@@ -48,11 +48,11 @@ export const SplitBezierNode: NodeDefinition = {
     settings: [],
 
     getData: (portId, data, context) => {
-        var t = context.getInputValueNumber(data, "t");
-        var start = context.getInputValueVector2(data, "start");
-        var cp1 = context.getInputValueVector2(data, "cp1");
-        var cp2 = context.getInputValueVector2(data, "cp2");
-        var end = context.getInputValueVector2(data, "end");
+        const t = context.getInputValueNumber(data, "t");
+        const start = context.getInputValueVector2(data, "start");
+        const cp1 = context.getInputValueVector2(data, "cp1");
+        const cp2 = context.getInputValueVector2(data, "cp2");
+        const end = context.getInputValueVector2(data, "end");
         const { ppp, p1, pp1, pp2, p3 } = QuadraticBezierPoints(start, cp1, t, cp2, end);
         if (portId === "point") {
             return ppp;

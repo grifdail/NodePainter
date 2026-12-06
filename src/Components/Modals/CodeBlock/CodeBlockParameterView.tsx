@@ -56,7 +56,7 @@ export const ExpressionDiv = styled.div<{ expand?: boolean }>`
   }
 `;
 export const CodeBlockParameterView = ({ expression, id, onChange }: { expression: CodeBlockParameterField; id: string; onChange: (v: CodeBlockParameterField) => void }) => {
-  var availableVariables = useContext(NodeVariableContext);
+  const availableVariables = useContext(NodeVariableContext);
   if (!availableVariables) {
     return null;
   }

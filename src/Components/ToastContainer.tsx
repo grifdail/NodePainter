@@ -52,8 +52,8 @@ const StyledDiv = styled(animated.div)`
 `;
 
 export function ToastContainer() {
-    var toast = useToast((state) => state.toasts);
-    var remove = useToast((state) => state.remove);
+    const toast = useToast((state) => state.toasts);
+    const remove = useToast((state) => state.remove);
 
     const transitions = useTransition(toast, {
         from: { opacity: 0, scale: 0 },

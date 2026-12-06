@@ -13,28 +13,44 @@ import { useCallback, useMemo } from "react";
 import { useTree } from "../../Hooks/useTree";
 import { DropdownInput, DropdownRecordInput } from "../Generics/Inputs/DropdownInput";
 import { node } from "prop-types";
+import { ColorInputDiv } from "../Generics/Inputs/ColorInput";
+import { InputComponent } from "../../Types/InputComponent";
 
 const ImprovedFieldSet = styled(Fieldset)`
   background: color-mix(in srgb, var(--color-property), transparent 90%);
   border: 1px solid color-mix(in srgb, var(--color-property), transparent 50%);
-  padding-right: 2px;
-  padding-left: 30px;
+  padding-right: 0;
+  padding-left: calc(15px + var(--padding-small));
   border-radius: 0 24px 24px 0;
-  margin-right: 15px;
+  margin-right: var(--padding-small);
   height: calc(100% - 2px);
 
   & label {
     width: 80px;
-    flex: 0 0 80px;
+    flex: 0 1 80px;
 
     cursor: pointer;
+  }
+
+  & input:last-of-type, ${ColorInputDiv} {
+     border-radius: var(--padding-small) 24px 24px var(--padding-small);
+  }
+
+  & input[type="range"] {
+    height: 20px;
   }
 `;
 
 export function InputPortView({ y, portData, onClick, onValueChange, nodeId }: { y: number; nodeId: string; portData: PortConnection; onClick: () => void; onValueChange: (newValue: any) => void }) {
     const portDescription = PortTypeDefinitions[portData.type];
     const Icon = portDescription.icon;
-    const PortSettings = portData.options ? DropdownRecordInput : portDescription.inlineInput;
+    let PortSettings: typeof DropdownRecordInput | InputComponent | undefined = portDescription.inlineInput;
+    if (portData.altenateInput && portDescription.alternateInput?.[portData.altenateInput]) {
+        PortSettings = portDescription.alternateInput[portData.altenateInput];
+    }
+    if (portData.options) {
+        PortSettings = DropdownRecordInput
+    }
 
     const portSelection = usePortSelection();
     const hasSelection = portSelection.hasSelection;

@@ -5,15 +5,15 @@ import { NodeData } from "../../Types/NodeData";
 import { TreeStore } from "../../Types/TreeStore";
 
 export function buildBoundingBoxAroundTreeNodes(nodeIds: string[], state: TreeStore) {
-  var nodes = nodeIds.map((id) => {
+  const nodes = nodeIds.map((id) => {
     const n = state.nodes[id];
     return {
       node: n,
       boundingBox: new BoundingBox(n.positionY, n.positionX + NODE_WIDTH, n.positionY + GetNodeHeight(n, state.getNodeTypeDefinition(n)), n.positionX),
     };
   });
-  var defaultBB = nodes[0].boundingBox;
-  var bb = nodes.reduce((old, bb) => old.extend(bb.boundingBox), defaultBB);
+  const defaultBB = nodes[0].boundingBox;
+  const bb = nodes.reduce((old, bb) => old.extend(bb.boundingBox), defaultBB);
   return { bb, nodes };
 }
 export function buildBoundingBoxAroundNode(node: NodeData, state: TreeStore) {

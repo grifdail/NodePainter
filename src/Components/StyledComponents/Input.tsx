@@ -6,11 +6,10 @@ export const Input = styled.input`
   background: ${InputBackgroundColor};
   border: none;
   color: var(--color-text);
-  border-radius: 25px;
+  border-radius: var(--padding-small);
 
   transition: background-color 0.3s;
   text-align: right;
-  padding: var(--padding-small);
   flex-basis: 100px;
   flex-grow: 1;
   flex-shrink: 1;
@@ -20,7 +19,7 @@ export const Input = styled.input`
   position: relative;
 
   padding: var(--padding-tiny);
-  padding-right: 10px;
+  padding-right: var(--padding-small);
 
   &:focus,
   &:hover:not(:disabled) {

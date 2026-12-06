@@ -38,10 +38,10 @@ export const TriangleNode: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var color = context.getInputValueColor(node, "color");
-        var p1 = context.getInputValueVector(node, "corner1") as Vector2;
-        var p2 = context.getInputValueVector(node, "corner2") as Vector2;
-        var p3 = context.getInputValueVector(node, "corner3") as Vector2;
+        const color = context.getInputValueColor(node, "color");
+        const p1 = context.getInputValueVector(node, "corner1") as Vector2;
+        const p2 = context.getInputValueVector(node, "corner2") as Vector2;
+        const p3 = context.getInputValueVector(node, "corner3") as Vector2;
         const fill = context.getInputValueBoolean(node, "fill");
         const lineWidth = context.getInputValueNumber(node, "lineWidth");
         return () => {

@@ -83,7 +83,7 @@ export const MenuContent = memo(() => {
     );
 
     const getClickWorldPosition = useCallback((): [number, number] => {
-        var view = useViewbox.getState();
+        const view = useViewbox.getState();
         return [view.x + window.innerWidth * 0.5 * view.scale, view.y + window.innerHeight * 0.5 * view.scale];
     }, []);
 

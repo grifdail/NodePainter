@@ -22,7 +22,7 @@ export const NoiseNode: NodeDefinition = {
     ...generateOnChangeType(["vector2", "number", "vector3", "vector4"], ["pos", "scale"], []),
     getData: (portId, node, context) => {
         if (portId === "result") {
-            var seed = context.getInputValueNumber(node, "time");
+            const seed = context.getInputValueNumber(node, "time");
             if (node.selectedType === "vector4") {
                 const pos = context.getInputValueVector4(node, "pos");
                 const scale = context.getInputValueVector4(node, "scale");

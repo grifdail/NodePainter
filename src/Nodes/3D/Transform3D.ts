@@ -28,8 +28,8 @@ export const Transform3D: NodeDefinition = {
             type: "quaternion",
             defaultValue: [0, 0, 0, 1],
         },
-        Port.Hidden.CacheId(),
-        Port.Hidden.Version(),
+        Port.Hidden.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {
@@ -41,10 +41,10 @@ export const Transform3D: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var mesh = context.getInputValue(node, "object", "object3d") as any;
-        var rotation = context.getInputValueQuaternion(node, "rotation");
-        var position = context.getInputValueVector3(node, "position");
-        var dimension = context.getInputValueVector3(node, "dimension");
+        const mesh = context.getInputValue(node, "object", "object3d") as any;
+        const rotation = context.getInputValueQuaternion(node, "rotation");
+        const position = context.getInputValueVector3(node, "position");
+        const dimension = context.getInputValueVector3(node, "dimension");
         const element = readFromCacheWithVersion(context, node, () => {
             const self = new Object3D();
             return self;

@@ -52,8 +52,8 @@ export const PhongMaterialNode: NodeDefinition = {
             id: "shininess",
             defaultValue: 30
         },
-        Port.CacheId(),
-        Port.Hidden.Version(),
+        Port.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {

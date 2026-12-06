@@ -22,7 +22,7 @@ export const SumNode: NodeDefinition = {
     ...generateOnChangeType(portTypesWithProperty("additionOperator"), [], ["out"], ["array"]),
     getData: (portId, node, context) => {
         const array = context.getInputValue(node, "array", `array-${node.selectedType}` as PortType) as Array<any>;
-        var operator = PortTypeDefinitions[node.selectedType].additionOperator || ((a, b) => a + b);
+        const operator = PortTypeDefinitions[node.selectedType].additionOperator || ((a, b) => a + b);
         return array.reduce(operator, PortTypeDefinitions[node.selectedType].createDefaultValue());
     },
 };

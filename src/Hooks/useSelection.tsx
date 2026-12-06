@@ -58,14 +58,14 @@ export const useSelection = create<SelectionStore>()(
                 });
             },
             endSelection(end) {
-                var start = get().areaStart;
+                const start = get().areaStart;
                 if (start == null) {
                     return;
                 }
-                var minX = Math.min(start[0], end[0]);
-                var maxX = Math.max(start[0], end[0]);
-                var minY = Math.min(start[1], end[1]);
-                var maxY = Math.max(start[1], end[1]);
+                const minX = Math.min(start[0], end[0]);
+                const maxX = Math.max(start[0], end[0]);
+                const minY = Math.min(start[1], end[1]);
+                const maxY = Math.max(start[1], end[1]);
                 const nodes = getNodesInBoundingBox(new BoundingBox(minY, maxX, maxY, minX));
 
                 set((state) => {

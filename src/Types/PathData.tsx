@@ -14,16 +14,16 @@ export function interpolatePath(path: PathData, pos: number): Vector2 {
     if (path.length < 6) {
         return [path[0], path[1]];
     }
-    var t = (pos % 1) * path[path.length - 1];
+    const t = (pos % 1) * path[path.length - 1];
     for (let i = 3; i < path.length; i += 3) {
         const nextPointX = path[i + 0];
         const nextPointY = path[i + 1];
         const nextPointT = path[i + 2];
         if (t < nextPointT) {
-            var pastPointX = path[i - 3];
-            var pastPointY = path[i - 2];
-            var pastPointT = path[i - 1];
-            var dt = 1 - (nextPointT - t) / (nextPointT - pastPointT);
+            const pastPointX = path[i - 3];
+            const pastPointY = path[i - 2];
+            const pastPointT = path[i - 1];
+            const dt = 1 - (nextPointT - t) / (nextPointT - pastPointT);
             return [lerp(pastPointX, nextPointX, dt), lerp(pastPointY, nextPointY, dt)];
         }
     }
@@ -41,9 +41,9 @@ export function interpolateBezierPath(path: BezierPathData, pos: number): Vector
         return [path[path.length - 4], path[path.length - 3]];
     }
     pos = pos % 1;
-    var stopCount = Math.floor(path.length / 4) - 1;
-    var tPrev = Math.floor(pos * stopCount);
-    var dt = (pos * stopCount) % 1;
+    const stopCount = Math.floor(path.length / 4) - 1;
+    const tPrev = Math.floor(pos * stopCount);
+    const dt = (pos * stopCount) % 1;
     return [p5.prototype.bezierPoint(
         path[tPrev * 4 + 0],
         path[tPrev * 4 + 0] + path[tPrev * 4 + 2],
@@ -60,9 +60,9 @@ export function interpolateBezierPathDir(path: BezierPathData, pos: number): Vec
         return [path[2], path[3]];
     }
     pos = pos % 1;
-    var stopCount = Math.floor(path.length / 4) - 1;
-    var tPrev = Math.floor(pos * stopCount);
-    var dt = (pos * stopCount) % 1;
+    const stopCount = Math.floor(path.length / 4) - 1;
+    const tPrev = Math.floor(pos * stopCount);
+    const dt = (pos * stopCount) % 1;
     return [p5.prototype.bezierTangent(path[tPrev * 4 + 0], path[tPrev * 4 + 0] + path[tPrev * 4 + 2], path[tPrev * 4 + 4] - path[tPrev * 4 + 6], path[tPrev * 4 + 4], dt), p5.prototype.bezierTangent(path[tPrev * 4 + 1], path[tPrev * 4 + 1] + path[tPrev * 4 + 3], path[tPrev * 4 + 5] - path[tPrev * 4 + 7], path[tPrev * 4 + 5], dt)];
 }
 
@@ -80,9 +80,9 @@ export function interpolateSpline(path: Vector2[], pos: number): Vector2 {
         return path[path.length - 1];
     }
     pos = pos % 1;
-    var stopCount = Math.floor(path.length / 4);
-    var tPrev = Math.floor(pos * stopCount);
-    var dt = (pos * stopCount) % 1;
+    const stopCount = Math.floor(path.length / 4);
+    const tPrev = Math.floor(pos * stopCount);
+    const dt = (pos * stopCount) % 1;
     return [
         p5.prototype.bezierPoint(
             path[tPrev * 4 + 0][0],
@@ -109,9 +109,9 @@ export function interpolateSplineDir(path: Vector2[], pos: number): Vector2 {
         return path[path.length - 1];
     }
     pos = pos % 1;
-    var stopCount = Math.floor(path.length / 4) - 1;
-    var tPrev = Math.floor(pos * stopCount);
-    var dt = (pos * stopCount) % 1;
+    const stopCount = Math.floor(path.length / 4) - 1;
+    const tPrev = Math.floor(pos * stopCount);
+    const dt = (pos * stopCount) % 1;
     return [
         p5.prototype.bezierTangent(
             path[tPrev * 4 + 0][0],
@@ -137,9 +137,9 @@ export function interpolateArray<T>(operator: (a: T, b: T, t: number) => T, path
 
 
     pos = pos % 1;
-    var stopCount = Math.floor(path.length - 1);
-    var tPrev = Math.floor(pos * stopCount);
-    var dt = (pos * stopCount) % 1;
+    const stopCount = Math.floor(path.length - 1);
+    const tPrev = Math.floor(pos * stopCount);
+    const dt = (pos * stopCount) % 1;
     return operator(path[tPrev], path[tPrev + 1], dt);
     ;
 }

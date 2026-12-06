@@ -72,7 +72,7 @@ const SliderInputDiv = styled.div`
 
 export function ExponantialSliderInput({ onChange, value, disabled, min, max, valueAtHalfway = 1 }: InputProps<number> & { max: number; min: number, valueAtHalfway: number }) {
 
-    var base = Math.log(1 / valueAtHalfway) / Math.log(1 / 0.5);
+    const base = Math.log(1 / valueAtHalfway) / Math.log(1 / 0.5);
 
 
     const exp = useCallback((val: number) => {
@@ -84,7 +84,7 @@ export function ExponantialSliderInput({ onChange, value, disabled, min, max, va
     }, [base])
 
     const changeSlider = useCallback((value: number) => {
-        var v = exp(value);
+        const v = exp(value);
         const trueValue = Math.min(max, Math.max(min, lerp(min, max, v)))
         onChange(trueValue);
     }, [exp, max, min, onChange])

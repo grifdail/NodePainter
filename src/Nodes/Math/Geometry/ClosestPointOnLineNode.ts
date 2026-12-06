@@ -31,7 +31,7 @@ export const ClosestPointOnLineNode: NodeDefinition = {
         const end = context.getInputValueVector(node, "end");
         const target = context.getInputValueVector(node, "target");
         const bound = context.getInputValueBoolean(node, "bound");
-        var result = ClosestPointOnLineNode.fn?.(start, end, target, bound) || PortTypeDefinitions[node.dataOutputs.distance.type].createDefaultValue();;
+        const result = ClosestPointOnLineNode.fn?.(start, end, target, bound) || PortTypeDefinitions[node.dataOutputs.distance.type].createDefaultValue();;
 
         return result;
 

@@ -25,8 +25,8 @@ export const AmbientLightNode: NodeDefinition = {
             type: "number",
             defaultValue: 0.3
         },
-        Port.CacheId(),
-        Port.Hidden.Version(),
+        Port.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {

@@ -23,8 +23,8 @@ export const MatcapMaterialNode: NodeDefinition = {
             id: "texture",
             defaultValue: null
         },
-        Port.CacheId(),
-        Port.Hidden.Version(),
+        Port.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {

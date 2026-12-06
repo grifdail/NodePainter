@@ -47,8 +47,8 @@ export const GridLoopNode: NodeDefinition = {
     dataInputs: [
         Port.vector2("size", [10, 10]),
         Port.drawing2d("value"),
-        Port.Hidden.CacheId(),
-        Port.Hidden.Version(),
+        Port.Hidden.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [Port.drawing2d("output")],
     tags: ["3D"],

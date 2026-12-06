@@ -15,7 +15,7 @@ export function createCustomShader(def: NodeDefinition, state: TreeStore) {
     const end = `${def.id}-end`;
     const callNodDef: NodeDefinition = {
         ...def,
-        dataInputs: [...def.dataInputs, Port.CacheId()],
+        dataInputs: [...def.dataInputs, Port.cacheId()],
     };
     state.customNodes[def.id] = callNodDef;
     const startNodeDef: NodeDefinition = {

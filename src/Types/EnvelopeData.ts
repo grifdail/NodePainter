@@ -28,7 +28,7 @@ export function interpolateEnvelope(envelope: EnvelopeData, pos: number): number
     if (pos <= prev.pos) {
         return prev.height;
     }
-    for (var stop of envelope) {
+    for (const stop of envelope) {
         if (pos < stop.pos) {
             return lerp(prev.height, stop.height, evaluate(prev.lerp, clamp01(map(prev.pos, stop.pos, pos))))
 

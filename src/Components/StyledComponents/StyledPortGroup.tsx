@@ -26,7 +26,7 @@ export const StyledPortGroup = styled.g`
     stroke-dasharray: 4 1;
   }
 
-  & svg {
+  & > g > svg {
     color: var(--color-property);
   }
 
@@ -39,7 +39,7 @@ export const StyledPortGroup = styled.g`
   & circle {
     transform: scale(1);
     transition: transform 0.2s;
-    transform-origin: 0 15px;
+    transform-origin: 0 0px;
   }
   &.selected circle {
     //transform: scale(1.2);
@@ -53,4 +53,6 @@ export const StyledPortGroup = styled.g`
       cursor: not-allowed;
     }
   }
+
+
 `;

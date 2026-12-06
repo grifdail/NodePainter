@@ -12,7 +12,7 @@ export function PNGZipExporter(): CanvasExporter {
       return Promise.resolve();
     },
     addFrame(canvas) {
-      var url = `frame-${imageCount}.png`;
+      const url = `frame-${imageCount}.png`;
       canvas.canvas.toBlob((blob: Blob) => {
         zip.file(url, blob);
       });

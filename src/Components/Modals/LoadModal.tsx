@@ -67,7 +67,7 @@ export function LoadModal({ close }: { close: () => void }) {
 
   const onValidateFile = (file: string) => {
     try {
-      var parsed = JSON.parse(file);
+      const parsed = JSON.parse(file);
       useDialog.getState().openConfirm(
         (isConfirmed) => {
           if (isConfirmed) {
@@ -88,7 +88,7 @@ export function LoadModal({ close }: { close: () => void }) {
   const { getRootProps, getInputProps } = useDropzone({
     onDrop: (acceptedFiles) => {
       if (acceptedFiles.length >= 1) {
-        var file = acceptedFiles[0];
+        const file = acceptedFiles[0];
         const reader = new FileReader();
 
         reader.onabort = () => console.log("file reading was aborted");
@@ -106,13 +106,13 @@ export function LoadModal({ close }: { close: () => void }) {
   });
 
   function createShareUrl(toBeLoaded: string, prefix: string): string {
-    var url = new URL(`${window.location.protocol}//${window.location.host}${prefix}`);
+    const url = new URL(`${window.location.protocol}//${window.location.host}${prefix}`);
     url.searchParams.append("load", toBeLoaded);
     return url.toString();
   }
 
-  var editUrl = createShareUrl(url, "/");
-  var shareUrl = createShareUrl(url, "/preview.html");
+  const editUrl = createShareUrl(url, "/");
+  const shareUrl = createShareUrl(url, "/preview.html");
 
   return (
     <Modal

@@ -31,8 +31,8 @@ export const Atan2Node: NodeDefinition = {
     settings: [],
     getData: (portId, node, context) => {
         if (portId === "result") {
-            var a = context.getInputValueNumber(node, "y");
-            var b = context.getInputValueNumber(node, "x");
+            const a = context.getInputValueNumber(node, "y");
+            const b = context.getInputValueNumber(node, "x");
             return Math.atan2(a, b);
         }
     },

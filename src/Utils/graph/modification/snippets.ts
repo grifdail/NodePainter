@@ -49,7 +49,7 @@ export function loadSnippet(snippet: Snippet, tree: TreeStore, pos: Vector2, gra
 }
 
 export function extractSnipet(name: string, nodeIds: string[], tree: TreeStore): Snippet {
-    var { bb, nodes } = buildBoundingBoxAroundTreeNodes(nodeIds, tree);
+    const { bb, nodes } = buildBoundingBoxAroundTreeNodes(nodeIds, tree);
     return {
         nodes: nodes.map((node) => structuredClone(node.node)),
         offset: bb.center(),

@@ -21,7 +21,7 @@ export const AxisAngleNode: NodeDefinition = {
     const axis = context.getInputValueVector3(node, "axis");
     const angle = context.getInputValueNumber(node, "angle");
     const axisNorm = vectorNormalize(axis);
-    var tq = new Quaternion().setFromAxisAngle(new Vector3(...axisNorm), angle);
+    const tq = new Quaternion().setFromAxisAngle(new Vector3(...axisNorm), angle);
     return toQuaternion(tq);
   },
 };

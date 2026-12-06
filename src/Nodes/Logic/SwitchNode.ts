@@ -21,11 +21,11 @@ export const SwitchNode: NodeDefinition = {
     settings: [SettingGenerator.bool("evalall", false, { label: "Evaluate anyway", tooltip: "When this is true, both option will be evaluated" })],
     ...generateOnChangeType(portTypesWithTags(["common"]), ["true", "false"], ["result"]),
     getData: (portId, node, context) => {
-        var input = context.getInputValueBoolean(node, "condition");
+        const input = context.getInputValueBoolean(node, "condition");
         const evalAnyway = context.getSetting(node, "evalall");
         if (evalAnyway) {
-            var t = context.getInputValue(node, "true", node.selectedType);
-            var f = context.getInputValue(node, "false", node.selectedType);
+            const t = context.getInputValue(node, "true", node.selectedType);
+            const f = context.getInputValue(node, "false", node.selectedType);
             return input ? t : f;
         }
         if (input) {

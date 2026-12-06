@@ -38,8 +38,8 @@ export const PointLightNode: NodeDefinition = {
             type: "number",
             defaultValue: 2
         },
-        Port.CacheId(),
-        Port.Hidden.Version(),
+        Port.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {

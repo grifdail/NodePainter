@@ -111,7 +111,7 @@ export function applyConstraint<T>(value: T, previousValue: T, constraints: Cons
         return value;
     }
     constraints.forEach((constraint) => {
-        var oldValue = value;
+        const oldValue = value;
         value = (ConstrainDefinition[constraint.id] as (value: T, previousValue: T, ...params: any[]) => T)(value, previousValue, ...constraint.params) as T;
         previousValue = oldValue;
     });

@@ -16,7 +16,7 @@ export const ProgressNode: NodeDefinition = {
     dataOutputs: [Port.number("progress"), Port.Hidden.number("loopCount")],
     settings: [{ id: "preview-duration", defaultValue: 1, type: "number", globalKey: "progress" }],
     getData: (portId, node, context) => {
-        var value = context.getGlobalSetting<number>("progress") || 1;
+        const value = context.getGlobalSetting<number>("progress") || 1;
         const offset = node.dataInputs["offset"] ? context.getInputValueNumber(node, "offset") : 0;
         const scale = node.dataInputs["scale"] ? context.getInputValueNumber(node, "scale") : 1;
         if (portId === "progress") {
@@ -26,7 +26,7 @@ export const ProgressNode: NodeDefinition = {
         }
     },
     getShaderCode(node, context) {
-        var value = context.getGlobalSetting<number>("progress") || 1;
+        const value = context.getGlobalSetting<number>("progress") || 1;
         if (node.dataInputs["offset"]) {
             return `float ${context.getShaderVar(node, "progress", "number", true)} = mod(time / (${convertToShaderNumber(value)} * 1000.0) + ${context.getShaderVar(node, "offset", "number")}, 1.0) * ${context.getShaderVar(node, "scale", "number")};`;
         }

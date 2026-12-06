@@ -16,10 +16,10 @@ export const DetectThresholdNode: NodeDefinition = {
     dataInputs: [
         Port.number("in"),
         Port.number("target"),
-        Port.Dropdown("direction", Direction),
-        Port.Tick(),
-        Port.Reset(),
-        Port.CacheId()],
+        Port.dropdown("direction", Direction),
+        Port.tick(),
+        Port.reset(),
+        Port.cacheId()],
     dataOutputs: [Port.bool("out")],
     tags: ["State"],
     settings: [],
@@ -32,7 +32,7 @@ export const DetectThresholdNode: NodeDefinition = {
             if (previous === undefined) {
                 previous = [false, current];
             }
-            // eslint-disable-next-line react-hooks/rules-of-hooks
+             
 
             const signPrevious = Math.sign(previous[1] - target);
             const signCurrent = Math.sign(current - target);

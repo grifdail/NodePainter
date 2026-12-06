@@ -76,15 +76,15 @@ export const FindBestNode: NodeDefinition = {
             return -1;
         }
         context.blackboard[`${node.id}-count`] = array.length;
-        var descending = node.settings.descending
-        var bestElement = -1;
-        var bestScore = descending ? Number.POSITIVE_INFINITY : Number.NEGATIVE_INFINITY
+        const descending = node.settings.descending
+        let bestElement = -1;
+        let bestScore = descending ? Number.POSITIVE_INFINITY : Number.NEGATIVE_INFINITY
         context.pushIterationLevel()
         for (let i = 0; i < array.length; i++) {
             context.blackboard[`${node.id}-index`] = i;
             context.blackboard[`${node.id}-value`] = array[i];
             context.setIterationIndex(i);
-            var result = context.getInputValueNumber(node, "score");
+            const result = context.getInputValueNumber(node, "score");
             if (descending) {
                 if (result <= bestScore) {
                     bestElement = i;

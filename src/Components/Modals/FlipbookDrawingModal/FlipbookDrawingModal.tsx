@@ -174,7 +174,7 @@ function usePlayModeControl(playMode: string, fps: number, animation: Flipbook, 
         if (playMode === "pause") {
             return;
         }
-        let timeStart = Date.now();
+        const timeStart = Date.now();
         let currentFrame = 0;
         const update = () => {
             const time = (Date.now() - timeStart) / 1000;

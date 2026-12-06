@@ -23,7 +23,7 @@ export const HexGridNode: NodeDefinition = {
         Port.Hidden.vector2("start", createVector2(0, 0)),
         Port.Hidden.vector2("end", createVector2(1, 1)),
         Port.bool("regularGrid", false),
-        Port.Dropdown("type", HexType)
+        Port.dropdown("type", HexType)
     ],
     dataOutputs: [
         Port.vector2("pos"),
@@ -49,7 +49,7 @@ export const HexGridNode: NodeDefinition = {
             const x = index[0];
             const y = index[1];
             const v = type === HexType.FlatTop ? createVector2(x * 0.75, (y + ((x % 2) ? 0.5 : 0)) * SQRT3_2) : createVector2((x + ((y % 2) ? 0.5 : 0)) * SQRT3_2, y * 0.75);
-            let vv = vectorDivision(v, max);
+            const vv = vectorDivision(v, max);
 
             return [
                 lerp(start[0], end[0], vv[0]),

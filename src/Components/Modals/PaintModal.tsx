@@ -55,7 +55,7 @@ const ToolDiv = styled.div`
 `;
 
 export function PaintModal() {
-    var paintingState = usePainting();
+    const paintingState = usePainting();
 
     const onClear = () => {
         useDialog.getState().openConfirm((confirmed) => {
@@ -68,7 +68,7 @@ export function PaintModal() {
         });
     };
 
-    var currentTool = Tools[paintingState.tool];
+    const currentTool = Tools[paintingState.tool];
     return (
         <Modal
             onClose={paintingState.close}

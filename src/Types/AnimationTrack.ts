@@ -46,7 +46,7 @@ export function interpolateAnimation(track: AnimationTrack, pos: number): any {
     }
 
     const lerp = PortTypeDefinitions[track.type].lerpOperator;
-    for (var stop of track.keyframes) {
+    for (const stop of track.keyframes) {
         if (pos < stop.pos) {
             if (lerp) {
                 return lerp(prev.value, stop.value, evaluate(prev.lerp, clamp01(map(prev.pos, stop.pos, pos))));

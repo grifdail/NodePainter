@@ -53,7 +53,7 @@ export function GraphContextMenu({ onContextMenu, anchorPoint, state, onClose, f
     );
 
     const clickWorldPosition = useMemo((): [number, number] => {
-        var view = useViewbox.getState();
+        const view = useViewbox.getState();
         return [view.x + anchorPoint.x * view.scale, view.y + anchorPoint.y * view.scale];
     }, [anchorPoint.x, anchorPoint.y]);
 
@@ -70,7 +70,7 @@ export function GraphContextMenu({ onContextMenu, anchorPoint, state, onClose, f
         return (nodeLibrary.filter((node) => favNodes.includes(node.id)) as any).toSorted(mostRecentSorting).slice(0, 5) as NodeDefinition[];
     }, [nodeLibrary, mostRecentSorting, favNodes]);
 
-    var theme = useColorScheme();
+    const theme = useColorScheme();
 
     return (
         <ControlledMenu theming={theme} anchorPoint={anchorPoint} state={state} direction="right" onClose={onClose} overflow="auto">

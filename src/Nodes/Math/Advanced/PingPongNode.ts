@@ -35,12 +35,12 @@ export const PingPongNode: NodeDefinition = {
     settings: [],
     getData: (portId, node, context) => {
         if (portId === "result") {
-            var t = context.getInputValueNumber(node, "t");
-            var min = context.getInputValueNumber(node, "min");
-            var max = context.getInputValueNumber(node, "max");
-            var alignedT = t - min;
-            var range = max - min;
-            var tt = alignedT % (2 * range);
+            const t = context.getInputValueNumber(node, "t");
+            const min = context.getInputValueNumber(node, "min");
+            const max = context.getInputValueNumber(node, "max");
+            const alignedT = t - min;
+            const range = max - min;
+            const tt = alignedT % (2 * range);
             return tt >= range ? 2 * range - tt : tt;
         }
     },

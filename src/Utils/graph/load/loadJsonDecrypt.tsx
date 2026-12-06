@@ -4,8 +4,8 @@ import { SketchSave } from "../../../Types/SketchTemplate";
 import { closeAllPopup } from "../../../Actions/navigationAction";
 
 export async function loadJsonDecrypt(parse: any) {
-    var codec = createClient("lzma");
-    var result = await codec.decompress(parse);
+    const codec = createClient("lzma");
+    const result = await codec.decompress(parse);
     if (result) {
         useTree.getState().loadTemplate(result as SketchSave);
         window.history.replaceState(null, "", "/");
@@ -14,6 +14,6 @@ export async function loadJsonDecrypt(parse: any) {
 }
 
 export async function compressSketchJson(sketch: SketchSave): Promise<string> {
-    var codec = createClient("lzma");
+    const codec = createClient("lzma");
     return await codec.compress(sketch);
 }

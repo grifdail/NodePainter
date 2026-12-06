@@ -13,8 +13,8 @@ export const PoissonDiskNode: NodeDefinition = {
     description: "Generate an number of 2d points uniformely distributed on the unit square.",
     dataInputs: [
         Port.number("min-dist", 0.01),
-        Port.CacheId(),
-        Port.Hidden.Version(),
+        Port.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [Port["array-vector2"]("points")],
 
@@ -35,7 +35,7 @@ function poissonDisk(minDist: number, rng: Rand, tries: number = 20) {
     const candidates: Vector2[] = [];
     const minDistSq = minDist * minDist;
 
-    var startPoint: Vector2 = [rng.next(), rng.next()];
+    const startPoint: Vector2 = [rng.next(), rng.next()];
     const cellSize = minDist / Math.sqrt(2);
     const grid = new CellGrid(cellSize);
     points.push(startPoint);
@@ -49,7 +49,7 @@ function poissonDisk(minDist: number, rng: Rand, tries: number = 20) {
             const radius = rng.next() * minDist + minDist;
             const newPoint: Vector2 = [currentPoint[0] + Math.cos(alpha) * radius, currentPoint[1] + Math.sin(alpha) * radius];
             if (newPoint[0] > 0 && newPoint[0] <= 1 && newPoint[1] > 0 && newPoint[1] <= 1) {
-                var neightbors = grid.getNeightbors(newPoint);
+                const neightbors = grid.getNeightbors(newPoint);
                 if (neightbors.length === 0 || neightbors.every((point) => vectorSquareDistance(newPoint, point) > minDistSq)) {
                     candidates.push(newPoint);
                     points.push(newPoint);
@@ -71,8 +71,8 @@ class CellGrid {
         this.data[this.getKey(vec)] = vec;
     }
     getNeightbors(vec: Vector2) {
-        var { x, y } = this.getCellCoordinate(vec);
-        var result = [];
+        const { x, y } = this.getCellCoordinate(vec);
+        const result = [];
         if (this.data[`${x - 1}_${y - 1}`]) {
             result.push(this.data[`${x - 1}_${y - 1}`]);
         }
@@ -104,13 +104,13 @@ class CellGrid {
     }
 
     private getKey(vec: Vector2) {
-        var { x, y } = this.getCellCoordinate(vec);
+        const { x, y } = this.getCellCoordinate(vec);
         return `${x}_${y}`;
     }
 
     private getCellCoordinate(vec: Vector2) {
-        var x = Math.floor(vec[0] / this.cellSize);
-        var y = Math.floor(vec[1] / this.cellSize);
+        const x = Math.floor(vec[0] / this.cellSize);
+        const y = Math.floor(vec[1] / this.cellSize);
         return { x, y };
     }
 }

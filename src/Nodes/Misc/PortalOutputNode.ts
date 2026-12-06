@@ -15,7 +15,7 @@ export const PortalOutputNode: NodeDefinition = {
     settings: [],
     getData: (portId, node, context) => {
         if (node.pairedNode) {
-            var pair = context.getNodeData(node.pairedNode)
+            const pair = context.getNodeData(node.pairedNode)
             return context.getInputValue(pair, portId, node.selectedType);
         }
 

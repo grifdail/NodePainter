@@ -37,8 +37,8 @@ export const ScaleNode: NodeDefinition = {
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["vec"], ["out"]),
     getData: (portId, node, context) => {
-        var a = context.getInputValueVector(node, "vec");
-        var b = context.getInputValueNumber(node, "scale");
+        const a = context.getInputValueVector(node, "vec");
+        const b = context.getInputValueNumber(node, "scale");
         return enforceCorrectVectorTypeForNode(node, vectorScale(a, b));
     },
     getShaderCode(node, context) {

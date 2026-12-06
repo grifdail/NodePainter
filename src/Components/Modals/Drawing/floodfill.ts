@@ -38,21 +38,21 @@ export function floodFill(seed: vec, fillColor: number[], graphics: Graphics, se
     graphics.loadPixels();
 
     let index = 4 * (graphics.width * seed.y + seed.x) * graphics.pixelDensity();
-    let seedColor: Vector4 = [graphics.pixels[index], graphics.pixels[index + 1], graphics.pixels[index + 2], graphics.pixels[index + 3]];
+    const seedColor: Vector4 = [graphics.pixels[index], graphics.pixels[index + 1], graphics.pixels[index + 2], graphics.pixels[index + 3]];
 
     let queue = [];
     queue.push(seed);
 
-    let visited: any = { [index]: true };
+    const visited: any = { [index]: true };
 
     while (queue.length > 0 && queue.length < 1000000) {
-        let current = queue.shift();
+        const current = queue.shift();
         if (current === undefined) {
             continue;
         }
 
         index = 4 * (graphics.width * current.y + current.x) * graphics.pixelDensity();
-        let color: Vector4 = [graphics.pixels[index], graphics.pixels[index + 1], graphics.pixels[index + 2], graphics.pixels[index + 3]];
+        const color: Vector4 = [graphics.pixels[index], graphics.pixels[index + 1], graphics.pixels[index + 2], graphics.pixels[index + 3]];
 
         if (!arrayEquals(color, seedColor, sensibility)) {
             continue;

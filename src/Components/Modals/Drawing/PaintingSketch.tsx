@@ -37,9 +37,9 @@ const Preview = styled.div<{ scale: number; basis: number }>`
 
 export function PaintingSketch({ onSaveGraphics }: { onSaveGraphics: (g: Graphics) => void }) {
   const [ref, { width, height }] = useMeasure();
-  var paintingState = usePainting();
+  const paintingState = usePainting();
 
-  var smallestDim = Math.min(1, Math.min((width || paintingState.width || 400) / paintingState.width, (height || paintingState.height || 400) / paintingState.height));
+  const smallestDim = Math.min(1, Math.min((width || paintingState.width || 400) / paintingState.width, (height || paintingState.height || 400) / paintingState.height));
   return (
     <Preview scale={smallestDim} basis={paintingState.width}>
       <div ref={ref}>
@@ -56,12 +56,12 @@ type MySketchProps = SketchProps & {
 
 export const sketch: Sketch<MySketchProps> = (p5) => {
   let paintingState: PaintingStore | null = null;
-  var onSaveGraphics: (g: Graphics) => void = () => {};
-  var clearCount = 0;
-  var scale = 0;
-  var startMousePosition: [number, number] | null = null;
+  let onSaveGraphics: (g: Graphics) => void = () => {};
+  let clearCount = 0;
+  let scale = 0;
+  let startMousePosition: [number, number] | null = null;
 
-  var graphic: Graphics | null = null;
+  let graphic: Graphics | null = null;
 
   let mouseJustPressed = false;
 
@@ -77,13 +77,13 @@ export const sketch: Sketch<MySketchProps> = (p5) => {
   };
 
   p5.updateWithProps = (props: MySketchProps) => {
-    var firstInit = paintingState == null;
+    const firstInit = paintingState == null;
     paintingState = props.painting;
     onSaveGraphics = props.onSaveGraphics;
     scale = props.scale;
 
     if (paintingState.width !== p5.width || paintingState.height !== p5.height || firstInit || paintingState.clearCount !== clearCount) {
-      var canvas = p5.createCanvas(paintingState?.width || 400, paintingState?.height || 400);
+      const canvas = p5.createCanvas(paintingState?.width || 400, paintingState?.height || 400);
       graphic = p5.createGraphics(paintingState?.width || 400, paintingState?.height || 400);
       graphic.pixelDensity(1);
       graphic.noSmooth();
@@ -139,7 +139,7 @@ export const sketch: Sketch<MySketchProps> = (p5) => {
     }
     p5.clear(0, 0, 0, 0);
     p5.image(graphic, 0, 0);
-    var tool = Tools[paintingState.tool];
+    const tool = Tools[paintingState.tool];
     if (mouseJustPressed) {
       mouseJustPressed = false;
       startMousePosition = [p5.mouseX / scale, p5.mouseY / scale];
@@ -167,7 +167,7 @@ export const sketch: Sketch<MySketchProps> = (p5) => {
     }
 
     if (tool.onPreview !== undefined) {
-      var hasPointer = matchMedia("(pointer:fine)").matches;
+      const hasPointer = matchMedia("(pointer:fine)").matches;
       tool.onPreview(p5, paintingState, [p5.mouseX / scale, p5.mouseY / scale], [p5.pmouseX / scale, p5.pmouseY / scale], startMousePosition, hasPointer);
     }
   };

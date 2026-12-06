@@ -35,8 +35,8 @@ export const StepNode: NodeDefinition = {
     settings: [],
     getData: (portId, node, context) => {
         if (portId === "result") {
-            var value = context.getInputValueNumber(node, "value");
-            var step = context.getInputValueNumber(node, "step");
+            const value = context.getInputValueNumber(node, "value");
+            const step = context.getInputValueNumber(node, "step");
             return Math.floor(clamp01(value) * step) / step;
         }
     },

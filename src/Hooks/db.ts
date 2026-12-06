@@ -62,7 +62,7 @@ export function useAllSavedFunction(): [Sketch[] | undefined, (name: string, fun
 }
 
 export function saveSketchWithNamePrompt(saveSketch: (name: string, content: SketchSave) => void) {
-  var tree = useTree.getState();
+  const tree = useTree.getState();
   const name = tree.getSketchName();
   if (name === SKETCH_DEFAULT_NAME) {
     useDialog.getState().openPrompt(

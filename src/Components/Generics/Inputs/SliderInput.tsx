@@ -66,21 +66,31 @@ const SliderInputDiv = styled.div`
 `;
 
 export function SliderInput({ onChange, value, disabled, min, max, step = 1 }: InputProps<number> & { max: number; min: number, step: number }) {
-  return (
-    <SliderInputDiv>
-      <input
-        type="range"
-        value={value}
-        min={min}
-        max={max}
-        step={step}
-        onChange={(e) => onChange(parseFloat(e.target.value))}
-        disabled={disabled}
-      />
-      <NumberInput
-        value={value}
-        onChange={onChange}
-        disabled={disabled}></NumberInput>
-    </SliderInputDiv>
-  );
+    return (
+        <SliderInputDiv>
+            <input
+                type="range"
+                value={value}
+                min={min}
+                max={max}
+                step={step}
+                onChange={(e) => onChange(parseFloat(e.target.value))}
+                disabled={disabled}
+            />
+            <NumberInput
+                value={value}
+                onChange={onChange}
+                disabled={disabled}></NumberInput>
+        </SliderInputDiv>
+    );
 }
+
+export function SliderInputFromConstraint({ constrains, ...props }: InputProps<number>) {
+    const [min, max] = constrains?.find(a => a.id === "Clamp")?.params || [0, 1];
+    const step = Math.min(Math.abs(max - min) * 0.01, 1)
+    return (
+        <SliderInput  {...props} max={max} min={min} step={step} />
+
+    );
+}
+

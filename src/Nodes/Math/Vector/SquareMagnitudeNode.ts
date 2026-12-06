@@ -31,7 +31,7 @@ export const SquareMagnitudeNode: NodeDefinition = {
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["vec"], []),
     getData: (portId, node, context) => {
-        var vec = context.getInputValueVector(node, "vec");
+        const vec = context.getInputValueVector(node, "vec");
         return vectorSquareMagnitude(vec);
     },
     getShaderCode(node, context) {

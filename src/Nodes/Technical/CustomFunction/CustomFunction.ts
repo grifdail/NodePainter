@@ -20,7 +20,7 @@ export const CustomFunction: NodeDefinition = {
         }
         context.functionStack.push(context.createFunctionContext(node));
 
-        var result = context.getInputValue(source, portId, node.dataOutputs[portId].type);
+        const result = context.getInputValue(source, portId, node.dataOutputs[portId].type);
         context.functionStack.pop();
         return result;
     },

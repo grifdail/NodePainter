@@ -33,8 +33,8 @@ export const DivideNode: NodeDefinition = {
     settings: [],
     ...generateOnChangeType(portTypesWithProperty("divisionOperator"), ["a", "b"], ["out"]),
     getData: (portId, node, context) => {
-        var a = context.getInputValueVector(node, "a");
-        var b = context.getInputValueVector(node, "b");
+        const a = context.getInputValueVector(node, "a");
+        const b = context.getInputValueVector(node, "b");
         const operator = PortTypeDefinitions[node.selectedType].divisionOperator;
         if (operator) {
             return operator(a, b);

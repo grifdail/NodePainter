@@ -15,8 +15,8 @@ export const ArrayNode: NodeDefinition = {
 
     dataInputs: [
         { id: "array", type: "array-drawing2d", defaultValue: null },
-        Port.Hidden.CacheId(),
-        Port.Hidden.Version(),
+        Port.Hidden.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {

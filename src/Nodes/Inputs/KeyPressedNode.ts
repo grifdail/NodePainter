@@ -122,7 +122,7 @@ export const KeyPressedNode: NodeDefinition = {
         },
     ],
     getData: (portId, node, context) => {
-        var key = node.settings.key as string;
+        const key = node.settings.key as string;
         return context.p5.keyIsDown(KeyCodes[key]);
     },
 };

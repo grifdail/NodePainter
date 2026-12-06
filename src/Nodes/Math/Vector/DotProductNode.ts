@@ -35,8 +35,8 @@ export const DotProductNode: NodeDefinition = {
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "true-vector"], ["array"]), ["a", "b"], []),
     getData: (portId, node, context) => {
-        var a = context.getInputValueVector(node, "a");
-        var b = context.getInputValueVector(node, "b");
+        const a = context.getInputValueVector(node, "a");
+        const b = context.getInputValueVector(node, "b");
         return vectorDotProduct(a, b);
     },
     getShaderCode(node, context) {

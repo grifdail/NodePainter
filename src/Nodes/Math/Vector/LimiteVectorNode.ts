@@ -37,8 +37,8 @@ export const LimitVectorNode: NodeDefinition = {
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["vec"], ["out"]),
     getData: (portId, node, context) => {
-        var a = context.getInputValueVector(node, "vec");
-        var magnitude = context.getInputValueNumber(node, "magnitude");
+        const a = context.getInputValueVector(node, "vec");
+        const magnitude = context.getInputValueNumber(node, "magnitude");
         return enforceCorrectVectorTypeForNode(node, vectorLimitMagnitude(a, magnitude));
     },/*
   getShaderCode(node, context) {

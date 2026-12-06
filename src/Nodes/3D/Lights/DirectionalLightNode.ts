@@ -41,8 +41,8 @@ export const DirectionalLightNode: NodeDefinition = {
                 1,
                 0
             ]
-        }, Port.CacheId(),
-        Port.Hidden.Version(),
+        }, Port.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {

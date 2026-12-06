@@ -14,7 +14,7 @@ export const ComposeStruct: NodeDefinition = {
     settings: [
     ],
     getData: (portId, node, context) => {
-        var a = Object.entries(node.dataInputs).reduce((old, [key, value]) => {
+        const a = Object.entries(node.dataInputs).reduce((old, [key, value]) => {
             return { ...old, [key]: context.getInputValue(node, key, value.type), __metaFields: { ...old.__metaFields, [key]: value.type } };
         }, { __metaFields: {}, __metaStructType: node.settings.structId });
         return a;

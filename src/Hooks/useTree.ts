@@ -99,7 +99,7 @@ export const useTree = create<TreeStore>()((set, get) => {
         addEdge(sourceId: string, sourcePort: string, targetId: string, targetPort: string) {
             set(
                 produce((tree: TreeStore) => {
-                    let node = tree.nodes[targetId] as NodeData;
+                    const node = tree.nodes[targetId] as NodeData;
                     const port = node.dataInputs[targetPort];
 
                     // If were binding data port.
@@ -595,11 +595,11 @@ export const useTree = create<TreeStore>()((set, get) => {
         convertPortToNode(nodeId, id, role) {
             const node = get().getNode(nodeId);
             if (role === "input") {
-                let port = node.dataInputs[id];
+                const port = node.dataInputs[id];
                 if (!port) {
                     return;
                 }
-                let newNode = get().addNode("Misc/Value", node.positionX - NODE_WIDTH - 200, node.positionY, (node, def) => {
+                const newNode = get().addNode("Misc/Value", node.positionX - NODE_WIDTH - 200, node.positionY, (node, def) => {
                     setNodeVariantType(node, def, port.type);
                     node.dataInputs.value.ownValue = structuredClone(port.ownValue);
                     node.dataInputs.value.connectedNode = port.connectedNode;
@@ -616,7 +616,7 @@ export const useTree = create<TreeStore>()((set, get) => {
                 if (!port) {
                     return;
                 }
-                let newNode = get().addNode("Misc/Value", node.positionX + NODE_WIDTH + 200, node.positionY, (node, def) => {
+                const newNode = get().addNode("Misc/Value", node.positionX + NODE_WIDTH + 200, node.positionY, (node, def) => {
                     setNodeVariantType(node, def, port.type);
                     node.settings.name = port.label || port.id;
                     node.dataInputs.value.hasConnection = true;
@@ -652,7 +652,7 @@ function implementTreeStoreProxy(get: () => TreeStore, set: (partial: TreeStore 
         parameterProxies: [],
         addParameterProxy: function (p: ParameterProxy): void {
             set(s => {
-                var index = s.parameterProxies.find(e => areParameterProxyEquals(e, p));
+                const index = s.parameterProxies.find(e => areParameterProxyEquals(e, p));
                 if (index) {
                     return {};
                 }

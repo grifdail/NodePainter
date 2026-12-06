@@ -40,10 +40,10 @@ export const RectNode: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var color = context.getInputValueColor(node, "color");
-        var p1 = context.getInputValueVector(node, "corner");
-        var width = context.getInputValueNumber(node, "width");
-        var height = context.getInputValueNumber(node, "height");
+        const color = context.getInputValueColor(node, "color");
+        const p1 = context.getInputValueVector(node, "corner");
+        const width = context.getInputValueNumber(node, "width");
+        const height = context.getInputValueNumber(node, "height");
         const fill = context.getInputValueBoolean(node, "fill");
         const lineWidth = context.getInputValueNumber(node, "lineWidth");
         const cornerRadius = context.getInputValueNumber(node, "cornerRadius");

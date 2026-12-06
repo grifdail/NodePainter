@@ -31,8 +31,8 @@ export const BlendingNode: NodeDefinition = {
     dataOutputs: [Port.drawing2d("out")],
     settings: [{ id: "mode", type: "dropdown", defaultValue: "Blend", options: ["Blend", "Add", "Darkest", "Lightest", "Difference", "Exclusion", "Multiply", "Screen", "Replace", "Remove", "Overlay", "Hard_light", "Soft_light", "Dodge", "Burn"] }],
     getData(portId, data, context) {
-        var mode = data.settings.mode as string;
-        var drawing = context.getInputValueDrawing(data, "drawing");
+        const mode = data.settings.mode as string;
+        const drawing = context.getInputValueDrawing(data, "drawing");
         return () => {
             context.target.blendMode((context.p5 as any)[mode.toUpperCase()] as BLEND_MODE);
             drawing();

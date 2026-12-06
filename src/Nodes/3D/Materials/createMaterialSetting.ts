@@ -81,7 +81,7 @@ export function updateTreeMaterial(mat: Material, changeRaw: MaterialGenericSett
         mat.side = change.side;
         mat.needsUpdate = true;
     }
-    var matAny = mat as any;
+    const matAny = mat as any;
     if (matAny.wireframe !== undefined && matAny.wireframe !== change.wireframe) {
         matAny.wireframe = change.wireframe;
         mat.needsUpdate = true;

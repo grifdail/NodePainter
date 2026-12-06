@@ -40,10 +40,10 @@ type PortEditListProps = {
 };
 
 export const PortEditList = ({ ports, label, prefix, tooltip, onChange, availableTypes }: PortEditListProps) => {
-  var [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
   const readOnly = onChange === undefined;
 
-  var toggle = useCallback(
+  const toggle = useCallback(
     (id: number) => {
       if (selected === id) {
         setSelected(null);

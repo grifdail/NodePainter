@@ -154,15 +154,18 @@ function ConnectedError() {
 function PortInput({ port, node }: { port: PortConnection, node: NodeData }) {
     const portDescription = PortTypeDefinitions[port.type];
     const Icon = portDescription.icon;
-    var setNodeInputValue = useTree((state) => state.setNodeInputValue);
+    const setNodeInputValue = useTree((state) => state.setNodeInputValue);
     const onChangeValue = useCallback((v: any) => setNodeInputValue(node.id, port.id, v), [])
 
-    const PortSettings = portDescription.inlineInput;
+    let PortSettings = portDescription.inlineInput;
     if (port.options) {
         return <DropdownRecordInput value={port.ownValue}
             onChange={onChangeValue}
             options={port.options}
             constrains={port.constrains}></DropdownRecordInput>
+    }
+    if (port.altenateInput && portDescription.alternateInput?.[port.altenateInput]) {
+        PortSettings = portDescription.alternateInput[port.altenateInput];
     }
     if (!PortSettings) {
         return null;

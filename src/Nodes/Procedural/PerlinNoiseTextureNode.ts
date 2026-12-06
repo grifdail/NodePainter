@@ -20,8 +20,8 @@ export const PerlinNoiseTextureNode: NodeDefinition = {
         Port.number("octave", 1, "How many layer of noise to add", [Constraints.Integer(), Constraints.GreaterThan(1)]),
         Port.number("influence", 2),
         Port.bool("useAlpha", true, "If this is enabled, a transparent texture will be used, otherwise a black and white texture will be generated"),
-        Port.CacheId(),
-        Port.Hidden.Version(),
+        Port.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         { id: "image", type: "image", defaultValue: null }],
@@ -32,7 +32,7 @@ export const PerlinNoiseTextureNode: NodeDefinition = {
 
     ],
     getData(portId, data, context) {
-        var img = readFromCacheWithVersion(context, data, () => {
+        const img = readFromCacheWithVersion(context, data, () => {
             const str = generateNoiseTexture( //
                 data.settings.dimension,
                 context.getInputValueVector2(data, "offset"),

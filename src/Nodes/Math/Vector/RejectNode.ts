@@ -36,8 +36,8 @@ export const RejectNode: NodeDefinition = {
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "true-vector"], ["array"]), ["a", "b"], ["out"]),
     getData: (portId, node, context) => {
-        var a = context.getInputValueVector3(node, "a");
-        var b = context.getInputValueVector3(node, "b");
+        const a = context.getInputValueVector3(node, "a");
+        const b = context.getInputValueVector3(node, "b");
         return vectorReject(a, b);
     },
     getShaderCode(node, context) {

@@ -8,7 +8,7 @@ import { convertTypeValue } from "../../Utils/graph/execution/convertTypeValue";
 import { createPortConnection } from "../../Utils/graph/modification/createPortConnection";
 
 const addNewPort = (node: NodeData) => {
-  var count = Object.entries(node.dataInputs).length;
+  const count = Object.entries(node.dataInputs).length;
   node.dataInputs[`value-${count}`] = createPortConnection({
     id: `value-${count}`,
     type: node.selectedType,
@@ -55,7 +55,7 @@ export const StaticNode: NodeDefinition = {
     node.dataOutputs["out"].type = `array-${type}` as PortType;
   },
   getData: (portId, node, context) => {
-    var entries = Object.keys(node.dataInputs);
+    const entries = Object.keys(node.dataInputs);
     return entries.map((key) => context.getInputValue(node, key, node.selectedType));
   },
   hasOutput(output, def) {
@@ -71,9 +71,9 @@ export const StaticNode: NodeDefinition = {
   contextMenu: {
     "Add a port": addNewPort,
     "Remove last port": (node) => {
-      var entries = Object.entries(node.dataInputs);
+      const entries = Object.entries(node.dataInputs);
       if (entries.length > 1) {
-        var [key] = entries[entries.length - 1];
+        const [key] = entries[entries.length - 1];
         delete node.dataInputs[key];
       }
     },

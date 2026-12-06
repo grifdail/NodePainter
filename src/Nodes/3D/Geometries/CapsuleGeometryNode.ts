@@ -15,8 +15,8 @@ export const CapsuleGeometryNode: NodeDefinition = {
     dataInputs: [
         Port.number("height"),
         Port.vector3("details"),
-        Port.CacheId(0),
-        Port.Hidden.Version(),
+        Port.cacheId(0),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {
@@ -28,8 +28,8 @@ export const CapsuleGeometryNode: NodeDefinition = {
     settings: [],
     getData(portId, node, context) {
         const geo = readFromCacheWithVersion(context, node, () => {
-            var height = context.getInputValueNumber(node, "height");
-            var details = context.getInputValueVector3(node, "details");
+            const height = context.getInputValueNumber(node, "height");
+            const details = context.getInputValueVector3(node, "details");
             const self = new CapsuleGeometry(1, height, details[0], details[2], details[1]);
             return self;
         })

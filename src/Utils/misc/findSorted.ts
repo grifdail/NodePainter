@@ -12,7 +12,7 @@ export function sortedIndex<T>(array: T[], value: number, get: (v: T) => number)
 }
 
 export function sortedInsert<T>(array: T[], value: T, get: (v: T) => number) {
-    var k = get(value);
-    var i = sortedIndex(array, k, get);
+    const k = get(value);
+    const i = sortedIndex(array, k, get);
     return array.toSpliced(i, 0, value)
 }

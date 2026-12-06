@@ -21,7 +21,7 @@ const DDiv = styled.div`
 
 export const SeedSetting: SettingComponent<SeedSettingDefinition> = {
     UI: function ({ onChange, value }: SettingProps<SeedSettingDefinition>) {
-        var seedData = value as SeedSettingData || { mode: "auto" };
+        const seedData = value as SeedSettingData || { mode: "auto" };
 
         const changeMode = useCallback((newMode: SeedSettingData["mode"]) => {
             if (newMode !== seedData.mode) {
@@ -60,8 +60,8 @@ export const SeedSetting: SettingComponent<SeedSettingDefinition> = {
         );
     },
     getSize: function (value, def): number {
-        var resolutionData = value as SeedSettingData || { mode: "auto" };
-        var extra = (resolutionData.mode === "static" ? 2 : 0)
+        const resolutionData = value as SeedSettingData || { mode: "auto" };
+        const extra = (resolutionData.mode === "static" ? 2 : 0)
         return 32 * extra + 30;
     }
 };

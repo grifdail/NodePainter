@@ -29,37 +29,37 @@ export class AdvancedFogEffect extends Effect {
     }
 
     public set minRange(v: number) {
-        var u = this.uniforms.get("minRange");
+        const u = this.uniforms.get("minRange");
         if (u) {
             u.value = v;
         }
     }
     public set maxRange(v: number) {
-        var u = this.uniforms.get("maxRange");
+        const u = this.uniforms.get("maxRange");
         if (u) {
             u.value = v;
         }
     }
     public set gradient(v: Texture) {
-        var u = this.uniforms.get("gradient");
+        const u = this.uniforms.get("gradient");
         if (u) {
             u.value = v;
         }
     }
     public set gradientY(v: number) {
-        var u = this.uniforms.get("gradientY");
+        const u = this.uniforms.get("gradientY");
         if (u) {
             u.value = v;
         }
     }
     public set mask(v: Vector4) {
-        var u = this.uniforms.get("mask");
+        const u = this.uniforms.get("mask");
         if (u) {
             u.value = v;
         }
     }
     public set maskTolerance(v: Vector2) {
-        var u = this.uniforms.get("maskTolerance");
+        const u = this.uniforms.get("maskTolerance");
         if (u) {
             u.value = v;
         }

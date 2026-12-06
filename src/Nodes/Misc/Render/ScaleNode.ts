@@ -13,8 +13,8 @@ export const ScaleNode: NodeDefinition = {
   dataOutputs: [Port.drawing2d("out")],
   settings: [],
   getData(portId, data, context) {
-    var scale = context.getInputValueVector(data, "scale") as Vector2;
-    var drawing = context.getInputValueDrawing(data, "drawing");
+    const scale = context.getInputValueVector(data, "scale") as Vector2;
+    const drawing = context.getInputValueDrawing(data, "drawing");
     return () => {
       context.target.push();
       context.target.scale(...scale);

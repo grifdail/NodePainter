@@ -131,10 +131,10 @@ function savePlayerPref(useToast = false) {
 }
 
 async function exportToZip() {
-    let zip: JSZip = new JSZip();
+    const zip: JSZip = new JSZip();
 
     async function exploreFolder(path: string) {
-        var files = await remoteFileRoot.getListing(path) as Record<string, any>;
+        const files = await remoteFileRoot.getListing(path) as Record<string, any>;
         console.log(files);
         await Promise.all(Object.entries(files).map(async ([fileName, metadata]) => {
             const fullPath = path + fileName
@@ -166,7 +166,7 @@ export function activateRecordPlayerAutosync() {
         }
     }, 5000)
     usePlayerPref.subscribe(debounced);
-    var cb = () => {
+    const cb = () => {
         const playerPref = usePlayerPref.getState()
         if (playerPref.remoteStorageAutoSync) {
             syncPlayerPref();

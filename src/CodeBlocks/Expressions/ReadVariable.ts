@@ -26,7 +26,7 @@ export const ReadVariableExpression: CodeBlockExpressionGenerator = {
     if (statement.parameters.variable.type !== "variable") {
       throw new Error("Parameter Variable is of the wrong type");
     }
-    var variable = evaluateCodeBlockExpression(statement.parameters.variable, state) as string;
+    const variable = evaluateCodeBlockExpression(statement.parameters.variable, state) as string;
 
     if (variable && state[variable] !== undefined) {
       return state[variable].value;

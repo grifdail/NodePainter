@@ -20,7 +20,7 @@ export const ImperativeFunctionNode: NodeDefinition = {
             type: "code-block",
             defaultValue: createDefaultCodeBlock(),
             onChange(node, newValue, oldValue, definitions) {
-                var tree = useTree.getState();
+                const tree = useTree.getState();
                 tree.replaceInputs((t) => t.id === node.id, newValue.inputVariables);
                 tree.replaceOutput((t) => t.id === node.id, oldValue.outputVariables);
             },
@@ -28,12 +28,12 @@ export const ImperativeFunctionNode: NodeDefinition = {
     ],
     getData: (portId, data, context) => {
         const stateId = `${data.id}-state`;
-        let state = context.createFunctionContext(data);
+        const state = context.createFunctionContext(data);
         Object.entries(data.dataOutputs).forEach(([key, value]) => {
             state[key] = { type: value.type, value: structuredClone(value.defaultValue) };
         });
 
-        var codeBlock = data.settings.code as CodeBlock;
+        const codeBlock = data.settings.code as CodeBlock;
         codeBlock.localVariables.forEach((port) => (state[port.id] = { type: port.type, value: port.defaultValue }));
         executeStatementList(codeBlock.statements, state);
         context.blackboard[stateId] = state;

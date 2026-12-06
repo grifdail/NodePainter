@@ -32,7 +32,7 @@ const RotatingIcon = styled(IconTriangle) <{ reversed?: boolean }>`
 
 export const GroupSetting: SettingComponent<GroupSettingDefinition> = {
     UI: function ({ onChange, value, def, node }: SettingProps<GroupSettingDefinition>) {
-        var open = value._open;
+        const open = value._open;
 
         const toggle = () => onChange({ ...value, _open: !value._open });
         return (
@@ -47,7 +47,7 @@ export const GroupSetting: SettingComponent<GroupSettingDefinition> = {
                         {def.settings.map((subSetting, i) => {
                             const subSettingValue = value[subSetting.id] !== undefined ? value[subSetting.id] : "defaultValue" in subSetting ? subSetting.defaultValue : undefined;
                             const changeMethod = (v: any) => onChange({ ...value, [subSetting.id]: v });
-                            var n = (
+                            const n = (
                                 <SettingControl
                                     y={0}
                                     value={subSettingValue}

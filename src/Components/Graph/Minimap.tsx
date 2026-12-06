@@ -76,7 +76,7 @@ export const Minimap = memo(() => {
 
 export const MinimapContent = memo(() => {
     const [nodes, editedGraph] = useTree((state) => [state.nodes, state.editedGraph]);
-    var debouncedNodes = useDebounce(nodes, 3000);
+    const debouncedNodes = useDebounce(nodes, 3000);
     const nodesOnThisGraph = useMemo(() => Object.values(debouncedNodes).filter((node) => node.graph === editedGraph), [editedGraph, debouncedNodes]);
 
     const [viewboxX, viewboxY, viewBoxScale, set] = useViewbox((state) => [state.x, state.y, state.scale, state.set]);
@@ -88,8 +88,8 @@ export const MinimapContent = memo(() => {
             const rect = e.currentTarget.getBoundingClientRect();
             const x = (e.clientX - rect.x) / rect.width;
             const y = (e.clientY - rect.y) / rect.height;
-            var nx = lerp(boundingBox.left, boundingBox.right, x);
-            var ny = lerp(boundingBox.top, boundingBox.bottom, y);
+            const nx = lerp(boundingBox.left, boundingBox.right, x);
+            const ny = lerp(boundingBox.top, boundingBox.bottom, y);
             set(nx - (screenX || 100) * viewBoxScale * 0.5, ny - (screenY || 100) * viewBoxScale * 0.5, viewBoxScale);
         },
         [boundingBox.left, boundingBox.right, boundingBox.top, boundingBox.bottom, set, screenX, viewBoxScale, screenY]

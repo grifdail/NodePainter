@@ -68,13 +68,13 @@ export const EnvelopeSetting: SettingComponent<EnvelopeSettingDefinition> = {
             onChange([...list.slice(0, i), { ...list[i], lerp: value }, ...list.slice(i + 1, list.length)]);
         }
         function onChangePosition(i: number, pos: any): void {
-            var newList = [...list.slice(0, i), { ...list[i], pos: Math.min(1, Math.max(pos, 0)) }, ...list.slice(i + 1, list.length)];
+            const newList = [...list.slice(0, i), { ...list[i], pos: Math.min(1, Math.max(pos, 0)) }, ...list.slice(i + 1, list.length)];
             newList.sort((a: EnvelopeStop, b: EnvelopeStop) => a.pos - b.pos);
             onChange(newList);
         }
 
         function addNewStop(): void {
-            var newList: EnvelopeData = [...list, createDefaultEnvelopeStop()];
+            const newList: EnvelopeData = [...list, createDefaultEnvelopeStop()];
             newList.sort((a: EnvelopeStop, b: EnvelopeStop) => a.pos - b.pos);
             onChange(newList);
         }
@@ -142,28 +142,28 @@ export const EnvelopeSetting: SettingComponent<EnvelopeSettingDefinition> = {
 }
 
 
-var StyledPreview = styled.svg`
+const StyledPreview = styled.svg`
   background-color: white;
   margin-bottom: var(--padding-small);
 `;
 
-var Dot = styled.circle`
+const Dot = styled.circle`
   fill: var(--color-number);
   cursor: pointer;
 `;
 
 function EnvelopePreview({ value, width, height, onChange }: { onChange: (value: any) => void; value: EnvelopeData; width: number; height: number }) {
-    var [localCopy, setLocalCopy] = useState(structuredClone(value));
+    const [localCopy, setLocalCopy] = useState(structuredClone(value));
     const bind = useDrag(({ args: [i, item], tap, active, delta: [x, y] }) => {
         if (svgBlock.current) {
-            var rect = svgBlock.current.getBoundingClientRect();
-            var pos = Math.min(1, Math.max(item.pos + x / rect.width, 0));
-            var h = Math.min(1, Math.max(0, item.height - y / rect.height));
-            var newItem = { ...localCopy[i], pos: pos, height: h };
+            const rect = svgBlock.current.getBoundingClientRect();
+            const pos = Math.min(1, Math.max(item.pos + x / rect.width, 0));
+            const h = Math.min(1, Math.max(0, item.height - y / rect.height));
+            const newItem = { ...localCopy[i], pos: pos, height: h };
             if (tap) {
                 newItem.lerp = moveUpArray(Object.values(Easing), newItem.lerp);
             }
-            var newList = [...localCopy.slice(0, i), newItem, ...localCopy.slice(i + 1, localCopy.length)];
+            const newList = [...localCopy.slice(0, i), newItem, ...localCopy.slice(i + 1, localCopy.length)];
 
             newList.sort((a: EnvelopeStop, b: EnvelopeStop) => a.pos - b.pos);
             setLocalCopy(newList);
@@ -180,11 +180,11 @@ function EnvelopePreview({ value, width, height, onChange }: { onChange: (value:
     var svgBlock = useRef<SVGSVGElement>(null);
     function onDoubleClick(event: any) {
         if (svgBlock.current) {
-            var rect = svgBlock.current.getBoundingClientRect();
-            var x = (event.clientX - rect.x) / rect.width;
-            var y = 1 - (event.clientY - rect.y) / rect.height;
+            const rect = svgBlock.current.getBoundingClientRect();
+            const x = (event.clientX - rect.x) / rect.width;
+            const y = 1 - (event.clientY - rect.y) / rect.height;
 
-            var newList: EnvelopeData = [
+            const newList: EnvelopeData = [
                 ...value,
                 {
                     pos: x,
@@ -197,7 +197,7 @@ function EnvelopePreview({ value, width, height, onChange }: { onChange: (value:
         }
     }
 
-    var values = useMemo(() => Array.from({ length: 100 }).map((v: any, i: number) => interpolateEnvelope(localCopy, i / 99)), [localCopy]);
+    const values = useMemo(() => Array.from({ length: 100 }).map((v: any, i: number) => interpolateEnvelope(localCopy, i / 99)), [localCopy]);
     const path = useMemo(() => calculateSVGPathForMathFunction(values, width, height, 0, 1), [height, values, width]);
 
     return (

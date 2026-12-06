@@ -11,7 +11,7 @@ import { memo } from "react";
 
 const MAX_TYPE_SINGLE_LINE = NODE_WIDTH / (30 + 2) - 1;
 
-var StyledButton = styled.button<{ selected: boolean }>`
+const StyledButton = styled.button<{ selected: boolean }>`
   width: 30px;
   text-align: center;
   height: 30px;
@@ -49,7 +49,7 @@ var StyledButton = styled.button<{ selected: boolean }>`
     background: ${(props) => (props.selected ? "var(--color-property)" : "var(--color-background-highghlight)")};
   }
 `;
-var StyledDiv = styled.div`
+const StyledDiv = styled.div`
   width: 100%;
   height: 100%;
   display: flex;
@@ -60,7 +60,7 @@ var StyledDiv = styled.div`
   gap: var(--padding-small);
 `;
 
-var StyledSpan = styled.span<{ selected?: boolean }>`
+const StyledSpan = styled.span<{ selected?: boolean }>`
   margin-right: var(--padding-small);
   border-radius: 50px;
 

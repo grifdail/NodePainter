@@ -6,11 +6,11 @@ import { toStringCodeBlockExpression } from "../../Utils/codeblock/toStringCodeB
 export const LogStatement: CodeBlockStatementGenerator = {
   id: "Debug/Log",
   execute(block, context) {
-    var result = evaluateCodeBlockExpression(block.parameters.text, context);
+    const result = evaluateCodeBlockExpression(block.parameters.text, context);
     console.log(result);
   },
   create() {
-    var data: CodeBlockStatement = {
+    const data: CodeBlockStatement = {
       type: LogStatement.id,
       parameters: {
         text: {

@@ -47,7 +47,7 @@ export const MathExpressionNode: NodeDefinition = {
                 label: "Add new input",
                 icon: IconPlus,
                 onClick: function (node: NodeData): void {
-                    var nodeId = node.id;
+                    const nodeId = node.id;
                     useDialog.getState().open({
                         callback: function (button: any, fieldResult: { [key: string]: any } | undefined): void {
                             if (button === "cancel" || fieldResult === undefined) {
@@ -94,7 +94,7 @@ export const MathExpressionNode: NodeDefinition = {
     ],
     getData: (portId, node, context) => {
         const text = node.settings.expression as string;
-        var inputs = Object.fromEntries(
+        const inputs = Object.fromEntries(
             Object.values(node.dataInputs).map((port) => {
                 return [`$${port.id}`, context.getInputValueNumber(node, port.id)];
             })

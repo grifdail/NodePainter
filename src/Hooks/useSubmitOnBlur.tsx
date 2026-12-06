@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 
 export const useSubmitOnBlur = function <T>(value: T, toString: (value: T) => string, onChange: (value: T) => void, validate: (value: string) => undefined | T) {
   const stringified = toString(value);
-  var [rawField, setRawField] = useState(stringified);
+  const [rawField, setRawField] = useState(stringified);
 
   useEffect(() => {
     setRawField(stringified);
@@ -10,7 +10,7 @@ export const useSubmitOnBlur = function <T>(value: T, toString: (value: T) => st
 
   const onBlur = useCallback(
     (newValue: string) => {
-      var parsedValue = validate(newValue);
+      const parsedValue = validate(newValue);
       if (parsedValue === undefined) {
         setRawField(stringified);
       } else {

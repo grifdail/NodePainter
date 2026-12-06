@@ -39,10 +39,10 @@ export const AddButtonStyled = styled.button`
 `;
 
 export const CodeBlockStatementList = ({ statements, onChange }: { statements: CodeBlockStatement[]; onChange: (statements: CodeBlockStatement[]) => void }) => {
-  var { addNew, remove, change, move } = useListManipulator(statements, onChange);
+  const { addNew, remove, change, move } = useListManipulator(statements, onChange);
 
   const addStatement = (type: string) => {
-    var t = CodeBlockStatementTypes[type];
+    const t = CodeBlockStatementTypes[type];
     if (t) {
       addNew(t.create());
     }

@@ -49,16 +49,16 @@ export const GamepadAxisNode: NodeDefinition = {
         }
     ],
     getData: (portId, node, context) => {
-        var key = node.settings.key as string;
-        var flipY = node.settings.flipY as string;
-        var deadzone = context.getInputValueNumber(node, "deadzone");
+        const key = node.settings.key as string;
+        const flipY = node.settings.flipY as string;
+        const deadzone = context.getInputValueNumber(node, "deadzone");
 
         const gamepads = getGamepads(context)
         if (!gamepads) {
             return [0, 0];
         }
 
-        var gamepadTarget = Math.floor(context.getInputValueNumber(node, "gamepad"));
+        const gamepadTarget = Math.floor(context.getInputValueNumber(node, "gamepad"));
         if (gamepadTarget <= 0) {
             return gamepads.reduce<Vector2>((old, v) => vectorAddition(old, evalButton(v)), [0, 0])
         } else {
@@ -70,8 +70,8 @@ export const GamepadAxisNode: NodeDefinition = {
         }
 
         function evalButton(gamepad: Gamepad): Vector2 {
-            var mapping = MAPPING[gamepad.id] || MAPPING["standard"]
-            var mappingStick = mapping[key as keyof GamepadMapping]
+            const mapping = MAPPING[gamepad.id] || MAPPING["standard"]
+            const mappingStick = mapping[key as keyof GamepadMapping]
 
             if (!mappingStick) {
                 return [0, 0];
@@ -108,7 +108,7 @@ export function normalise(value: number, deadzone: number = 0) {
         return value;
     }
 
-    let absScalar = Math.abs(value);
+    const absScalar = Math.abs(value);
     const normalised = (absScalar - deadzone) / (1 - deadzone);
 
     return value < 0 ? -normalised : normalised;

@@ -21,7 +21,7 @@ export const VectorComponentExpressions: CodeBlockExpressionGenerator[] = ["vect
   var self: CodeBlockExpressionGenerator = {
     id: `Vector/VectorComponent/${type}`,
     create: function (t: PortType): CodeBlockStatement {
-      var options: string[] = [];
+      let options: string[] = [];
       if (type === "vector2") {
         options = ["X", "Y"];
       } else if (type === "vector3") {
@@ -52,9 +52,9 @@ export const VectorComponentExpressions: CodeBlockExpressionGenerator[] = ["vect
       return type === "number";
     },
     evaluate: function (statement: CodeBlockStatement, state: FunctionContext) {
-      var a = evaluateCodeBlockExpression(statement.parameters.vector, state) as number[];
+      const a = evaluateCodeBlockExpression(statement.parameters.vector, state) as number[];
 
-      var component = evaluateCodeBlockExpression(statement.parameters.component, state) as string;
+      const component = evaluateCodeBlockExpression(statement.parameters.component, state) as string;
       return a[Mapping[component as keyof typeof Mapping]];
     },
     toString(statement) {

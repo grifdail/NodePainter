@@ -11,7 +11,7 @@ export const EasingSetting: SettingComponent<EasingPreviewSettingDefinition> = {
     UI: function GradientSetting({ onChange, value, def, node }: SettingProps<EasingPreviewSettingDefinition>) {
         const functionName = value as EasingFunctionType;
 
-        var fn = useMemo(() => (x: number) => evaluate(functionName, x), [functionName]);
+        const fn = useMemo(() => (x: number) => evaluate(functionName, x), [functionName]);
 
         return (
             <div>

@@ -11,7 +11,7 @@ export function evaluateGradient(gradient: Gradient, pos: number) {
   if (pos <= prev.pos) {
     return prev.color;
   }
-  for (var stop of gradient) {
+  for (const stop of gradient) {
     if (pos < stop.pos) {
       return vectorLerp(prev.color, stop.color, clamp01(map(prev.pos, stop.pos, pos)));
     } else {

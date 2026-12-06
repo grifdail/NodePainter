@@ -55,7 +55,7 @@ export const TagListContent = styled.div<{ $shrink?: boolean }>`
 `;
 
 export const TagList = ({ options, onClick, useShrink, sort }: { options: Record<string, boolean>; onClick: (name: string) => void; useShrink?: boolean; sort?: (a: string, b: string) => number }) => {
-    var sorted = Object.entries(options);
+    let sorted = Object.entries(options);
     if (sort) {
         sorted = sorted.sort((a, b) => sort(a[0], b[0]));
     }

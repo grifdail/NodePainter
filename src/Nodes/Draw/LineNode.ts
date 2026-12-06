@@ -35,10 +35,10 @@ export const LineNode: NodeDefinition = {
     dataOutputs: [Port.drawing2d("out")],
     settings: [],
     getData(portId, node, context) {
-        var color = context.getInputValueColor(node, "color");
-        var p1 = context.getInputValueVector(node, "start") as [number, number, number];
-        var p2 = context.getInputValueVector(node, "end") as [number, number, number];
-        var lineWidth = context.getInputValueNumber(node, "lineWidth");
+        const color = context.getInputValueColor(node, "color");
+        const p1 = context.getInputValueVector(node, "start") as [number, number, number];
+        const p2 = context.getInputValueVector(node, "end") as [number, number, number];
+        const lineWidth = context.getInputValueNumber(node, "lineWidth");
 
         return () => {
             context.target.stroke(toP5Color(color, context.p5));

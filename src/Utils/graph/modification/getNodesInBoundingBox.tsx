@@ -13,7 +13,7 @@ export function getNodesInBoundingBox(box: BoundingBox) {
       if (node.positionX + NODE_WIDTH < box.left || node.positionX > box.right || node.positionY > box.bottom) {
         return false;
       }
-      var nodeHeight = GetNodeHeight(node, tree.getNodeTypeDefinition(node));
+      const nodeHeight = GetNodeHeight(node, tree.getNodeTypeDefinition(node));
       return !(node.positionY + nodeHeight < box.top);
     })
     .map((node) => node.id);

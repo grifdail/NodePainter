@@ -54,7 +54,7 @@ type FieldsetProps = {
 } & InputProps<any>;
 
 export const Fieldset = ({ label, input: Input, onChange, value, tooltip, disabled, passtrough, className, style, onClickLabel, ...other }: FieldsetProps) => {
-  var id = useId();
+  const id = useId();
   return (
     <FieldsetStyled
       data-tooltip-id="tooltip"

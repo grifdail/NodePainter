@@ -32,8 +32,8 @@ export const CrossProductNode: NodeDefinition = {
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {
-        var a = context.getInputValueVector3(node, "a");
-        var b = context.getInputValueVector3(node, "b");
+        const a = context.getInputValueVector3(node, "a");
+        const b = context.getInputValueVector3(node, "b");
         return vectorCrossProduct(a, b);
     },
     getShaderCode(node, context) {

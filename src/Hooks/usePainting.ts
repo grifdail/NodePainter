@@ -46,7 +46,7 @@ export const usePainting = create<PaintingStore>()((set, get) => {
     open(current, callback) {
       set({ callback: callback, baseImage: current, colorPalette: usePlayerPref.getState().colorPreset, width: 400, height: 400 });
       if (current != null) {
-        var img = new Image();
+        const img = new Image();
         img.onload = () => {
           set({ width: img.width, height: img.height });
         };
@@ -83,7 +83,7 @@ export const usePainting = create<PaintingStore>()((set, get) => {
         return;
       }
 
-      var callback = get().callback;
+      const callback = get().callback;
       if (callback != null) {
         callback(g.drawingContext.canvas.toDataURL() as any);
       }

@@ -25,7 +25,7 @@ export function MP4Exporter(): CanvasExporter {
             _encoder.finalize();
             const uint8Array = _encoder.FS.readFile(_encoder.outputFilename);
 
-            var blob = new Blob([uint8Array as any], { type: "video/mp4" });
+            const blob = new Blob([uint8Array as any], { type: "video/mp4" });
             _onFinished(blob);
             _encoder.delete();
         },

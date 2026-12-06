@@ -44,11 +44,11 @@ export const QuadNode: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var color = context.getInputValueColor(node, "color");
-        var p1 = context.getInputValueVector(node, "corner1");
-        var p2 = context.getInputValueVector(node, "corner2");
-        var p3 = context.getInputValueVector(node, "corner3");
-        var p4 = context.getInputValueVector(node, "corner4");
+        const color = context.getInputValueColor(node, "color");
+        const p1 = context.getInputValueVector(node, "corner1");
+        const p2 = context.getInputValueVector(node, "corner2");
+        const p3 = context.getInputValueVector(node, "corner3");
+        const p4 = context.getInputValueVector(node, "corner4");
         const fill = context.getInputValueBoolean(node, "fill");
         const lineWidth = context.getInputValueNumber(node, "lineWidth");
         return () => {

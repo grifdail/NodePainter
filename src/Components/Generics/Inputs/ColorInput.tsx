@@ -25,6 +25,7 @@ export const ColorButton = styled.button<{ $color: string }>`
 
 export const ColorInputDiv = styled.div<{ $color: string; $opposite: string }>`
   display: flex;
+  flex-direction: row-reverse;
   justify-content: end;
   align-items: center;
   flex-grow: 1;
@@ -37,15 +38,18 @@ export const ColorInputDiv = styled.div<{ $color: string; $opposite: string }>`
   border-radius: 24px;
 
   & > input {
+    flex: 1 0 10px;
+    display: block;
     border: none;
     transition: color 0.3s;
     width: 10px;
     background: none;
     font-family: monospace;
+    margin-left: 8px;
 
     &:focus,
     &:hover {
-      background: none;
+      background: none !important;
     }
   }
 
@@ -64,7 +68,7 @@ export const ColorInputDiv = styled.div<{ $color: string; $opposite: string }>`
 
 function ColorPicker({ disabled, value, onChange, constrains }: { disabled?: boolean; value: Color; toHexFull: (c: Color) => string; onChange: (c: Color) => void; constrains?: ConstrainDeclaration[] }) {
     const palette = usePlayerPref((state) => state.colorPreset);
-    var paletteHex = useMemo(() => palette.map((item) => toHex(item)), [palette]);
+    const paletteHex = useMemo(() => palette.map((item) => toHex(item)), [palette]);
 
     return (
         <Menu
@@ -83,10 +87,10 @@ function ColorPicker({ disabled, value, onChange, constrains }: { disabled?: boo
 }
 
 export function ColorInput({ onChange, value, disabled }: InputProps<Color> & { children?: ReactNode; disabled?: boolean }) {
-    var toHexFull = (a: Color) => toHex(a, true);
-    var hex = toHexFull(value);
+    const toHexFull = (a: Color) => toHex(a, true);
+    const hex = toHexFull(value);
 
-    var { rawField, setRawField, onBlur } = useSubmitOnBlur(value || 0, toHexFull, onChange, (newValue: string): undefined | Color => {
+    const { rawField, setRawField, onBlur } = useSubmitOnBlur(value || 0, toHexFull, onChange, (newValue: string): undefined | Color => {
         if (validateHex(newValue)) {
             return fromHex(newValue);
         } else {
@@ -98,17 +102,18 @@ export function ColorInput({ onChange, value, disabled }: InputProps<Color> & { 
         <ColorInputDiv
             $color={hex}
             $opposite={invertColor(hex, true)}>
+
+            <ColorPicker
+                onChange={onChange}
+                value={value}
+                disabled={disabled}
+                toHexFull={toHexFull}></ColorPicker>
             <Input
                 value={rawField}
                 onBlur={(e) => onBlur(e.target.value)}
                 onChange={(e) => setRawField(e.target.value)}
                 disabled={disabled}
             />
-            <ColorPicker
-                onChange={onChange}
-                value={value}
-                disabled={disabled}
-                toHexFull={toHexFull}></ColorPicker>
         </ColorInputDiv>
     );
 }

@@ -22,7 +22,7 @@ export const BillBoardNode: NodeDefinition = {
     tags: ["3D"],
     dataInputs: [
         Port.vector3("position"),
-        Port.Dropdown("type", BillboardType)
+        Port.dropdown("type", BillboardType)
     ],
     dataOutputs: [
         {
@@ -34,8 +34,8 @@ export const BillBoardNode: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var position = context.getInputValueVector3(node, "position");
-        var setting = context.getInputValueNumber(node, "type");;
+        const position = context.getInputValueVector3(node, "position");
+        const setting = context.getInputValueNumber(node, "type");;
         if (setting === BillboardType.CopyCamera) {
             return context.blackboard[CAMERA_3D_TRANSFORM]?.rotation
         }
@@ -44,7 +44,7 @@ export const BillBoardNode: NodeDefinition = {
             position[1] = camPos[1]
         }
         m.lookAt(new TVector3(...position), new TVector3(...camPos), new TVector3(0, 1, 0));
-        var tq = new Quaternion().setFromRotationMatrix(m);
+        const tq = new Quaternion().setFromRotationMatrix(m);
         return toQuaternion(tq);
     },
 };

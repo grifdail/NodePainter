@@ -29,7 +29,7 @@ export const FloorNode: NodeDefinition = {
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["x"], ["out"]),
     getData: (portId, node, context) => {
-        var a = context.getInputValueVector(node, "x");
+        const a = context.getInputValueVector(node, "x");
         return enforceCorrectVectorTypeForNode(
             node,
             a.map((value) => Math.floor(value))

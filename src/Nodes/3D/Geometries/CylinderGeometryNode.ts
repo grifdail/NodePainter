@@ -34,6 +34,7 @@ export const CylinderGeometryNode: NodeDefinition = {
             id: "ratio",
             type: "number",
             defaultValue: 0.5,
+            alternateInput: "slider",
             constrains: [
                 {
                     id: "Clamp01",
@@ -42,8 +43,8 @@ export const CylinderGeometryNode: NodeDefinition = {
             ]
         },
 
-        Port.CacheId(),
-        Port.Hidden.Version(),
+        Port.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {

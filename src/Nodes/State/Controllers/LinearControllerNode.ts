@@ -17,15 +17,15 @@ export const LinearControllerNode: NodeDefinition = {
         Port.vector2("target"),
         Port.number("speed"),
         Port.vector2("startPosition"),
-        Port.Tick(),
-        Port.Reset(),
-        Port.CacheId()],
+        Port.tick(),
+        Port.reset(),
+        Port.cacheId()],
     dataOutputs: [Port.vector3("position")],
     tags: ["State"],
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["vector", "common"], ["array"]), ["startPosition", "target"], ["position"]),
     getData(portId, node, context) {
-        // eslint-disable-next-line react-hooks/rules-of-hooks
+         
         return enforceCorrectVectorTypeForNode(node, readFromCacheWithVersion<{ position: any }>(context, node, (previous) => {
             if (!previous) {
                 previous = {

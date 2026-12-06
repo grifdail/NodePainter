@@ -13,15 +13,15 @@ export const GaussianNode: NodeDefinition = {
         //
         Port.number("mean", 0),
         Port.number("stdev", 1, "Standard deviation"),
-        Port.CacheId(),
-        Port.Hidden.Version()
+        Port.cacheId(),
+        Port.Hidden.version()
     ],
     dataOutputs: [{ id: "value", type: "number", defaultValue: 0 }],
 
     settings: [],
     getData: (portId, node, context) => {
-        var mean = context.getInputValueNumber(node, "mean");
-        var stdev = context.getInputValueNumber(node, "stdev");
+        const mean = context.getInputValueNumber(node, "mean");
+        const stdev = context.getInputValueNumber(node, "stdev");
         const z = readFromCacheWithVersion(context, node, () => {
             const u = 1 - context.RNG.next(); // Converting [0,1) to (0,1]
             const v = context.RNG.next();

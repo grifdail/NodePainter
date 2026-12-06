@@ -80,7 +80,7 @@ export const DropdownInput = function DropdownInput({ onChange, value, options, 
             }
         >
             {options?.map((option: string) => {
-                var args = { key: option, onClick: () => onChange(option), value: option };
+                const args = { key: option, onClick: () => onChange(option), value: option };
 
                 if (templateRaw) {
                     return templateRaw(option, args);

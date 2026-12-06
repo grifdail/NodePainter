@@ -1,8 +1,8 @@
 import { IconColorFilter } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { createColor, createDefaultGradient } from "../../../Types/vectorDataType";
 import { evaluateGradient } from "../../../Utils/math/evaluateGradient";
-import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const SampleGradientNode: NodeDefinition = {
     id: "Color/Gradient/Sample",
@@ -11,8 +11,8 @@ export const SampleGradientNode: NodeDefinition = {
     icon: IconColorFilter,
     tags: ["Color"],
     dataInputs: [
-        { id: "gradient", type: "gradient", defaultValue: createDefaultGradient() },
-        { id: "pos", type: "number", defaultValue: 0.5, constrains: [Constraints.Clamp01()] },
+        Port.gradient("gradient"),
+        Port.slider("pos", 0.5),
     ],
     dataOutputs: [{ id: "color", type: "color", defaultValue: createColor() }],
 

@@ -68,24 +68,24 @@ export const FlatColorNode: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var sourceImage = context.getInputValueImage(node, "image");
-        var threshold = context.getInputValueNumber(node, "threshold");
-        var color1 = context.getInputValueColor(node, "color1");
-        var color2 = context.getInputValueColor(node, "color2");
+        const sourceImage = context.getInputValueImage(node, "image");
+        const threshold = context.getInputValueNumber(node, "threshold");
+        const color1 = context.getInputValueColor(node, "color1");
+        const color2 = context.getInputValueColor(node, "color2");
         if (!sourceImage || !sourceImage.getP5Uniform(context.p5)) {
             return null;
         }
         const keyCache = `${node.id}-image-cache`;
-        let sourceImageAsP5Uniform = sourceImage.getP5Uniform(context.p5) as p5.Graphics;
+        const sourceImageAsP5Uniform = sourceImage.getP5Uniform(context.p5) as p5.Graphics;
         let shaderV = context.blackboard[keyCache + KEY_BLUR_SHADER_H] as p5.Shader;
         if (!shaderV) {
             shaderV = context.p5.createShader(EFFECT_VERTEX_SHADER, BLUR_FRAGMENT_SHADER);
             context.blackboard[keyCache + KEY_BLUR_SHADER_H] = shaderV;
         }
 
-        let target = getPassBuffer(context, keyCache, sourceImageAsP5Uniform);
+        const target = getPassBuffer(context, keyCache, sourceImageAsP5Uniform);
 
-        let targetPassImage = target.getP5CompatibleSource(context.p5) as p5.Graphics;
+        const targetPassImage = target.getP5CompatibleSource(context.p5) as p5.Graphics;
 
         targetPassImage.clear();
         targetPassImage.shader(shaderV);

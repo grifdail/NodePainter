@@ -41,9 +41,9 @@ export const ClampNode: NodeDefinition = {
     ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["value"], ["result"]),
     getData: (portId, node, context) => {
         if (portId === "result") {
-            var value = context.getInputValueVector(node, "value");
-            var min = context.getInputValueNumber(node, "min");
-            var max = context.getInputValueNumber(node, "max");
+            const value = context.getInputValueVector(node, "value");
+            const min = context.getInputValueNumber(node, "min");
+            const max = context.getInputValueNumber(node, "max");
             return enforceCorrectVectorTypeForNode(node, value.map((v) => Math.max(Math.min(v, max), min)))
         }
     },

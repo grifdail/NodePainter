@@ -75,10 +75,10 @@ export class BoundingBox3d {
         return x > this.left && x < this.right && y > this.top && y < this.bottom && z > this.front && z < this.back;
     }
     scale(scale: number) {
-        var w = this.width() * scale * 0.5;
-        var h = this.height() * scale * 0.5;
-        var d = this.height() * scale * 0.5;
-        var [x, y, z] = this.center();
+        const w = this.width() * scale * 0.5;
+        const h = this.height() * scale * 0.5;
+        const d = this.height() * scale * 0.5;
+        const [x, y, z] = this.center();
         return new BoundingBox3d(y - h, x + w, y + h, x - w, z - d, z + d);
     }
     static fromPoint(p: Vector3[]) {

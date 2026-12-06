@@ -52,8 +52,8 @@ export const Render3D: NodeDefinition = {
             defaultValue: null,
         },
         Port["array-struct"]("effects", []),
-        Port.Hidden.CacheId(),
-        Port.Hidden.Version(),
+        Port.Hidden.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {
@@ -80,8 +80,8 @@ export const Render3D: NodeDefinition = {
         const postProcess = validateEffectLayers(postProcessRaw, context)
 
         const threeContext = readFromCacheWithVersion<ThreeJSContext>(context, node, () => {
-            var scene = new Scene();
-            var camera = new PerspectiveCamera(60, width / height, 0.1, 100);
+            const scene = new Scene();
+            const camera = new PerspectiveCamera(60, width / height, 0.1, 100);
             camera.position.set(...DEFAULT_CAMERA_TRANSFORM.position);
             camera.fov = 60;
             camera.quaternion.set(...DEFAULT_CAMERA_TRANSFORM.rotation);

@@ -27,7 +27,7 @@ export const CeilNode: NodeDefinition = {
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["input"], ["out"]),
     getData: (portId, node, context) => {
-        var a = context.getInputValueVector(node, "input");
+        const a = context.getInputValueVector(node, "input");
         return enforceCorrectVectorTypeForNode(
             node,
             a.map((value) => Math.ceil(value))

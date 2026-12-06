@@ -20,10 +20,10 @@ export const LoopingNoiseNode: NodeDefinition = createMultiTypeNodeDefinition({
         ],
         dataOutputs: [{ id: "result", type: "number", defaultValue: 0 }],
         getData: (portId, node, context) => {
-            var pos = context.getInputValueNumber(node, "pos");
-            var scale = context.getInputValueNumber(node, "scale");
-            var offset = context.getInputValueVector2(node, "offset");
-            var seed = context.getInputValueNumber(node, "seed");
+            const pos = context.getInputValueNumber(node, "pos");
+            const scale = context.getInputValueNumber(node, "scale");
+            const offset = context.getInputValueVector2(node, "offset");
+            const seed = context.getInputValueNumber(node, "seed");
 
             return noise2D(seed, offset[0] + Math.cos(pos * Math.PI * 2) * scale, offset[1] + Math.sin(pos * Math.PI * 2) * scale)
         },
@@ -37,10 +37,10 @@ export const LoopingNoiseNode: NodeDefinition = createMultiTypeNodeDefinition({
         ],
         dataOutputs: [{ id: "result", type: "number", defaultValue: 0 }],
         getData: (portId, node, context) => {
-            var pos = context.getInputValueVector2(node, "pos");
-            var scale = context.getInputValueVector2(node, "scale");
-            var offset = context.getInputValueVector4(node, "offset");
-            var seed = context.getInputValueNumber(node, "seed");
+            const pos = context.getInputValueVector2(node, "pos");
+            const scale = context.getInputValueVector2(node, "scale");
+            const offset = context.getInputValueVector4(node, "offset");
+            const seed = context.getInputValueNumber(node, "seed");
 
             return noise4D(seed,
                 offset[0] + Math.cos(pos[0] * Math.PI * 2) * scale[0],

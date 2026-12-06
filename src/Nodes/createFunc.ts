@@ -27,7 +27,7 @@ export function createFunc(id: string, evalOperation: (input: any) => any, descr
         settings: [],
         getData: (portId, node, context) => {
             if (portId === "result") {
-                var a = context.getInputValueNumber(node, "input");
+                const a = context.getInputValueNumber(node, "input");
                 return evalOperation(a);
             }
         },

@@ -11,8 +11,8 @@ export const InsideCircleNode: NodeDefinition = {
     icon: DoubleIconGen(IconArrowsShuffle, IconSphere),
     tags: ["Random"],
     dataInputs: [
-        Port.CacheId(),
-        Port.Hidden.Version()
+        Port.cacheId(),
+        Port.Hidden.version()
     ],
     dataOutputs: [Port.vector2("value")],
     settings: [],

@@ -32,10 +32,10 @@ export const CompareNode: NodeDefinition = {
     ],
 
     getData: (portId, node, context) => {
-        var a = context.getInputValueNumber(node, "a");
-        var b = context.getInputValueNumber(node, "b");
-        var comparator = node.settings.comparator as string;
-        var func = Comparator[comparator];
+        const a = context.getInputValueNumber(node, "a");
+        const b = context.getInputValueNumber(node, "b");
+        const comparator = node.settings.comparator as string;
+        const func = Comparator[comparator];
         if (func !== undefined) {
             return func(a, b) as boolean;
         } else {

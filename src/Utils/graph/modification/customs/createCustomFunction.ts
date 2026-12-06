@@ -42,8 +42,8 @@ export function createCustomFunction(def: NodeDefinition, state: TreeStore) {
     copyInputPortsValues(state.nodes[end], newEndNode);
     state.nodes[start] = newStartNode;
     state.nodes[end] = newEndNode;
-    for (let nodeId in original(state.nodes)) {
-        let node = state.nodes[nodeId];
+    for (const nodeId in original(state.nodes)) {
+        const node = state.nodes[nodeId];
         if (node.type === def.id) {
             def.dataInputs.forEach((port) => {
                 if (node.dataInputs[port.id] === undefined || node.dataInputs[port.id].type !== port.type) {

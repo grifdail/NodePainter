@@ -12,7 +12,7 @@ export const EdgeNode: NodeDefinition = {
     icon: IconCircuitSwitchOpen,
     description: "Output true only on when the input has just changed. Can be configured to only output when switch from false to true, the opposite or both",
 
-    dataInputs: [Port.bool("in"), Port.Tick(), Port.Reset(), Port.CacheId()],
+    dataInputs: [Port.bool("in"), Port.tick(), Port.reset(), Port.cacheId()],
     dataOutputs: [Port.bool("out")],
     tags: ["State"],
     settings: [{ id: "Edge", type: "dropdown", defaultValue: "Both", options: EdgeTypes.slice() }],
@@ -20,7 +20,7 @@ export const EdgeNode: NodeDefinition = {
         return readFromCacheWithVersion<[any, any]>(context, node, (previous) => {
             const edge = node.settings["Edge"] as EdgeType;
             const current = context.getInputValueBoolean(node, "in");
-            // eslint-disable-next-line react-hooks/rules-of-hooks
+             
             if (previous === undefined) {
                 previous = [true, current];
             }

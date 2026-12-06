@@ -25,7 +25,7 @@ export const ChangeCaseNode: NodeDefinition = {
   settings: [{ id: "case", type: "dropdown", options: Object.keys(CASE_CHANGE), defaultValue: "UPPERCASE" }],
   getData: (portId, node, context) => {
     const source = context.getInputValueString(node, "source");
-    var change = node.settings.case as keyof typeof CASE_CHANGE;
+    const change = node.settings.case as keyof typeof CASE_CHANGE;
     return CASE_CHANGE[change](source) as string;
   },
 };

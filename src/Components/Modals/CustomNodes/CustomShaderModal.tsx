@@ -20,8 +20,8 @@ export const CustomShaderModalSettings = {
 };
 
 export function CustomShaderModal({ close }: { close: () => void }) {
-  var context = useCustomNodeCreationContext();
-  var def = context.model as NodeDefinition;
+  const context = useCustomNodeCreationContext();
+  const def = context.model as NodeDefinition;
 
   return (
     <CustomFunctionModalNoLogic

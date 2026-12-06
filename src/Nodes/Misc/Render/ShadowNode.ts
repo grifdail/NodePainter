@@ -13,12 +13,12 @@ export const ShadowNode: NodeDefinition = {
   dataOutputs: [Port.drawing2d("out")],
   settings: [],
   getData(portId, node, context) {
-    var blur = context.getInputValueNumber(node, "blur");
-    var color = context.getInputValueColor(node, "color");
-    var offset = context.getInputValueVector2(node, "offset");
+    const blur = context.getInputValueNumber(node, "blur");
+    const color = context.getInputValueColor(node, "color");
+    const offset = context.getInputValueVector2(node, "offset");
     const drawing = context.getInputValueDrawing(node, "drawing");
     return () => {
-      var ctx = context.target.drawingContext as CanvasRenderingContext2D;
+      const ctx = context.target.drawingContext as CanvasRenderingContext2D;
       context.target.push();
 
       ctx.shadowBlur = blur;

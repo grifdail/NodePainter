@@ -1,5 +1,6 @@
 import { IconAssembly } from "@tabler/icons-react";
 import { NodeDefinition } from "../Types/NodeDefinition";
+import { Port } from "../Types/PortTypeGenerator";
 export const START_NODE = "Start";
 export const SKETCH_DEFAULT_NAME = "sketch";
 export const SKETCH_DEFAULT_AUTHOR = "unknown";
@@ -18,11 +19,7 @@ export const StartNode: NodeDefinition = {
     icon: IconAssembly,
     tags: ["Misc"],
     dataInputs: [
-        {
-            id: "drawing",
-            type: "drawing2d",
-            defaultValue: null,
-        },
+        Port.drawing2d("drawing"),
     ],
     hideInLibrary: true,
     dataOutputs: [],

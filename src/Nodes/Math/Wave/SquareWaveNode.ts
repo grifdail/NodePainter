@@ -2,7 +2,6 @@ import { IconWaveSquare } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
-import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const SquareWaveNode: NodeDefinition = {
     id: "Math/Wave/SquareWave",
@@ -11,28 +10,11 @@ export const SquareWaveNode: NodeDefinition = {
     featureLevel: 5,
     description: "Return the value of the square wave with a phase, frequency and amplitude. Easier than using Cos",
     dataInputs: [
-        {
-            id: "time",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "phase",
-            type: "number",
-            defaultValue: 0,
-            constrains: [Constraints.Clamp01()],
-        },
-        {
-            id: "frequency",
-            type: "number",
-            defaultValue: 1,
-        },
-        {
-            id: "amplitude",
-            type: "number",
-            defaultValue: 1,
-        },
-        Port.number("duty", 0.5, "How much of the cycle is 1", [Constraints.Clamp01()]),
+        Port.number("time"),
+        Port.slider("phase", 0),
+        Port.number("frequency"),
+        Port.number("amplitude"),
+        Port.slider("duty", 0.5, 0, 1, "How much of the cycle is 1"),
     ],
     dataOutputs: [
         {
@@ -45,11 +27,11 @@ export const SquareWaveNode: NodeDefinition = {
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {
-        var time = context.getInputValueNumber(node, "time");
-        var phase = context.getInputValueNumber(node, "phase");
-        var frequency = context.getInputValueNumber(node, "frequency");
-        var amplitude = context.getInputValueNumber(node, "amplitude");
-        var duty = context.getInputValueNumber(node, "duty");
+        const time = context.getInputValueNumber(node, "time");
+        const phase = context.getInputValueNumber(node, "phase");
+        const frequency = context.getInputValueNumber(node, "frequency");
+        const amplitude = context.getInputValueNumber(node, "amplitude");
+        const duty = context.getInputValueNumber(node, "duty");
         return (time * frequency + phase) % 1 < duty ? amplitude : 0;
     },
     getShaderCode(node, context) {

@@ -72,10 +72,10 @@ type MySketchProps = SketchProps & {
 
 export const sketch: Sketch<MySketchProps> = (p5) => {
     let tree: TreeStore | null = null;
-    var context: ExecutionContext = createExecutionContext(tree as unknown as SketchData, p5 as P5CanvasInstance);
-    var ended = false;
-    var renderer: CanvasExporter | null = null;
-    var ownProps: MySketchProps | null = null;
+    let context: ExecutionContext = createExecutionContext(tree as unknown as SketchData, p5 as P5CanvasInstance);
+    let ended = false;
+    let renderer: CanvasExporter | null = null;
+    let ownProps: MySketchProps | null = null;
     let rendererIsLoaded = false;
 
     p5.setup = () => { };
@@ -104,8 +104,8 @@ export const sketch: Sketch<MySketchProps> = (p5) => {
         }
     };
 
-    var time = 0;
-    var frameCount = 0;
+    let time = 0;
+    let frameCount = 0;
     p5.draw = () => {
         if (!ownProps) {
             return;
@@ -117,7 +117,7 @@ export const sketch: Sketch<MySketchProps> = (p5) => {
         context.deltaTimeMs = frameRate;
         context.deltaTime = frameRate / 1000;
 
-        var progress = Math.max(0, frameCount / ownProps.frameCount);
+        const progress = Math.max(0, frameCount / ownProps.frameCount);
         const shouldEnd = frameCount >= ownProps.frameCount
         if (shouldEnd) {
             if (!ended) {

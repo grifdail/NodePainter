@@ -11,7 +11,7 @@ export const DetectChangeNode: NodeDefinition = {
     icon: IconStatusChange,
     description: "Output true only on when the input has just changed. Can be configured to only output when switch from false to true, the opposite or both",
 
-    dataInputs: [Port.bool("in"), Port.Tick(), Port.Reset(), Port.CacheId()],
+    dataInputs: [Port.bool("in"), Port.tick(), Port.reset(), Port.cacheId()],
     dataOutputs: [Port.bool("out")],
     tags: ["State"],
     ...generateOnChangeType(portTypesWithProperty("equalityOperator"), ["in"], []),
@@ -22,7 +22,7 @@ export const DetectChangeNode: NodeDefinition = {
             if (previous === undefined) {
                 previous = [true, current];
             }
-            // eslint-disable-next-line react-hooks/rules-of-hooks
+             
             const comparator = PortTypeDefinitions[node.selectedType].equalityOperator;
             if (comparator && !comparator(current, previous[1])) {
                 return [true, current];

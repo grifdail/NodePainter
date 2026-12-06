@@ -20,20 +20,20 @@ type Props = {
 };
 
 export const CodeBlockStatementView = ({ statement, onDelete, onMove, onChange }: Props) => {
-    var def = CodeBlockBlocksTypes[statement.type];
-    var [isOpen, toggleIsOpen] = useToggle(true);
-    var variables = useContext(NodeVariableContext);
+    const def = CodeBlockBlocksTypes[statement.type];
+    const [isOpen, toggleIsOpen] = useToggle(true);
+    const variables = useContext(NodeVariableContext);
 
 
     const changeParameter = (changedParam: CodeBlockParameterField, id: string) => {
-        let newParameters = { ...statement.parameters, [id]: changedParam };
+        const newParameters = { ...statement.parameters, [id]: changedParam };
         if (changedParam.type === "variable" && changedParam.affectTypes) {
             const newType = variables.find((port) => port.id === changedParam.variableName)?.type;
             if (!newType) {
                 return;
             }
             changedParam.affectTypes.forEach((element) => {
-                var oldParam = newParameters[element];
+                const oldParam = newParameters[element];
                 if (oldParam.type === "expression" && oldParam.targetType !== newType) {
                     newParameters[element] = { ...oldParam, expression: null, targetType: newType, constantValue: convertTypeValue(oldParam.constantValue, oldParam.targetType, newType as PortType) };
                 } else if (oldParam.type === "value" && oldParam.targetType !== newType) {

@@ -11,8 +11,8 @@ export const InsideSphereNode: NodeDefinition = {
     icon: DoubleIconGen(IconArrowsShuffle, IconSphere),
     tags: ["Random"],
     dataInputs: [
-        Port.CacheId(),
-        Port.Hidden.Version()
+        Port.cacheId(),
+        Port.Hidden.version()
     ],
     dataOutputs: [Port.vector3("value")],
     settings: [],
@@ -23,7 +23,7 @@ export const InsideSphereNode: NodeDefinition = {
         const theta = rx * Math.PI * 2;
         const u = ry * 2 - 1;
         const c = Math.sqrt(1 - u * u);
-        var r = Math.cbrt(rz);
+        const r = Math.cbrt(rz);
 
         return [c * Math.cos(theta) * r, u * r, c * Math.sin(theta) * r];
     },

@@ -9,7 +9,7 @@ export const CurvePreviewSetting: SettingComponent<CurvePreviewSettingDefinition
     UI: function CurvePreviewSettingSetting({ onChange, value, def, node }: SettingProps<CurvePreviewSettingDefinition>) {
 
         const display = useMemo(() => canDisplay(def, node), [def, node])
-        var fn = useMemo(() => (x: number) => def.getValue(x, node), [def, node]);
+        const fn = useMemo(() => (x: number) => def.getValue(x, node), [def, node]);
 
         return (
             <div>

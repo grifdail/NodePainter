@@ -50,7 +50,7 @@ export const BezierPathSetting: SettingComponent<BezierPathSettingDefinition> = 
         }
         const temp = pointStart !== null && pointDelta !== null ? [...list, ...pointStart, ...pointDelta] : list;
         const pointElements = [];
-        for (var i = 0; i < temp.length; i += 4) {
+        for (let i = 0; i < temp.length; i += 4) {
             pointElements.push(
                 <BezierPoint
                     x={temp[i + 0]}

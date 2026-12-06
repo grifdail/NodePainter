@@ -26,9 +26,9 @@ export const FocalLengthNode: NodeDefinition = {
 
     settings: [],
     getData: (portId, node, context) => {
-        var position = context.getInputValueVector3(node, "position");
-        var focalLength = context.getInputValueNumber(node, "focalLength");
-        var coef = (position[2] + focalLength) / focalLength;
+        const position = context.getInputValueVector3(node, "position");
+        const focalLength = context.getInputValueNumber(node, "focalLength");
+        const coef = (position[2] + focalLength) / focalLength;
         if (portId === "vec") {
             return createVector2(position[0] * coef, position[1] * coef);
         }

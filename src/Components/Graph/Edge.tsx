@@ -26,7 +26,7 @@ export const Edge = memo(function Edge({ start, end, type, reverse }: { start: F
         if (pointa && pointB) {
           const [xs, ys] = pointa;
           const [xe, ye] = pointB;
-          var dx = Math.abs(xe - xs) / 2 + 20;
+          const dx = Math.abs(xe - xs) / 2 + 20;
           return `M ${xs} ${ys} C ${xs + dx} ${ys} ${xe - dx} ${ye} ${xe} ${ye}`;
         }
         return "";

@@ -112,8 +112,8 @@ export const useCustomNodeCreationContext = create<CustomFunctionCreationContext
         type: "function",
         model: null,
         openEdit(node: NodeDefinition, type: CustomNodeType = "function") {
-            var preparator = BaseNodeForModel[type].prepareNodeForEdit;
-            var model = preparator !== undefined ? preparator(structuredClone(node)) : node;
+            const preparator = BaseNodeForModel[type].prepareNodeForEdit;
+            const model = preparator !== undefined ? preparator(structuredClone(node)) : node;
             set({
                 mode: "edit",
                 model: model,
@@ -122,7 +122,7 @@ export const useCustomNodeCreationContext = create<CustomFunctionCreationContext
             navigate(`/custom-${type}`);
         },
         openCreate(type: CustomNodeType = "function", modal?: string) {
-            var base: NodeDefinition = createNewFunctionDefinition(type);
+            const base: NodeDefinition = createNewFunctionDefinition(type);
             set({
                 mode: "create",
                 type: type,
@@ -157,7 +157,7 @@ export const useCustomNodeCreationContext = create<CustomFunctionCreationContext
         addOutput(prefix: string = "output") {
             set(
                 produce((state) => {
-                    var model = state.model as NodeDefinition;
+                    const model = state.model as NodeDefinition;
                     model.dataOutputs.push({
                         id: `${prefix}-${model.dataOutputs.length}`,
                         type: "number",
@@ -169,7 +169,7 @@ export const useCustomNodeCreationContext = create<CustomFunctionCreationContext
         addInputs(prefix: string = "input") {
             set(
                 produce((state) => {
-                    var model = state.model as NodeDefinition;
+                    const model = state.model as NodeDefinition;
                     model.dataInputs.push({
                         id: `${prefix}-${model.dataInputs.length}`,
                         type: "number",
@@ -193,12 +193,12 @@ export const useCustomNodeCreationContext = create<CustomFunctionCreationContext
             );
         },
         isNameValid() {
-            var id = get().model?.id;
+            const id = get().model?.id;
             if (!id) {
                 return false;
             }
             if (get().mode === "create") {
-                var nodes = useTree.getState();
+                const nodes = useTree.getState();
 
                 return !(id in nodes.customNodes) && !(id in NodeLibrary);
             } else {

@@ -13,8 +13,8 @@ export const RandomNode: NodeDefinition = {
     icon: IconArrowsShuffle,
     tags: ["Random"],
     dataInputs: [
-        Port.CacheId(),
-        Port.Hidden.Version()
+        Port.cacheId(),
+        Port.Hidden.version()
     ],
     dataOutputs: [Port.number("value")],
     settings: [],

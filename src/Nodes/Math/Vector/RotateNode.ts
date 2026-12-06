@@ -37,11 +37,11 @@ export const RotateNode: NodeDefinition = createMultiTypeNodeDefinition(
                 },
             ],
             getData: (portId, node, context) => {
-                var a = context.getInputValueVector(node, "vec");
-                var b = context.getInputValueNumber(node, "angle");
+                const a = context.getInputValueVector(node, "vec");
+                const b = context.getInputValueNumber(node, "angle");
 
-                var cos = Math.cos(b);
-                var sin = Math.sin(b);
+                const cos = Math.cos(b);
+                const sin = Math.sin(b);
                 return createVector2(a[0] * cos - a[1] * sin, a[0] * sin + a[1] * cos);
             },
         },
@@ -66,9 +66,9 @@ export const RotateNode: NodeDefinition = createMultiTypeNodeDefinition(
                 },
             ],
             getData: (portId, node, context) => {
-                var vec = context.getInputValueVector(node, "vec");
-                var rotation = context.getInputValueQuaternion(node, "rotation");
-                var vecT = new Vector3(...vec).applyQuaternion(new Quaternion(...rotation));
+                const vec = context.getInputValueVector(node, "vec");
+                const rotation = context.getInputValueQuaternion(node, "rotation");
+                const vecT = new Vector3(...vec).applyQuaternion(new Quaternion(...rotation));
                 return [vecT.x, vecT.y, vecT.z];
             },
         },

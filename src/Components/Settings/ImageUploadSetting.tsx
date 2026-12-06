@@ -37,7 +37,7 @@ export const ImageUploadSetting: SettingComponent<ImageUploadSettingDefinition> 
         const { getRootProps, getInputProps } = useDropzone({
             onDrop: (acceptedFiles) => {
                 if (acceptedFiles.length >= 1) {
-                    var file = acceptedFiles[0];
+                    const file = acceptedFiles[0];
                     const reader = new FileReader();
 
                     reader.onabort = () => console.log("file reading was aborted");

@@ -3,6 +3,7 @@
     "version": "0.1.0",
     "private": true,
     "dependencies": {
+        "@eslint/js": "^10.0.1",
         "@monaco-editor/react": "^4.8.0-rc.3",
         "@p5-wrapper/react": "^4.3.0",
         "@phosphor-icons/react": "github:phosphor-icons/react",
@@ -32,7 +33,10 @@
         "debounce": "^4.0.0",
         "dexie": "^3.2.7",
         "dexie-react-hooks": "^1.1.7",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.8",
         "gif.js.optimized": "^1.0.1",
+        "globals": "^17.15.0",
         "h264-mp4-encoder": "^1.0.12",
         "immer": "^10.0.3",
         "json-url": "^3.1.0",
@@ -57,6 +61,7 @@
         "three": "^0.187.0",
         "ts-whammy": "^1.1.5",
         "typescript": "^5.9.3",
+        "typescript-eslint": "^8.74.0",
         "web-vitals": "^2.1.4",
         "wouter": "^3.8.0",
         "zustand": "^4.4.6"
@@ -68,18 +73,11 @@
         "preview": "vite preview",
         "test": "react-scripts test",
         "eject": "react-scripts eject",
-        "lint": "eslint src --ext .js,.jsx,.ts,.tsx --fix",
+        "lint": "eslint --fix",
         "storybook": "storybook dev -p 6006",
         "build-storybook": "storybook build",
         "dev": "vite",
         "regen-validation-json": "npx typescript-json-schema ./tsconfig.json PlayerPrefExport -o ./src/schema/PlayerPrefExport.json --required &  npx typescript-json-schema ./tsconfig.json Snippet -o ./src/schema/Snippet.json --required "
-    },
-    "eslintConfig": {
-        "extends": [
-            "react-app",
-            "react-app/jest",
-            "plugin:storybook/recommended"
-        ]
     },
     "browserslist": {
         "production": [
@@ -95,24 +93,12 @@
     },
     "devDependencies": {
         "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-        "@chromatic-com/storybook": "^3.2.6",
-        "@storybook/addon-essentials": "^8.6.12",
-        "@storybook/addon-interactions": "^8.6.12",
-        "@storybook/addon-links": "^8.6.12",
-        "@storybook/addon-onboarding": "^8.6.12",
-        "@storybook/blocks": "^8.6.12",
-        "@storybook/react": "^8.6.12",
-        "@storybook/react-vite": "^8.6.12",
-        "@storybook/react-webpack5": "^8.6.12",
-        "@storybook/test": "^8.6.12",
         "@svgr/core": "^8.1.0",
         "@svgr/plugin-jsx": "^8.1.0",
         "@types/node": "^22.19.15",
         "@types/three": "^0.176.0",
         "@vitejs/plugin-react": "^4.3.4",
-        "eslint": "^8.57.1",
-        "eslint-config-react-app": "^7.0.1",
-        "eslint-plugin-storybook": "^0.12.0",
+        "eslint": "^10.16.0",
         "prop-types": "^15.8.1",
         "storybook": "^8.6.12",
         "vite": "^6.1.0",

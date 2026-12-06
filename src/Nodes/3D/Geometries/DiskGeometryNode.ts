@@ -34,6 +34,7 @@ export const DiskGeometryNode: NodeDefinition = {
             id: "hole",
             type: "number",
             defaultValue: 0.5,
+            alternateInput: "slider",
             constrains: [
                 {
                     id: "Clamp01",
@@ -43,8 +44,8 @@ export const DiskGeometryNode: NodeDefinition = {
         },
         Port.Hidden.number("start-angle", 0),
         Port.Hidden.number("angle", Math.PI * 2),
-        Port.CacheId(),
-        Port.Hidden.Version(),
+        Port.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {

@@ -10,7 +10,7 @@ import { PortTypeDefinitions, portTypesWithTags } from "../../Types/PortTypeDefi
 import { createPortConnection } from "../../Utils/graph/modification/createPortConnection";
 
 const createIndexNode = ({ id, positionX, positionY, dataInputs }: NodeData): void => {
-    var type = dataInputs["in"].type.slice("array-".length) as PortType;
+    const type = dataInputs["in"].type.slice("array-".length) as PortType;
     setTimeout(() => {
         useTree.getState().createBlackboardNode(
             [
@@ -63,9 +63,9 @@ export const MapNode: NodeDefinition = {
                     useTree.getState().deleteNode(node.id);
                     return;
                 }
-                var input = fieldResult["input"] as PortType;
-                var output = fieldResult["output"] as PortType;
-                var outputBase = output.slice("array-".length) as PortType;
+                const input = fieldResult["input"] as PortType;
+                const output = fieldResult["output"] as PortType;
+                const outputBase = output.slice("array-".length) as PortType;
                 useTree.getState().dangerouselyUpdateNode(node.id, (node) => {
                     node.dataInputs["in"] = createPortConnection({
                         id: "in",

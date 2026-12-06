@@ -55,11 +55,11 @@ export const GenerateNode: NodeDefinition = {
     ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), ["value"], [], [], ["array"]),
 
     getData: (portId, node, context) => {
-        var count = context.getInputValueNumber(node, "count");
+        const count = context.getInputValueNumber(node, "count");
         context.blackboard[`${node.id}-count`] = count;
         context.pushIterationLevel()
         const array = [];
-        for (var i = 0; i < count; i++) {
+        for (let i = 0; i < count; i++) {
             context.blackboard[`${node.id}-index`] = i;
             context.setIterationIndex(i);
             array[i] = context.getInputValue(node, "value", node.selectedType);

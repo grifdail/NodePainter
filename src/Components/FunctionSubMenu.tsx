@@ -71,7 +71,7 @@ export function FunctionSubMenu() {
     }, [getNodeTypeDefinition, graph]);
 
     const createFunctionFromSelection = useCallback(() => {
-        var name = window.prompt("How should the function be named ?", "MyFunction");
+        const name = window.prompt("How should the function be named ?", "MyFunction");
         if (name !== null && useTree.getState().getNodeTypeDefinition(name) === undefined) {
             useTree.getState().createFunctionFromNodes(selectedNodes, name);
             useSelection.getState().toggleSetMode(false);

@@ -70,8 +70,8 @@ export function MainMenu({ showPreview }: { showPreview: boolean }) {
             <MenuDivider></MenuDivider>
             <MenuItem
                 onClick={() => {
-                    var tree = useTree.getState();
-                    var orphan = listOrphanNode(tree.nodes);
+                    const tree = useTree.getState();
+                    const orphan = listOrphanNode(tree.nodes);
                     if (orphan.length > 0) {
                         useDialog.getState().openConfirm(
                             (result) => {

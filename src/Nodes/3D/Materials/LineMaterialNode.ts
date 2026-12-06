@@ -25,8 +25,8 @@ export const LineMaterialNode: NodeDefinition = {
         Port.Hidden.bool("dashed", false),
         Port.Hidden.number("dashSize", 0),
         Port.Hidden.number("gapSize", 0),
-        Port.CacheId(),
-        Port.Hidden.Version(),
+        Port.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {

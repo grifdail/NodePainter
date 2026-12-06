@@ -25,7 +25,7 @@ export const ReciprocalNode: NodeDefinition = {
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {
-        var input = context.getInputValueNumber(node, "input");
+        const input = context.getInputValueNumber(node, "input");
         return 1 / input;
     },
     getShaderCode(node, context) {

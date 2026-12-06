@@ -36,11 +36,11 @@ export const CompareNumberExpression: CodeBlockExpressionGenerator = {
     return type === "bool";
   },
   evaluate: function (statement: CodeBlockStatement, state: FunctionContext) {
-    var a = evaluateCodeBlockExpression(statement.parameters.A, state) as number;
-    var b = evaluateCodeBlockExpression(statement.parameters.B, state) as number;
+    const a = evaluateCodeBlockExpression(statement.parameters.A, state) as number;
+    const b = evaluateCodeBlockExpression(statement.parameters.B, state) as number;
 
-    var comparator = evaluateCodeBlockExpression(statement.parameters.comparator, state) as string;
-    var func = Comparator[comparator];
+    const comparator = evaluateCodeBlockExpression(statement.parameters.comparator, state) as string;
+    const func = Comparator[comparator];
     if (func !== undefined) {
       return func(a, b) as boolean;
     } else {

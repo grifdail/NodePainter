@@ -2,9 +2,8 @@ import { IconBadge3d } from "@tabler/icons-react";
 import { BufferGeometry, Mesh } from "three";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createVector3 } from "../../Types/vectorDataType";
-import { createDefaultMaterial } from "../../Utils/graph/definition/createDefaultMaterial";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
+import { Vector3One } from "../../Utils/math/vectorUtils";
 import { processMaterial } from "./Materials/createMaterialSetting";
 
 export const RenderModel: NodeDefinition = {
@@ -14,33 +13,13 @@ export const RenderModel: NodeDefinition = {
     icon: IconBadge3d,
     tags: ["3D"],
     dataInputs: [
-        {
-            id: "mesh",
-            type: "mesh",
-            defaultValue: null,
-        },
-        {
-            id: "material",
-            type: "material",
-            defaultValue: createDefaultMaterial(),
-        },
-        {
-            id: "position",
-            type: "vector3",
-            defaultValue: createVector3(0, 0, 0),
-        },
-        {
-            id: "dimension",
-            type: "vector3",
-            defaultValue: createVector3(1, 1, 1),
-        },
-        {
-            id: "rotation",
-            type: "quaternion",
-            defaultValue: [0, 0, 0, 1],
-        },
-        Port.Hidden.CacheId(),
-        Port.Hidden.Version(),
+        Port.mesh(),
+        Port.material(),
+        Port.vector3("position"),
+        Port.vector3("dimension", Vector3One()),
+        Port.quaternion("rotation"),
+        Port.Hidden.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {
@@ -52,11 +31,11 @@ export const RenderModel: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var material = processMaterial(context.getInputValueMaterial(node, "material"), context, node);
-        var mesh = context.getInputValueMesh(node, "mesh") as BufferGeometry;
-        var rotation = context.getInputValueQuaternion(node, "rotation");
-        var position = context.getInputValueVector3(node, "position");
-        var dimension = context.getInputValueVector3(node, "dimension");
+        const material = processMaterial(context.getInputValueMaterial(node, "material"), context, node);
+        const mesh = context.getInputValueMesh(node, "mesh") as BufferGeometry;
+        const rotation = context.getInputValueQuaternion(node, "rotation");
+        const position = context.getInputValueVector3(node, "position");
+        const dimension = context.getInputValueVector3(node, "dimension");
         const element = readFromCacheWithVersion(context, node, () => {
             const self = new Mesh(undefined, undefined);
             return self;

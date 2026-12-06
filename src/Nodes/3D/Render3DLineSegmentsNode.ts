@@ -20,8 +20,8 @@ export const Render3DLineSegments: NodeDefinition = {
         Port.quaternion("rotation"),
         Port.mesh("geometry"),
         Port.material("material"),
-        Port.Hidden.CacheId(),
-        Port.Hidden.Version(),
+        Port.Hidden.cacheId(),
+        Port.Hidden.version(),
     ],
     dataOutputs: [
         {
@@ -33,11 +33,11 @@ export const Render3DLineSegments: NodeDefinition = {
 
     settings: [],
     getData(portId, node, context) {
-        var material = processMaterial(context.getInputValueMaterial(node, "material"), context, node, true) as LineMaterial;
-        var geometry = context.getInputValueMesh(node, "geometry") as LineSegmentsGeometry;
-        var rotation = context.getInputValueQuaternion(node, "rotation");
-        var position = context.getInputValueVector3(node, "position");
-        var dimension = context.getInputValueVector3(node, "dimension");
+        const material = processMaterial(context.getInputValueMaterial(node, "material"), context, node, true) as LineMaterial;
+        const geometry = context.getInputValueMesh(node, "geometry") as LineSegmentsGeometry;
+        const rotation = context.getInputValueQuaternion(node, "rotation");
+        const position = context.getInputValueVector3(node, "position");
+        const dimension = context.getInputValueVector3(node, "dimension");
         const element = readFromCacheWithVersion(context, node, () => {
             const self = new LineSegments2(geometry, material);
             return self;

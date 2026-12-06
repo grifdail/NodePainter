@@ -51,7 +51,7 @@ const ColorList = styled.ul`
 
 export const PaletteSetting: SettingComponent<PaletteSettingDefinition> = {
     UI: function ({ onChange, value }: SettingProps<PaletteSettingDefinition>) {
-        var list = value as Array<any>;
+        const list = value as Array<any>;
 
         const { change: onChangeColor, remove: removeColor, move, addNew: addNewColor } = useListManipulator(list, onChange, createColor, false);
 

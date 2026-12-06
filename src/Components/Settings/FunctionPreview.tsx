@@ -4,7 +4,7 @@ import { calculateSVGPathForMathFunction } from "../../Utils/ui/calculateSVGPath
 import styled from "styled-components";
 
 
-var StyledPreview = styled.svg`
+const StyledPreview = styled.svg`
   background-color: white;
 
   margin-bottom: var(--padding-small);
@@ -13,10 +13,10 @@ var StyledPreview = styled.svg`
 
 
 export function FunctionPreview({ fn, resolution, height, width }: { fn: (value: number) => number; resolution: number; height: number; width: number; }) {
-    var values = useMemo(() => Array.from({ length: resolution }).map((v: any, i: number) => fn(i / (resolution - 1))), [fn, resolution]);
+    const values = useMemo(() => Array.from({ length: resolution }).map((v: any, i: number) => fn(i / (resolution - 1))), [fn, resolution]);
 
-    var max = useMemo(() => Math.max(...values, 1) + 0.1, [values]);
-    var min = useMemo(() => Math.min(...values, 0) - 0.1, [values]);
+    const max = useMemo(() => Math.max(...values, 1) + 0.1, [values]);
+    const min = useMemo(() => Math.min(...values, 0) - 0.1, [values]);
 
     const path = useMemo(() => calculateSVGPathForMathFunction(values, width, height, min, max), [height, max, min, values, width]);
 

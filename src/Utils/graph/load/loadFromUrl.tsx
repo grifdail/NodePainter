@@ -6,9 +6,9 @@ export async function loadFromUrl(encodedUrl: string | null) {
     if (!encodedUrl) {
         return null;
     }
-    var request = await fetch(encodedUrl);
+    const request = await fetch(encodedUrl);
     if (request.ok) {
-        var data = (await request.json()) as SketchSave;
+        const data = (await request.json()) as SketchSave;
         useTree.getState().loadTemplate(data);
         window.history.replaceState(null, "", "/");
         closeAllPopup();

@@ -32,8 +32,8 @@ export const ComposeNode: NodeDefinition = {
     settings: [],
     availableTypes: portTypesWithProperty("componentNames"),
     onChangeType(node, type) {
-        var count = PortTypeDefinitions[type].vectorLength || 4;
-        for (var i = 0; i < 4; i++) {
+        const count = PortTypeDefinitions[type].vectorLength || 4;
+        for (let i = 0; i < 4; i++) {
             if (i >= count) {
                 if (node.dataInputs[i.toString()] !== undefined) {
                     delete node.dataInputs[i.toString()];
@@ -49,7 +49,7 @@ export const ComposeNode: NodeDefinition = {
                     });
                     node.dataInputs[i.toString()] = port;
                 }
-                var source = PortTypeDefinitions[type].componentNames || [];
+                const source = PortTypeDefinitions[type].componentNames || [];
                 port.label = source[i];
             }
         }
@@ -59,7 +59,7 @@ export const ComposeNode: NodeDefinition = {
         return def.availableTypes?.includes(output) ? output : null;
     },
     getData: (portId, node, context) => {
-        var vectorLength = PortTypeDefinitions[node.selectedType].vectorLength || 2;
+        const vectorLength = PortTypeDefinitions[node.selectedType].vectorLength || 2;
         return new Array(vectorLength).fill(null).map((_, i) => context.getInputValueNumber(node, i.toString()));
     },
     getShaderCode(node, context) {

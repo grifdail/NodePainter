@@ -45,7 +45,7 @@ const ColorList = styled.ul`
 
 export const ColorPairingSetting: SettingComponent<ColorPairingSettingDefinition> = {
     UI: function ({ onChange, value }: SettingProps<ColorPairingSettingDefinition>) {
-        var list = value as ColorPairing;
+        const list = value as ColorPairing;
 
 
 

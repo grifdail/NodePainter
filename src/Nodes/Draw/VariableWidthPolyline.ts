@@ -34,7 +34,7 @@ export const VariableWidthPolylineNode: NodeDefinition = {
             type: "array-number",
             defaultValue: [createVector2(25, 0), createVector2(0, 0), createVector2(0, 25)],
         },
-        Port.Dropdown("cap", CapType)
+        Port.dropdown("cap", CapType)
     ],
     dataOutputs: [Port.drawing2d("out")],
 
@@ -56,10 +56,10 @@ export const VariableWidthPolylineNode: NodeDefinition = {
         for (let i = 0; i < points.length; i++) {
             const p = points[i];
             const w = weight[i % weight.length]
-            var pref: Vector2 = i !== 0 ? points[i - 1] : vectorAddition<Vector2>(vectorSubstraction<Vector2>(points[i], points[i + 1]), points[i])
-            var next: Vector2 = i !== points.length - 1 ? points[i + 1] : vectorAddition<Vector2>(vectorSubstraction<Vector2>(points[i], points[i - 1]), points[i])
-            var tangent = vectorNormalize<Vector2>(vectorSubstraction(next, pref));
-            var c = vector2Perpendicular(tangent);
+            const pref: Vector2 = i !== 0 ? points[i - 1] : vectorAddition<Vector2>(vectorSubstraction<Vector2>(points[i], points[i + 1]), points[i])
+            const next: Vector2 = i !== points.length - 1 ? points[i + 1] : vectorAddition<Vector2>(vectorSubstraction<Vector2>(points[i], points[i - 1]), points[i])
+            const tangent = vectorNormalize<Vector2>(vectorSubstraction(next, pref));
+            const c = vector2Perpendicular(tangent);
             addNext.push([p[0] - c[0] * w, p[1] - c[1] * w])
             addFirst.push([p[0] + c[0] * w, p[1] + c[1] * w]);
         }

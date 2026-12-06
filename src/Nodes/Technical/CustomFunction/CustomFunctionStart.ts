@@ -13,7 +13,7 @@ export const CustomFunctionStart: NodeDefinition = {
     preventSnippet: true,
     settings: [],
     getData: (portId, node, context) => {
-        var contextFn = context.functionStack[context.functionStack.length - 1];
+        const contextFn = context.functionStack[context.functionStack.length - 1];
         return contextFn[portId].value;
     },
 };
