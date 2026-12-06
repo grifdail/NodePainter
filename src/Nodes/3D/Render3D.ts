@@ -116,7 +116,7 @@ export const Render3D: NodeDefinition = {
 
         }
         threeContext.renderer.setClearColor(...toThreeColorWithAlpha(clearColor));
-        updatePostProcess(threeContext.effects, postProcess, context);
+        updatePostProcess(threeContext.effects, postProcess);
         threeContext.postProcessComposer.render();
         return threeContext.imageData;
     },
