@@ -12,8 +12,8 @@ export const SawToothWaveNode: NodeDefinition = {
     dataInputs: [
         Port.number("time"),
         Port.slider("phase", 0),
-        Port.number("frequency"),
-        Port.number("amplitude")
+        Port.number("frequency", 1),
+        Port.number("amplitude", 1)
     ],
     dataOutputs: [
         {
@@ -24,16 +24,27 @@ export const SawToothWaveNode: NodeDefinition = {
     ],
 
     codeBlockType: "expression",
-    settings: [],
+    settings: [{
+        type: "curve-preview", id: "preview", height: 100, getValue(t, node) {
+            const phase = node.dataInputs.phase.ownValue as number
+            const frequency = node.dataInputs.frequency.ownValue as number
+            const amplitude = node.dataInputs.amplitude.ownValue as number
+            return sawToothWave(t, frequency, phase, amplitude);
+        }
+    }],
     getData: (portId, node, context) => {
         const time = context.getInputValueNumber(node, "time");
         const phase = context.getInputValueNumber(node, "phase");
         const frequency = context.getInputValueNumber(node, "frequency");
         const amplitude = context.getInputValueNumber(node, "amplitude");
 
-        return ((time * frequency + phase) % 1) * amplitude;
+        return sawToothWave(time, frequency, phase, amplitude);
     },
     getShaderCode(node, context) {
         return generateShaderCodeFromNodeData(node, context, "output", ["time", "phase", "frequency", "amplitude"], ({ time, phase, frequency, amplitude }) => `mod(${time} * ${frequency} + ${phase}, 1.0) * ${amplitude}`);
     },
 };
+function sawToothWave(time: number, frequency: number, phase: number, amplitude: number): any {
+    return ((time * frequency + phase) % 1) * amplitude;
+}
+
