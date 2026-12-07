@@ -8,6 +8,7 @@ import { JavascriptFunction } from "./CodeBlock/JavascriptFunction";
 import { EnvelopeData } from "./EnvelopeData";
 import { Flipbook } from "./FlipBook";
 import { NodeData } from "./NodeData";
+import { NodeDefinition } from "./NodeDefinition";
 import { ResolutionSettingData } from "./ResolutionSettingData";
 import { SeedSettingData } from "./SeedSettingData";
 import { Color, Gradient, Vector2 } from "./vectorDataType";
@@ -18,7 +19,8 @@ type BaseSettingDefinition = {
     globalKey?: string;
     label?: string;
     tooltip?: string;
-    onChange?: (node: NodeData, newValue: any, oldValue: any, definitions: SettingDefinition) => void;
+    isVisible?: (node: NodeData, value: any, settingDef: SettingDefinition, nodeDef: NodeDefinition) => boolean,
+    onChange?: (node: NodeData, newValue: any, oldValue: any, definitions: SettingDefinition, nodeDef: NodeDefinition) => void;
 };
 
 export type NumberSettingDefinition = BaseSettingDefinition & {
@@ -26,16 +28,19 @@ export type NumberSettingDefinition = BaseSettingDefinition & {
     defaultValue: number;
     constrains?: ConstrainDeclaration[];
 };
+
 export type Vector2SettingDefinition = BaseSettingDefinition & {
     type: "vector2";
     defaultValue: Vector2;
     constrains?: ConstrainDeclaration[];
 };
+
 export type DropdownSettingDefinition = BaseSettingDefinition & {
     type: "dropdown";
     defaultValue: string;
     options: string[];
 };
+
 export type ImageSelectSettingDefinition = BaseSettingDefinition & {
     type: "image-select";
     options: Array<{
@@ -43,6 +48,7 @@ export type ImageSelectSettingDefinition = BaseSettingDefinition & {
         url: string;
     }>;
 };
+
 export type PaletteSettingDefinition = BaseSettingDefinition & {
     type: "palette";
     defaultValue: Color[];
@@ -121,7 +127,6 @@ export type ButtonSettingDefinition = BaseSettingDefinition & {
 export type CurvePreviewSettingDefinition = BaseSettingDefinition & {
     type: "curve-preview";
     height: number;
-    requirePort?: string[]
     getValue: (t: number, node: NodeData) => number
 };
 
@@ -141,6 +146,7 @@ export type JavascriptFunctionSettingDefinition = BaseSettingDefinition & {
     type: "js-function";
     defaultValue: JavascriptFunction;
 };
+
 export type GroupSettingDefinition = BaseSettingDefinition & {
     type: "group";
     defaultValue: { [key: string]: any };

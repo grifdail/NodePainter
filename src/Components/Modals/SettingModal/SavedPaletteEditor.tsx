@@ -13,6 +13,7 @@ import { useDialog } from "../../../Hooks/useDialog";
 import { ButtonGroup } from "../../StyledComponents/ButtonGroup";
 import { groupPaletteBySize, PaletteSizeGrouping } from "../../../Data/Palettes";
 import { TagList } from "../../Generics/CategoryButton";
+import { NodeDefinition } from "../../../Types/NodeDefinition";
 
 const NodeList = styled.section`
   display: flex;
@@ -92,7 +93,13 @@ function SketchButton({ onClick, value, onDelete, name, onChange, isSelected }: 
                     <Button onClick={onDelete} label="Delete" /></ButtonGroup>
 
             </StyledButton>
-            {isSelected && <PaletteSetting.UI value={value} onChange={onChange} def={{ id: "colorPreset", defaultValue: [], type: "palette" }} node={null as unknown as NodeData} />}
+            {isSelected && <PaletteSetting.UI
+                value={value}
+                onChange={onChange}
+                def={{ id: "colorPreset", defaultValue: [], type: "palette" }}
+                node={null as unknown as NodeData}
+                nodeDef={null as unknown as NodeDefinition}
+            />}
         </>
     );
 }

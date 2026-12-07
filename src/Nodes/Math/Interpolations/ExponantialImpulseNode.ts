@@ -2,6 +2,7 @@ import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
+import { checkPortIsUnconnected } from "../../../Utils/graph/view/NodeUtils";
 
 export const ExponantialImpulseNode: NodeDefinition = {
     id: "Math/Interpolation/ExponantialImpulse",
@@ -19,7 +20,13 @@ export const ExponantialImpulseNode: NodeDefinition = {
 
     codeBlockType: "expression",
     settings: [{
-        type: "curve-preview", id: "preview", requirePort: ["scale"], height: 100, getValue(x, node) {
+        type: "curve-preview",
+        id: "preview",
+        isVisible(node) {
+            return checkPortIsUnconnected(["scale"], node)
+        },
+        height: 100,
+        getValue(x, node) {
             const k = node.dataInputs.scale.ownValue as number;
             const h = k * x;
             return h * Math.exp(1.0 - h);

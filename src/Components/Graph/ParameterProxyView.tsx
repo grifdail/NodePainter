@@ -1,6 +1,6 @@
 import { IconEdit, IconEye, IconMenu, IconSettings } from "@tabler/icons-react";
 import { useToggle } from "@uidotdev/usehooks";
-import { memo, PropsWithChildren, useCallback, useEffect, useRef, useState } from "react";
+import { memo, PropsWithChildren, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styled from "styled-components";
 import { useTree } from "../../Hooks/useTree";
 import { NodeData } from "../../Types/NodeData";
@@ -15,6 +15,7 @@ import { useDialog } from "../../Hooks/useDialog";
 import { focusCameraOnNode } from "../../Utils/ui/resetCamera";
 import { SettingComponents } from "../Settings/SettingsComponents";
 import { SettingComponent } from "../../Types/SettingComponent";
+import { getSettingValue } from "../../Utils/graph/view/SettingsUtils";
 
 const ParameterProxyDiv = styled.div`
   display: block;
@@ -182,26 +183,22 @@ function SettingInput({ proxy, node }: { proxy: ParameterProxy, node: NodeData }
     const getNodeTypeDefinition = useTree((state) => state.getNodeTypeDefinition);
     const globalSettings = useTree((state) => state.globalSettings);
     const setNodeSetting = useTree((state) => state.setNodeSetting);
-    const setGlobalSetting = useTree((state) => state.setGlobalSetting);
-    const definition = getNodeTypeDefinition(node);
-    const setting = definition.settings.find(e => e.id === proxy.property);
+    const nodeDefinition = getNodeTypeDefinition(node);
+    const setting = nodeDefinition.settings.find(e => e.id === proxy.property);
 
     if (!setting) {
         return;
     }
     const DefinedComponent = SettingComponents[setting.type] as SettingComponent<any>;
-    const isGlobal = setting.globalKey !== undefined || node.overrideGlobalSetting?.[setting.id];
-    const globalKey = (setting.globalKey || node.overrideGlobalSetting?.[setting.id]) as string;
-    const value = isGlobal ?
-        (globalSettings[globalKey] === undefined && "defaultValue" in setting ? setting.defaultValue : globalSettings[globalKey]) :
-        node.settings[setting.id];
-    const changeMethod = isGlobal ? (value: any) => setGlobalSetting(globalKey, value) : (value: any) => setNodeSetting(node.id, setting.id, value);
+    const value = useMemo(() => getSettingValue(node, setting, globalSettings), [node, setting, globalSettings]);
+    const changeMethod = (value: any) => setNodeSetting(node.id, setting.id, value);
 
     return (<DefinedComponent.UI
         value={value}
         def={setting}
         onChange={changeMethod}
         node={node}
+        nodeDef={nodeDefinition}
     />);
 }
 

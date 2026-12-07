@@ -2,22 +2,25 @@ import { animated, SpringValue, useSpring } from "@react-spring/web";
 import "@szhsin/react-menu/dist/index.css";
 import "@szhsin/react-menu/dist/transitions/slide.css";
 import { useGesture } from "@use-gesture/react";
-import { memo, MouseEvent, useState } from "react";
+import { memo, MouseEvent, useMemo, useState } from "react";
 import styled from "styled-components";
 import { useTree } from "../../Hooks/useTree";
 import { NodeData } from "../../Types/NodeData";
 import { PortRole } from "../../Types/PortRole";
 import { PortType } from "../../Types/PortType";
 import { idToNodeName } from "../../Utils/ui/idToNodeName";
-import { GetNodeHeight } from "./GetNodeHeight";
+import { GetNodeHeight, getSettingHeight } from "./GetNodeHeight";
 import { InputPortView } from "./InputPortView";
 import { NodeMenu } from "./NodeMenu";
 import { NODE_HEADER_HEIGHT, NODE_WIDTH, PORT_HEIGHT_WITH_SPACING } from "./NodeVisualConst";
 import { OutputPortView } from "./OutputPortView";
-import { getSettingHeight, SettingControl } from "./SettingControl";
 import { TypeSelectorUI } from "./TypeSelectorUI";
 import def from "ajv/dist/vocabularies/applicator/additionalItems";
 import { isPortVisible } from "../../Utils/graph/view/isPortVisible";
+import { SettingDefinition } from "../../Types/SettingDefinition";
+import { NodeDefinition } from "../../Types/NodeDefinition";
+import { SettingControl } from "./SettingControl";
+import { getAllSettingValue, getVisibleSettings } from "../../Utils/graph/view/SettingsUtils";
 
 const AnimatedG = animated(styled.g`
   color: var(--color-text);
@@ -51,7 +54,7 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
     const outputPortToDisplay = Object.fromEntries(Object.entries(node.dataOutputs).filter(([, p]) => isPortVisible(p)))
     const inputCount = Object.keys(inputPortToDisplay).length;
     const outputCount = Object.keys(outputPortToDisplay).length;
-    const definition = getNodeTypeDefinition(node);
+    const nodeDefinition = getNodeTypeDefinition(node);
     const [dragged, setDragged] = useState(false);
     const bind = useGesture(
         {
@@ -73,22 +76,14 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
 
     const setNodeInputValue = useTree((state) => state.setNodeInputValue);
     const setNodeSetting = useTree((state) => state.setNodeSetting);
-    const setGlobalSetting = useTree((state) => state.setGlobalSetting);
+    const settingsValue = useMemo(() => getAllSettingValue(nodeDefinition, node, globalSettings), [nodeDefinition.settings, globalSettings, node])
+    const settings = useMemo(() => getVisibleSettings(nodeDefinition, node, settingsValue), [nodeDefinition, node, settingsValue])
 
-    const Icon = definition.icon;
+    const Icon = nodeDefinition.icon;
 
     const portHeight = NODE_HEADER_HEIGHT + PORT_HEIGHT_WITH_SPACING * (inputCount + outputCount);
     let settingOffset = portHeight;
 
-    const settingsValue = definition.settings.reduce((old, item, i) => {
-        const isGlobal = item.globalKey !== undefined || node.overrideGlobalSetting?.[item.id];
-        const globalKey = (item.globalKey || node.overrideGlobalSetting?.[item.id]) as string;
-        const value = isGlobal ?
-            (globalSettings[globalKey] === undefined && "defaultValue" in item ? item.defaultValue : globalSettings[globalKey]) :
-            node.settings[item.id];
-
-        return { ...old, [item.id]: value };
-    }, {}) as Record<string, any>
 
 
     const styles = useSpring({
@@ -105,7 +100,7 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
             filter: dragged ? `drop-shadow(0 10px 10px rgba(59, 59, 59, 0.5))` : `drop-shadow(0 0px 0px rgba(57, 57, 57, 0.5))`,
         },
     });
-    const height = GetNodeHeight(node, definition, settingsValue);
+    const height = GetNodeHeight(node, nodeDefinition, settingsValue);
 
     return (
         <AnimatedG
@@ -125,10 +120,10 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
                         strokeWidth={5}
                         stroke="var(--color-border)"></rect>
                 )}
-                {definition.availableTypes && (
+                {nodeDefinition.availableTypes && (
                     <TypeSelectorUI
                         node={node}
-                        def={definition}
+                        def={nodeDefinition}
                     />
                 )}
 
@@ -161,13 +156,13 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
                         touchAction: "none",
                         pointerEvents: "none",
                     }}>
-                    {node.label || definition.label || idToNodeName(definition.id)}
+                    {node.label || nodeDefinition.label || idToNodeName(nodeDefinition.id)}
                 </text>
 
-                {!definition.IsUnique && (
+                {!nodeDefinition.IsUnique && (
                     <NodeMenu
                         node={node}
-                        def={definition}
+                        def={nodeDefinition}
                     />
                 )}
                 {Object.entries(inputPortToDisplay).map(([key, item], i) => {
@@ -194,26 +189,26 @@ export const GraphNodeUI = memo(function GraphNode({ node, onClickPort, xy, onMo
                             nodeId={node.id}></OutputPortView>
                     );
                 })}
-                {definition.settings.map((item, i) => {
-                    const isGlobal = item.globalKey !== undefined || node.overrideGlobalSetting?.[item.id];
-                    const globalKey = (item.globalKey || node.overrideGlobalSetting?.[item.id]) as string;
-                    const value = settingsValue[item.id];
-                    const changeMethod = isGlobal ? (value: any) => setGlobalSetting(globalKey, value) : (value: any) => setNodeSetting(node.id, item.id, value);
+                {settings.map((settingDef) => {
+                    const value = settingsValue[settingDef.id];
+                    const changeMethod = (v: any) => setNodeSetting(node.id, settingDef.id, v);
                     const n = (
                         <SettingControl
                             y={settingOffset}
                             value={value}
                             onChange={changeMethod}
-                            def={item}
-                            key={i}
+                            def={settingDef}
+                            key={settingDef.id}
                             nodeData={node}
+                            nodeDef={nodeDefinition}
                         />
                     );
-                    settingOffset += getSettingHeight(node.settings[item.id], item, node);
+                    settingOffset += getSettingHeight(node, nodeDefinition, value, settingDef);
                     return n;
                 })}
             </animated.g>
         </AnimatedG>
     );
 });
+
 

@@ -3,6 +3,7 @@ import bezier from "bezier-easing";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { createVector2, Vector2 } from "../../../Types/vectorDataType";
+import { checkPortIsUnconnected } from "../../../Utils/graph/view/NodeUtils";
 import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const BezierEasingNode: NodeDefinition = {
@@ -21,7 +22,13 @@ export const BezierEasingNode: NodeDefinition = {
 
     settings: [
         {
-            type: "curve-preview", id: "preview", requirePort: ["cp1", "cp2"], height: 100, getValue(t, node) {
+            type: "curve-preview",
+            id: "preview",
+            isVisible(node) {
+                return checkPortIsUnconnected(["cp1", "cp2"], node)
+            },
+            height: 100,
+            getValue(t, node) {
                 const cp1 = node.dataInputs.cp1.ownValue as Vector2;
                 const cp2 = node.dataInputs.cp2.ownValue as Vector2;
                 const easing = bezier(cp1[0], cp1[1], cp2[0], cp2[1]);

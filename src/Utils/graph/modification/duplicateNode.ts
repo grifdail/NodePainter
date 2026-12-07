@@ -11,6 +11,5 @@ export function duplicateNode(state: TreeStore, sourceNode: NodeData, x: number,
     clone.graph = graph;
     clone.pairedNode = sourceNode.pairedNode;
     clone.label = sourceNode.label;
-    clone.overrideGlobalSetting = sourceNode.overrideGlobalSetting
     return clone;
 }

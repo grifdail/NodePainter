@@ -14,5 +14,4 @@ export type NodeData = {
     selectedType: PortType;
     label?: string;
     pairedNode?: string;
-    overrideGlobalSetting?: Record<string, string>
 };

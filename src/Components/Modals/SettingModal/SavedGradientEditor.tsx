@@ -10,6 +10,7 @@ import { SearchForm } from "../../Generics/SearchForm";
 import { IconPlus, IconSearch } from "@tabler/icons-react";
 import { Input } from "../../StyledComponents/Input";
 import { useDialog } from "../../../Hooks/useDialog";
+import { NodeDefinition } from "../../../Types/NodeDefinition";
 
 const NodeList = styled.section`
   display: flex;
@@ -67,7 +68,13 @@ function SketchButton({ onClick, value, onDelete, name, onChange, isSelected }: 
                 <Button onClick={onClick} label="Edit" />
                 <Button onClick={onDelete} label="Delete" />
             </StyledButton>
-            {isSelected && <GradientSetting.UI value={value} onChange={onChange} def={{ id: "colorPreset", defaultValue: [], type: "gradient" }} node={null as unknown as NodeData} />}
+            {isSelected && <GradientSetting.UI
+                value={value}
+                onChange={onChange}
+                def={{ id: "colorPreset", defaultValue: [], type: "gradient" }}
+                node={null as unknown as NodeData}
+                nodeDef={null as unknown as NodeDefinition}
+            />}
         </>
     );
 }

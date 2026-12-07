@@ -31,7 +31,7 @@ const RotatingIcon = styled(IconTriangle) <{ reversed?: boolean }>`
 `;
 
 export const GroupSetting: SettingComponent<GroupSettingDefinition> = {
-    UI: function ({ onChange, value, def, node }: SettingProps<GroupSettingDefinition>) {
+    UI: function ({ onChange, value, def, node, nodeDef: nodeDefinition }: SettingProps<GroupSettingDefinition>) {
         const open = value._open;
 
         const toggle = () => onChange({ ...value, _open: !value._open });
@@ -55,6 +55,7 @@ export const GroupSetting: SettingComponent<GroupSettingDefinition> = {
                                     def={subSetting}
                                     key={i}
                                     nodeData={node}
+                                    nodeDef={nodeDefinition}
                                     useHTML
                                 />
                             );

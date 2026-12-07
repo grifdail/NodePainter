@@ -12,6 +12,7 @@ import { SavedSnippetEditor } from "./SavedSnippetEditor";
 import { ExportSettingEditor } from "./ExportSettingEditor";
 import { MiscSettingEditor } from "./MiscSettingEditor";
 import { RemoteStorageSettingEditor } from "./RemoteStorageSettingEditor";
+import { NodeDefinition } from "../../../Types/NodeDefinition";
 
 const MainDiv = styled.div`
 width: 100%;
@@ -61,10 +62,12 @@ const DefaultPaletteEdition = () => {
 
     return (
         <div className="setting-tab-content">
-            <PaletteSetting.UI value={colorPreset}
+            <PaletteSetting.UI
+                value={colorPreset}
                 onChange={setColorPreset}
                 def={{ id: "colorPreset", defaultValue: [], type: "palette" }}
-                node={null as unknown as NodeData} />
+                node={null as unknown as NodeData}
+                nodeDef={null as unknown as NodeDefinition} />
         </div>
 
     );

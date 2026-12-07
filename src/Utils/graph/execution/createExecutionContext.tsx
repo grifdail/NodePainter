@@ -164,7 +164,7 @@ export function createExecutionContext(tree: SketchData, p5: P5CanvasInstance): 
         getSetting<T>(node: NodeData, arg0: string) {
             const def = context.getNodeDefinition(node.type);
             const settingDef = def?.settings?.find(a => a.id === arg0);
-            const globalKey = settingDef?.globalKey || node.overrideGlobalSetting?.[arg0];
+            const globalKey = settingDef?.globalKey;
             if (globalKey) {
                 return context.getGlobalSetting<T>(globalKey);
             } else {
