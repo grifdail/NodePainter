@@ -1,7 +1,7 @@
 import { IconVectorBezier2 } from "@tabler/icons-react";
 import { Vector2 } from "@use-gesture/react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
-import { createVector2 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { vectorLerp } from "../../../Utils/math/vectorUtils";
 
 export const SplitBezierNode: NodeDefinition = {
@@ -10,43 +10,21 @@ export const SplitBezierNode: NodeDefinition = {
     icon: IconVectorBezier2,
     tags: ["Math"],
     dataInputs: [
-        {
-            id: "t",
-            type: "number",
-            defaultValue: 10,
-        },
-        {
-            id: "start",
-            type: "vector2",
-            defaultValue: createVector2(100, 200),
-        },
-        {
-            id: "cp1",
-            type: "vector2",
-            defaultValue: createVector2(200, 100),
-        },
-        {
-            id: "cp2",
-            type: "vector2",
-            defaultValue: createVector2(200, 300),
-        },
-        {
-            id: "end",
-            type: "vector2",
-            defaultValue: createVector2(300, 200),
-        },
+        Port.slider("t", 0.5),
+        Port.vector2("start", [100, 200]),
+        Port.vector2("cp1", [200, 100]),
+        Port.vector2("cp2", [200, 300]),
+        Port.vector2("end", [300, 200]),
     ],
     dataOutputs: [
-        { id: "point", type: "vector2", defaultValue: createVector2() },
-        { id: "cp1out", label: "cp1", type: "vector2", defaultValue: createVector2() },
-        { id: "cp2out", label: "cp2", type: "vector2", defaultValue: createVector2() },
-        { id: "cp3out", label: "cp3", type: "vector2", defaultValue: createVector2() },
-        { id: "cp4out", label: "cp4", type: "vector2", defaultValue: createVector2() },
+        Port.vector2("cp1out", [100, 200]),
+        Port.vector2("cp2out", [200, 100]),
+        Port.vector2("cp3out", [200, 300]),
+        Port.vector2("cp4out", [300, 200]),
+        Port.vector2("point")
     ],
-
     codeBlockType: "expression",
     settings: [],
-
     getData: (portId, data, context) => {
         const t = context.getInputValueNumber(data, "t");
         const start = context.getInputValueVector2(data, "start");

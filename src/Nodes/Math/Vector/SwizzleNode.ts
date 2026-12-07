@@ -1,6 +1,7 @@
 import { IconMathXy } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { PortTypeDefinitions, portTypesWithTags } from "../../../Types/PortTypeDefinitions";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { createVector2 } from "../../../Types/vectorDataType";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
@@ -21,11 +22,7 @@ export const SwizzleNode: NodeDefinition = {
         },
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("out"),
     ],
 
     settings: [{ id: "swizzle", type: "string", defaultValue: "xyz", constrains: [Constraints.SwizzleString()] }],

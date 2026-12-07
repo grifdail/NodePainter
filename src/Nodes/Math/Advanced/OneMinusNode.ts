@@ -1,5 +1,6 @@
 import { IconNumber1 } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 
 export const OneMinusNode: NodeDefinition = {
@@ -15,11 +16,7 @@ export const OneMinusNode: NodeDefinition = {
         },
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("out"),
     ],
 
     codeBlockType: "expression",

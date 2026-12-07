@@ -1,7 +1,7 @@
 import { IconVectorBezier2 } from "@tabler/icons-react";
 import { inverseLerp } from "three/src/math/MathUtils.js";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
-import { createVector2 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { QuadraticBezierPoints } from "./SplitBezierNode";
 
 export const BezierSubsetNode: NodeDefinition = {
@@ -10,42 +10,18 @@ export const BezierSubsetNode: NodeDefinition = {
     icon: IconVectorBezier2,
     tags: ["Math"],
     dataInputs: [
-        {
-            id: "tStart",
-            type: "number",
-            defaultValue: 10,
-        },
-        {
-            id: "tEnd",
-            type: "number",
-            defaultValue: 10,
-        },
-        {
-            id: "start",
-            type: "vector2",
-            defaultValue: createVector2(100, 200),
-        },
-        {
-            id: "cp1",
-            type: "vector2",
-            defaultValue: createVector2(200, 100),
-        },
-        {
-            id: "cp2",
-            type: "vector2",
-            defaultValue: createVector2(200, 300),
-        },
-        {
-            id: "end",
-            type: "vector2",
-            defaultValue: createVector2(300, 200),
-        },
+        Port.number("tStart", 0.25),
+        Port.number("tEnd", 0.75),
+        Port.vector2("start", [100, 200]),
+        Port.vector2("cp1", [200, 100]),
+        Port.vector2("cp2", [200, 300]),
+        Port.vector2("end", [300, 200])
     ],
     dataOutputs: [
-        { id: "startOut", label: "start", type: "vector2", defaultValue: createVector2() },
-        { id: "cp1out", label: "cp1", type: "vector2", defaultValue: createVector2() },
-        { id: "cp2out", label: "cp2", type: "vector2", defaultValue: createVector2() },
-        { id: "endOut", label: "end", type: "vector2", defaultValue: createVector2() },
+        Port.vector2(["startOut", "start"]),
+        Port.vector2(["cp1out", "cp1"]),
+        Port.vector2(["cp2out", "cp2"]),
+        Port.vector2(["endOut", "end"]),
 
     ],
 

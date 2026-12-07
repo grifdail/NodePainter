@@ -14,11 +14,11 @@ export const SplineNode: NodeDefinition = {
         Port["array-vector2"]("spline", 0),
         Port.slider("pos", 0),
     ],
-    dataOutputs: [Port.vector2("pos"), Port.vector2("dir")],
+    dataOutputs: [
+        Port.vector2("pos"),
+        Port.vector2("dir")],
 
-    settings: [
-
-    ],
+    settings: [],
     getData: (portId, node, context) => {
         const path = context.getInputValue(node, "spline", "array-vector2") as Vector2[]
         const pos = context.getInputValueNumber(node, "pos");

@@ -1,5 +1,6 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { clamp01 } from "../../../Utils/math/clamp01";
 import { Constraints } from "../../../Utils/ui/applyConstraints";
@@ -24,11 +25,7 @@ export const StepNode: NodeDefinition = {
         },
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "number",
-            defaultValue: 5,
-        },
+        Port.number("result"),
     ],
 
     codeBlockType: "expression",

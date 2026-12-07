@@ -1,7 +1,7 @@
 import { IconArrowUpRightCircle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
-import { createVector2 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { enforceCorrectVectorTypeForNode } from "../../../Utils/graph/execution/enforceCorrectVectorTypeForNode";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
@@ -14,20 +14,11 @@ export const NormalizeNode: NodeDefinition = {
     icon: IconArrowUpRightCircle,
     tags: ["Vector"],
     dataInputs: [
-        {
-            id: "vec",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("vec"),
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("out"),
     ],
-
     codeBlockType: "expression",
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "true-vector"], ["array"]), ["vec"], ["out"]),

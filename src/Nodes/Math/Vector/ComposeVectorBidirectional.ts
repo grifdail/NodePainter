@@ -2,7 +2,7 @@ import { IconArrowUpRightCircle, IconMathXy } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { PortTypeDefinitions, portTypesWithProperty } from "../../../Types/PortTypeDefinitions";
-import { createVector2 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { createPortConnection } from "../../../Utils/graph/modification/createPortConnection";
 
@@ -15,8 +15,9 @@ export const ComposeBidirectionalNode: NodeDefinition = {
     tags: ["Vector"],
     dataInputs: [
     ],
-    dataOutputs: [{ id: "out", type: "vector2", defaultValue: createVector2() }],
-
+    dataOutputs: [
+        Port.vector2("out"),
+    ],
     settings: [],
     availableTypes: portTypesWithProperty("componentNames"),
     onChangeType(node, type) {

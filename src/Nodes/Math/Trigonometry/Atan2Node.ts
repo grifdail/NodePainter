@@ -1,5 +1,6 @@
 import { IconAngle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 
 export const Atan2Node: NodeDefinition = {
@@ -8,23 +9,11 @@ export const Atan2Node: NodeDefinition = {
     icon: IconAngle,
     description: "Return the angle formed by the given coordinate and the horizontal axis.",
     dataInputs: [
-        {
-            id: "y",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "x",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("y"),
+        Port.number("x"),
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("result"),
     ],
 
     codeBlockType: "expression",

@@ -1,6 +1,6 @@
 import { IconArrowUpRightCircle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
-import { createVector3 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { vectorCrossProduct } from "../../../Utils/math/vectorUtils";
 
@@ -10,23 +10,11 @@ export const CrossProductNode: NodeDefinition = {
     icon: IconArrowUpRightCircle,
     tags: ["Vector"],
     dataInputs: [
-        {
-            id: "a",
-            type: "vector3",
-            defaultValue: createVector3(),
-        },
-        {
-            id: "b",
-            type: "vector3",
-            defaultValue: createVector3(),
-        },
+        Port.vector3("a"),
+        Port.vector3("b"),
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "vector3",
-            defaultValue: createVector3(),
-        },
+        Port.vector3("out"),
     ],
 
     codeBlockType: "expression",

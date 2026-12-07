@@ -1,6 +1,7 @@
 import { IconEaseInOut } from "@tabler/icons-react";
 import { createDefaultEnvelope, EnvelopeData, interpolateEnvelope } from "../../../Types/EnvelopeData";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 
 export const EnvelopeNode: NodeDefinition = {
     id: "Math/Interpolation/Envelope",
@@ -10,8 +11,9 @@ export const EnvelopeNode: NodeDefinition = {
     icon: IconEaseInOut,
     tags: ["Math"],
     dataInputs: [{ id: "pos", type: "number", defaultValue: 0 }],
-    dataOutputs: [{ id: "value", type: "number", defaultValue: 0 }],
-
+    dataOutputs: [
+        Port.number("value"),
+    ],
     settings: [
         {
             id: "envelope",

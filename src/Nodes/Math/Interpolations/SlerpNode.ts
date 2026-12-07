@@ -1,6 +1,7 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
-import { createVector2, createVector3, Vector2, Vector3 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
+import { createVector3, Vector2, Vector3 } from "../../../Types/vectorDataType";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { vectorCrossProduct, vectorDotProduct, vectorLerp, vectorMagnitude, vectorNormalize, vectorScale, vectorSlice } from "../../../Utils/math/vectorUtils";
 
@@ -12,30 +13,13 @@ export const SLerpNode: NodeDefinition = {
     featureLevel: 50,
     tags: ["Math", "Vector"],
     dataInputs: [
-        {
-            id: "from",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
-        {
-            id: "to",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
-        {
-            id: "t",
-            type: "number",
-            defaultValue: 0.5,
-        },
+        Port.vector2("from"),
+        Port.vector2("to"),
+        Port.slider("t", 0.5),
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("result")
     ],
-
     codeBlockType: "expression",
     settings: [],
     ...generateOnChangeType(["vector3", "vector2"], ["from", "to"], ["result"]),

@@ -1,5 +1,6 @@
 import { IconMathMax } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { clamp } from "../../../Utils/math/clamp01";
 
 export const DeltaAngleNode: NodeDefinition = {
@@ -20,11 +21,7 @@ export const DeltaAngleNode: NodeDefinition = {
         },
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("result"),
     ],
 
     codeBlockType: "expression",

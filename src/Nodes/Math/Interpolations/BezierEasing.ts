@@ -19,7 +19,6 @@ export const BezierEasingNode: NodeDefinition = {
     dataOutputs: [
         Port.number("result")
     ],
-
     settings: [
         {
             type: "curve-preview",
@@ -36,7 +35,6 @@ export const BezierEasingNode: NodeDefinition = {
             }
         }
     ],
-
     getData: (portId, node, context) => {
         const input = context.getInputValueNumber(node, "input");
         const cp1 = context.getInputValueVector2(node, "cp1");

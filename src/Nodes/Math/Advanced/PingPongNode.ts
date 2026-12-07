@@ -1,5 +1,6 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 
 export const PingPongNode: NodeDefinition = {
     id: "Math/Advanced/PingPong",
@@ -24,11 +25,7 @@ export const PingPongNode: NodeDefinition = {
         },
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("result"),
     ],
 
     codeBlockType: "expression",

@@ -1,6 +1,7 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { enforceCorrectVectorTypeForNode } from "../../../Utils/graph/execution/enforceCorrectVectorTypeForNode";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
@@ -30,11 +31,7 @@ export const ClampNode: NodeDefinition = {
         },
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("result"),
     ],
 
     settings: [],

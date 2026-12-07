@@ -10,50 +10,18 @@ export const IntegrateSmoothDampNode: NodeDefinition = {
     description: "Gradualy change a value in a smoothed way",
     featureLevel: 10,
     dataInputs: [
-        {
-            id: "position",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "velocity",
-            type: "number",
-            defaultValue: -1,
-        },
-        {
-            id: "target",
-            type: "number",
-            defaultValue: 1,
-        },
-        {
-            id: "smoothTime",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "maxSpeed",
-            type: "number",
-            defaultValue: 1,
-        },
+        Port.number("position", 0),
+        Port.number("velocity", -1),
+        Port.number("target", 1),
+        Port.number("smoothTime", 0),
+        Port.number("maxSpeed", 1),
         Port.number("deltaTime", 1 / 60)
     ],
     dataOutputs: [
-        {
-            id: "next-position",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "next-velocity",
-            type: "number",
-            defaultValue: 0,
-        },
-
+        Port.number("next-position"),
+        Port.number("next-velocity"),
     ],
-
-    settings: [
-
-    ],
+    settings: [],
     getData: (portId, node, context) => {
         const smoothTime = context.getInputValueNumber(node, "smoothTime");
         const maxSpeed = context.getInputValueNumber(node, "maxSpeed");

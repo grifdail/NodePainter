@@ -1,5 +1,6 @@
 import { IconMathXPlusY } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { createVector2, Vector2 } from "../../../Types/vectorDataType";
 import { vectorAddition, vectorComponentSquareRoot, vectorLimitMagnitude, vectorMax, vectorScale, vectorSubstraction } from "../../../Utils/math/vectorUtils";
 
@@ -10,24 +11,15 @@ export const DiskToSquareNode: NodeDefinition = {
     featureLevel: 90,
     tags: ["Math", "Vector"],
     dataInputs: [
-        {
-            id: "pos",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("pos"),
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.vector2("out"),
     ],
-
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {
-        const pos = context.getInputValueVector(node, "pos");
+        const pos = context.getInputValueVector2(node, "pos");
         const c = vectorLimitMagnitude(pos, 1)
         const u2 = c[0] * c[0];
         const v2 = c[1] * c[1];

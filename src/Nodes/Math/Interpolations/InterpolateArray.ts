@@ -3,7 +3,7 @@ import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { interpolateArray } from "../../../Types/PathData";
 import { PortType } from "../../../Types/PortType";
 import { PortTypeDefinitions, portTypesWithProperty } from "../../../Types/PortTypeDefinitions";
-import { createVector2 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 
 export const InterpolateArrayNode: NodeDefinition = {
@@ -14,26 +14,12 @@ export const InterpolateArrayNode: NodeDefinition = {
     featureLevel: 50,
     tags: ["Math", "Vector", "Array"],
     dataInputs: [
-        {
-            id: "values",
-            type: "array-vector2",
-            defaultValue: [],
-        },
-
-        {
-            id: "t",
-            type: "number",
-            defaultValue: 0.5,
-        },
+        Port.slider("t", 0.5),
+        Port["array-vector2"]("values"),
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("result"),
     ],
-
     codeBlockType: "expression",
     settings: [],
     ...generateOnChangeType(portTypesWithProperty("lerpOperator"), [], ["result"], ["values"]),

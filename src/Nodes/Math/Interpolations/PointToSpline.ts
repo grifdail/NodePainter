@@ -18,10 +18,7 @@ export const PointsToSplineNode: NodeDefinition = {
     dataOutputs: [
         Port["array-vector2"]("spline")
     ],
-
-    settings: [
-
-    ],
+    settings: [],
     getData: (portId, node, context) => {
         const points = context.getInputValue<Vector2[]>(node, "points", "array-vector2");
         const loop = context.getInputValueBoolean(node, "loop");

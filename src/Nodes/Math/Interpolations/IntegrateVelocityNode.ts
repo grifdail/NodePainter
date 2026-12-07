@@ -13,50 +13,18 @@ export const IntegrateVelocityNode: NodeDefinition = {
     description: "Simulate the application of a force and return the next position and velocity",
     featureLevel: 10,
     dataInputs: [
-        {
-            id: "position",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "velocity",
-            type: "number",
-            defaultValue: -1,
-        },
-        {
-            id: "acceleration",
-            type: "number",
-            defaultValue: 1,
-        },
-        {
-            id: "velocityScale",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "decelerationRate",
-            type: "number",
-            defaultValue: 1,
-        },
+        Port.number("position", 0),
+        Port.number("velocity", -1),
+        Port.number("acceleration", 1),
+        Port.number("velocityScale", 0),
+        Port.number("decelerationRate", 1),
         Port.number("deltaTime", 1)
     ],
     dataOutputs: [
-        {
-            id: "next-position",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "next-velocity",
-            type: "number",
-            defaultValue: 0,
-        },
-
+        Port.number("next-position"),
+        Port.number("next-velocity"),
     ],
-
-    settings: [
-
-    ],
+    settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "spatial"]), ["position", "acceleration", "velocity"], ["next-position", "next-velocity"]),
     getData: (portId, node, context) => {
         const decelerationRate = context.getInputValueNumber(node, "decelerationRate");

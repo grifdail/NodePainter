@@ -1,6 +1,6 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
-import { createVector2 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { clamp, clamp01 } from "../../../Utils/math/clamp01";
 const tau = Math.PI * 2;
 
@@ -12,30 +12,13 @@ export const LerpAngleNode: NodeDefinition = {
     featureLevel: 50,
     tags: ["Math", "Vector"],
     dataInputs: [
-        {
-            id: "from",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "to",
-            type: "number",
-            defaultValue: 1,
-        },
-        {
-            id: "t",
-            type: "number",
-            defaultValue: 0.5,
-        },
+        Port.number("from", 0),
+        Port.number("to", 1),
+        Port.slider("t", 0.5),
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.number("result")
     ],
-
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {

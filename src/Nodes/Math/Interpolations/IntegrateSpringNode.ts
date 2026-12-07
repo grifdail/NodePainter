@@ -23,22 +23,10 @@ export const IntegrateSpringNode: NodeDefinition = {
         Port.number("deltaTime", 1)
     ],
     dataOutputs: [
-        {
-            id: "next-position",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "next-velocity",
-            type: "number",
-            defaultValue: 0,
-        },
-
+        Port.number("next-position"),
+        Port.number("next-velocity")
     ],
-
-    settings: [
-
-    ],
+    settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "spatial"]), ["position", "target", "velocity"], ["next-position", "next-velocity"]),
     getData: (portId, node, context) => {
         const position = context.getInputValueVector(node, "position");

@@ -2,7 +2,7 @@ import { IconArrowUpRightCircle, IconMathXy } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { PortTypeDefinitions, portTypesWithProperty } from "../../../Types/PortTypeDefinitions";
-import { createVector2 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { convertTypeValue } from "../../../Utils/graph/execution/convertTypeValue";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 
@@ -14,23 +14,11 @@ export const DecomposeNode: NodeDefinition = {
     icon: DoubleIconGen(IconMathXy, IconArrowUpRightCircle),
     tags: ["Vector"],
     dataInputs: [
-        {
-            id: "vec",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("vec"),
     ],
     dataOutputs: [
-        {
-            id: "0",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "1",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("0"),
+        Port.number("1"),
     ],
 
     settings: [],

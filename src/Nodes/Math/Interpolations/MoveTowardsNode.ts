@@ -1,7 +1,7 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
-import { createVector2 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { enforceCorrectVectorTypeForNode } from "../../../Utils/graph/execution/enforceCorrectVectorTypeForNode";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
@@ -14,28 +14,13 @@ export const MoveTowardsNode: NodeDefinition = {
     featureLevel: 50,
     tags: ["Math", "Vector"],
     dataInputs: [
-        {
-            id: "current",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
-        {
-            id: "target",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
-        {
-            id: "speed",
-            type: "number",
-            defaultValue: 0.5,
-        },
+        Port.vector2("current"),
+        Port.vector2("target"),
+        Port.number("speed", 0.5),
+
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("result")
     ],
 
     codeBlockType: "expression",

@@ -1,6 +1,7 @@
 import { IconArrowUpRightCircle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { createVector2 } from "../../../Types/vectorDataType";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
@@ -20,11 +21,7 @@ export const SquareMagnitudeNode: NodeDefinition = {
         },
     ],
     dataOutputs: [
-        {
-            id: "length",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("length"),
     ],
 
     codeBlockType: "expression",

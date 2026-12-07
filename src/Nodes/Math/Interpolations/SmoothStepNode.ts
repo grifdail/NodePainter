@@ -1,5 +1,6 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 
 export const SmoothStepNode: NodeDefinition = {
@@ -8,30 +9,13 @@ export const SmoothStepNode: NodeDefinition = {
     icon: IconMathFunction,
     tags: ["Math"],
     dataInputs: [
-        {
-            id: "min",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "max",
-            type: "number",
-            defaultValue: 1,
-        },
-        {
-            id: "input",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("min", 0),
+        Port.number("max", 1),
+        Port.number("input", 0.5),
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("out"),
     ],
-
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {

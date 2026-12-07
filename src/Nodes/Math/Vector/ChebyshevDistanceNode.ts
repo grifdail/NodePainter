@@ -1,7 +1,7 @@
 import { IconMathXPlusY } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
-import { createVector2 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 
 export const ChebyshevDistance: NodeDefinition = {
@@ -11,23 +11,11 @@ export const ChebyshevDistance: NodeDefinition = {
     featureLevel: 90,
     tags: ["Math", "Vector"],
     dataInputs: [
-        {
-            id: "a",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
-        {
-            id: "b",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("a"),
+        Port.vector2("b"),
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("out"),
     ],
 
     codeBlockType: "expression",

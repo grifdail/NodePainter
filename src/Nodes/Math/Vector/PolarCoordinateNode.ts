@@ -1,6 +1,7 @@
 import { IconAngle, IconArrowUpRightCircle } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { createVector2 } from "../../../Types/vectorDataType";
 
 export const PolarCoordinateNode: NodeDefinition = {
@@ -13,18 +14,12 @@ export const PolarCoordinateNode: NodeDefinition = {
     settings: [],
     codeBlockType: "expression",
     dataInputs: [
-        {
-            id: "angle",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "length",
-            type: "number",
-            defaultValue: 1,
-        },
+        Port.number("angle"),
+        Port.number("length", 1),
     ],
-    dataOutputs: [{ id: "vec", type: "vector2", defaultValue: createVector2() }],
+    dataOutputs: [
+        Port.vector2("vec"),
+    ],
     getData: (portId, node, context) => {
         const angle = context.getInputValueNumber(node, "angle");
         const length = context.getInputValueNumber(node, "length");

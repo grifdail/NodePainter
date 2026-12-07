@@ -16,11 +16,7 @@ export const GreatCircleDistanceNode: NodeDefinition = {
 
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("result"),
     ],
 
     codeBlockType: "expression",

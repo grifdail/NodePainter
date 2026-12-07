@@ -1,6 +1,7 @@
 import { IconMathXPlusY } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { createVector2 } from "../../../Types/vectorDataType";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 
@@ -23,11 +24,7 @@ export const TaxicabDistanceNode: NodeDefinition = {
         },
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("out"),
     ],
 
     codeBlockType: "expression",

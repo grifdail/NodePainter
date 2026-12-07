@@ -1,6 +1,7 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { enforceCorrectVectorTypeForNode } from "../../../Utils/graph/execution/enforceCorrectVectorTypeForNode";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
@@ -13,45 +14,16 @@ export const RemapNode: NodeDefinition = {
     description: "Remap a number from one interval to the other",
     featureLevel: 99,
     dataInputs: [
-        {
-            id: "t",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "inmin",
-            type: "number",
-            defaultValue: -1,
-        },
-        {
-            id: "inmax",
-            type: "number",
-            defaultValue: 1,
-        },
-        {
-            id: "outmin",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "outmax",
-            type: "number",
-            defaultValue: 1,
-        },
-        {
-            id: "clamp",
-            type: "bool",
-            defaultValue: true,
-        },
+        Port.slider("t"),
+        Port.number("inmin", -1),
+        Port.number("inmax", 1),
+        Port.number("outmin", 0),
+        Port.number("outmax", 1),
+        Port.bool("clamp", true),
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number('result')
     ],
-
     codeBlockType: "expression",
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["outmin", "outmax"], ["result"]),

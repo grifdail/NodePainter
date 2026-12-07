@@ -36,8 +36,9 @@ export const MathExpressionNode: NodeDefinition = {
     icon: IconFileText,
     tags: ["Text"],
     dataInputs: [],
-    dataOutputs: [Port.number("output")],
-
+    dataOutputs: [
+        Port.number("output")
+    ],
     settings: [
         { type: "text-area", id: "expression", defaultValue: "$input * 2" },
         {

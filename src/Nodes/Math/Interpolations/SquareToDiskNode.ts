@@ -1,5 +1,6 @@
 import { IconMathXPlusY } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { createVector2 } from "../../../Types/vectorDataType";
 import { clamp } from "../../../Utils/math/clamp01";
 
@@ -10,18 +11,10 @@ export const SquareToDiskNode: NodeDefinition = {
     featureLevel: 90,
     tags: ["Math", "Vector"],
     dataInputs: [
-        {
-            id: "pos",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("pos")
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.vector2("out"),
     ],
 
     codeBlockType: "expression",

@@ -1,7 +1,7 @@
 import { IconArrowUpRightCircle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
-import { createVector2 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { enforceCorrectVectorTypeForNode } from "../../../Utils/graph/execution/enforceCorrectVectorTypeForNode";
 import { vectorLimitMagnitude } from "../../../Utils/math/vectorUtils";
@@ -14,23 +14,11 @@ export const LimitVectorNode: NodeDefinition = {
     featureLevel: 80,
     tags: ["Math", "Vector"],
     dataInputs: [
-        {
-            id: "vec",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
-        {
-            id: "magnitude",
-            type: "number",
-            defaultValue: 1,
-        },
+        Port.vector2("vec"),
+        Port.number("magnitude", 1),
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("out"),
     ],
 
     codeBlockType: "expression",

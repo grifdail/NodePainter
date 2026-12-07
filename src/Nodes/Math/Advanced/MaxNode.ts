@@ -1,5 +1,6 @@
 import { IconMathMax } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 
 export const MaxNode: NodeDefinition = {
     id: "Math/Advanced/Max",
@@ -19,11 +20,7 @@ export const MaxNode: NodeDefinition = {
         },
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("result"),
     ],
 
     codeBlockType: "expression",

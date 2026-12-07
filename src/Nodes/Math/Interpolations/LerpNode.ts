@@ -1,7 +1,7 @@
 import { IconMathFunction } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { PortTypeDefinitions, portTypesWithProperty } from "../../../Types/PortTypeDefinitions";
-import { createVector2 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 
@@ -13,31 +13,13 @@ export const LerpNode: NodeDefinition = {
     featureLevel: 50,
     tags: ["Math", "Vector"],
     dataInputs: [
-        {
-            id: "from",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
-        {
-            id: "to",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
-        {
-            id: "t",
-            type: "number",
-            defaultValue: 0.5,
-            alternateInput: "slider",
-        },
+        Port.vector2("from", 0),
+        Port.vector2("to", 1),
+        Port.slider("t", 0.5),
     ],
     dataOutputs: [
-        {
-            id: "result",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("result")
     ],
-
     codeBlockType: "expression",
     settings: [],
     ...generateOnChangeType(portTypesWithProperty("lerpOperator"), ["from", "to"], ["result"]),

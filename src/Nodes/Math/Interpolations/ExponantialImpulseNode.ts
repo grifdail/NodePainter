@@ -9,15 +9,13 @@ export const ExponantialImpulseNode: NodeDefinition = {
     description: "Round up a number to the smallest interger larger or equal to itself.",
     icon: IconMathFunction,
     tags: ["Math"],
-    dataInputs: [Port.number("input"), Port.number("scale", 8, "Scale the impulse. Higher means denser. 8 approximately map 1 to 1")],
-    dataOutputs: [
-        {
-            id: "out",
-            type: "number",
-            defaultValue: 0,
-        },
+    dataInputs: [
+        Port.number("input"),
+        Port.number("scale", 8, "Scale the impulse. Higher means denser. 8 approximately map 1 to 1")
     ],
-
+    dataOutputs: [
+        Port.number("out"),
+    ],
     codeBlockType: "expression",
     settings: [{
         type: "curve-preview",

@@ -20,7 +20,6 @@ export const StaggerNode: NodeDefinition = {
     dataOutputs: [
         Port.number("out")
     ],
-
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {

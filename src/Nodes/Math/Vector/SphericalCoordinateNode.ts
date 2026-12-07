@@ -1,7 +1,7 @@
 import { IconAngle, IconArrowUpRightCircle } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
-import { createVector3 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 
 export const SphericalCoordinateNode: NodeDefinition = {
     id: "Math/Vector/SphericalCoordinate",
@@ -29,7 +29,9 @@ export const SphericalCoordinateNode: NodeDefinition = {
             defaultValue: 1,
         },
     ],
-    dataOutputs: [{ id: "vec", type: "vector3", defaultValue: createVector3() }],
+    dataOutputs: [
+        Port.vector3("vec"),
+    ],
     getData: (portId, node, context) => {
         const polar = context.getInputValueNumber(node, "polar");
         const azimut = context.getInputValueNumber(node, "azimut");

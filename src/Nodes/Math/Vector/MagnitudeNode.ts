@@ -1,7 +1,7 @@
 import { IconArrowUpRightCircle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../../Types/PortTypeDefinitions";
-import { createVector2 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../../Utils/graph/definition/changeTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../../Utils/graph/execution/generateShaderCodeFromNodeData";
 import { vectorMagnitude } from "../../../Utils/math/vectorUtils";
@@ -13,20 +13,11 @@ export const MagnitudeNode: NodeDefinition = {
     icon: IconArrowUpRightCircle,
     tags: ["Vector"],
     dataInputs: [
-        {
-            id: "vec",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("vec"),
     ],
     dataOutputs: [
-        {
-            id: "length",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("length"),
     ],
-
     codeBlockType: "expression",
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "vector"], ["array"]), ["vec"], []),
