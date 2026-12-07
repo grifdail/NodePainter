@@ -2,6 +2,7 @@ import { IconList } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortType } from "../../Types/PortType";
 import { PortTypeDefinitions, portTypesWithProperty } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 export const SumNode: NodeDefinition = {
@@ -10,13 +11,11 @@ export const SumNode: NodeDefinition = {
     icon: IconList,
     tags: ["Array"],
     dataInputs: [
-        {
-            id: "array",
-            type: "array-number",
-            defaultValue: [],
-        },
+        Port["array-number"]("array"),
     ],
-    dataOutputs: [{ id: "out", defaultValue: 0, type: "number" }],
+    dataOutputs: [
+        Port.number("out")
+    ],
 
     settings: [],
     ...generateOnChangeType(portTypesWithProperty("additionOperator"), [], ["out"], ["array"]),

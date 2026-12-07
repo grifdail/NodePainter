@@ -9,15 +9,23 @@ export const ToggleSwitchNode: NodeDefinition = {
     icon: IconCircuitSwitchOpen,
     description: "Toggle between true and false when its inputs are true",
 
-    dataInputs: [Port.bool("on"), Port.bool("off"), Port.tick(), Port.reset(), Port.cacheId()],
-    dataOutputs: [Port.bool("out")],
+    dataInputs: [
+        Port.bool("on"),
+        Port.bool("off"),
+        Port.tick(),
+        Port.reset(),
+        Port.cacheId()
+    ],
+    dataOutputs: [
+        Port.bool("out")
+    ],
     tags: ["State"],
     settings: [],
     getData(portId, node, context) {
         return readFromCacheWithVersion<boolean>(context, node, (previous) => {
             const on = context.getInputValueBoolean(node, "on");
             const off = context.getInputValueBoolean(node, "off");
-             
+
 
             if (off || previous === undefined) {
                 return false;

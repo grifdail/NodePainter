@@ -1,6 +1,7 @@
 import { IconEqual } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { generateShaderCodeFromNodeData } from "../../Utils/graph/execution/generateShaderCodeFromNodeData";
 
@@ -11,18 +12,10 @@ export const PrintNode: NodeDefinition = {
     tags: ["Misc"],
     alias: "Log console",
     dataInputs: [
-        {
-            id: "value",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("value"),
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("output")
     ],
 
     settings: [

@@ -1,6 +1,7 @@
 import { IconEqual } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortTypeDefinitions } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { readFromCacheStatic } from "../../Utils/graph/execution/blackboardCache";
 
@@ -13,13 +14,8 @@ export const JSONArrayNode: NodeDefinition = {
     alias: "Constant Redirect",
     dataInputs: [],
     dataOutputs: [
-        {
-            id: "out",
-            type: "array-number",
-            defaultValue: 0,
-        },
+        Port["array-number"]("out"),
     ],
-
     settings: [
         {
             type: "text-area",

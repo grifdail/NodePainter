@@ -27,8 +27,12 @@ export const BlendingNode: NodeDefinition = {
     description: "Execute the next instruction with a blend mode applied",
     icon: IconColorFilter,
     tags: ["Misc"],
-    dataInputs: [Port.drawing2d("drawing")],
-    dataOutputs: [Port.drawing2d("out")],
+    dataInputs: [
+        Port.drawing2d("drawing")
+    ],
+    dataOutputs: [
+        Port.drawing2d("out")
+    ],
     settings: [{ id: "mode", type: "dropdown", defaultValue: "Blend", options: ["Blend", "Add", "Darkest", "Lightest", "Difference", "Exclusion", "Multiply", "Screen", "Replace", "Remove", "Overlay", "Hard_light", "Soft_light", "Dodge", "Burn"] }],
     getData(portId, data, context) {
         const mode = data.settings.mode as string;

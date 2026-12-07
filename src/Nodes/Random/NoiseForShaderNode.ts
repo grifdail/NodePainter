@@ -1,6 +1,7 @@
 import { IconGridDots, IconWaveSine } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 import { createVector2 } from "../../Types/vectorDataType";
 import { generateShaderCodeFromNodeData } from "../../Utils/graph/execution/generateShaderCodeFromNodeData";
 
@@ -12,12 +13,13 @@ export const NoiseForShaderNode: NodeDefinition = {
     alias: "Perlin",
     description: "return a semi random continous value between 0 and 1 for points in 2d. ",
     dataInputs: [
-        { id: "pos", type: "vector2", defaultValue: createVector2() },
-        { id: "scale", type: "vector2", defaultValue: createVector2(1, 1) },
-        { id: "time", type: "number", defaultValue: 0 },
+        Port.vector2("pos", createVector2()),
+        Port.vector2("scale", createVector2(1, 1)),
+        Port.number("time", 0),
     ],
-    dataOutputs: [{ id: "result", type: "number", defaultValue: 0 }],
-
+    dataOutputs: [
+        Port.number("result")
+    ],
     settings: [],
     shaderRequirement: `vec2 gradientNoise_dir(vec2 p)
 {

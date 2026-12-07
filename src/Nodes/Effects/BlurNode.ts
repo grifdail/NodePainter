@@ -2,6 +2,7 @@ import { IconPhoto } from "@tabler/icons-react";
 import p5 from "p5";
 import { ImageData } from "../../Types/ImageData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 import { ExecutionContext } from "../../Utils/graph/execution/createExecutionContext";
 
 const KEY_BLUR_SHADER_H = "BLUR_EFFECT_SHADER_H";
@@ -118,12 +119,13 @@ export const BlurNode: NodeDefinition = {
     icon: IconPhoto,
     description: "Blur an image",
     dataInputs: [
-        { id: "image", type: "image", defaultValue: null },
-        { id: "amount", type: "number", defaultValue: 1 },
+        Port.image(),
+        Port.number("amount", 1)
     ],
-    dataOutputs: [{ id: "output", type: "image", defaultValue: null }],
+    dataOutputs: [
+        Port.image("output"),
+    ],
     tags: ["Image"],
-
     settings: [],
     getData(portId, node, context) {
         const imageData = context.getInputValueImage(node, "image");

@@ -11,8 +11,15 @@ export const ChangeNode: NodeDefinition = {
     icon: IconStatusChange,
     description: "Output the difference between the input value from this frame and the previous call",
 
-    dataInputs: [Port.bool("in"), Port.tick(), Port.reset(), Port.cacheId()],
-    dataOutputs: [Port.bool("out")],
+    dataInputs: [
+        Port.bool("in"),
+        Port.tick(),
+        Port.reset(),
+        Port.cacheId()
+    ],
+    dataOutputs: [
+        Port.bool("out")
+    ],
     tags: ["State"],
     ...generateOnChangeType(portTypesWithProperty("subtractionOperator"), ["in"], ["out"]),
     settings: [],

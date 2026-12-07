@@ -14,18 +14,14 @@ export const ArrayNode: NodeDefinition = {
     description: "Compose an object from multiple object in an array",
 
     dataInputs: [
-        { id: "array", type: "array-drawing2d", defaultValue: null },
+        Port["array-drawing2d"]("array"),
         Port.Hidden.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "output",
-            type: "drawing2d",
-            defaultValue: null,
-        },
+        Port.drawing2d("output"),
     ],
-    tags: ["3D"],
+    tags: ["Misc"],
     settings: [],
     ...generateOnChangeType(["drawing2d", "object3d"], [], ["output"], ["array"]),
     getData(portId, node, context) {

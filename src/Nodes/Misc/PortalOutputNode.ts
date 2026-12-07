@@ -11,7 +11,9 @@ export const PortalOutputNode: NodeDefinition = {
     icon: IconPlane,
     tags: ["Misc"],
     dataInputs: [],
-    dataOutputs: [Port.number("value")],
+    dataOutputs: [
+        Port.number("value")
+    ],
     settings: [],
     getData: (portId, node, context) => {
         if (node.pairedNode) {

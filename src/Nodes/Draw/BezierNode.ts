@@ -1,8 +1,8 @@
 import { IconVectorBezier2 } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { Vector3, createColor, createVector2 } from "../../Types/vectorDataType";
-import { toP5Color } from "../../Utils/math/colorUtils";
+import { Vector3, createVector2 } from "../../Types/vectorDataType";
+import { Black, toP5Color } from "../../Utils/math/colorUtils";
 
 export const BezierNode: NodeDefinition = {
     id: "Draw/Bezier",
@@ -11,39 +11,16 @@ export const BezierNode: NodeDefinition = {
     icon: IconVectorBezier2,
     tags: ["Drawing"],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: createColor(0, 0, 0),
-        },
-        {
-            id: "lineWidth",
-            type: "number",
-            defaultValue: 10,
-        },
-        {
-            id: "start",
-            type: "vector2",
-            defaultValue: createVector2(100, 200),
-        },
-        {
-            id: "cp1",
-            type: "vector2",
-            defaultValue: createVector2(200, 100),
-        },
-        {
-            id: "cp2",
-            type: "vector2",
-            defaultValue: createVector2(200, 300),
-        },
-        {
-            id: "end",
-            type: "vector2",
-            defaultValue: createVector2(300, 200),
-        },
+        Port.color("color", Black()),
+        Port.number("lineWidth", 10),
+        Port.vector2("start", createVector2(100, 200)),
+        Port.vector2("cp1", createVector2(200, 100)),
+        Port.vector2("cp2", createVector2(200, 300)),
+        Port.vector2("end", createVector2(300, 200)),
     ],
-    dataOutputs: [Port.drawing2d("out")],
-
+    dataOutputs: [
+        Port.drawing2d("out")
+    ],
     settings: [],
     getData(portId, node, context) {
         const color = context.getInputValueColor(node, "color");

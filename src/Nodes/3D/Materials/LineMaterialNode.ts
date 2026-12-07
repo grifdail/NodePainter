@@ -29,11 +29,7 @@ export const LineMaterialNode: NodeDefinition = {
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "material",
-            defaultValue: null
-        }
+        Port.material("out")
     ],
     settings: [
         createMaterialSetting()

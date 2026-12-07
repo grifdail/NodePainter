@@ -2,8 +2,8 @@ import { IconBadge3d } from "@tabler/icons-react";
 import { Object3D } from "three";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createVector3 } from "../../Types/vectorDataType";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
+import { Vector3One } from "../../Utils/math/vectorUtils";
 
 export const Transform3D: NodeDefinition = {
     id: "3D/Transform",
@@ -13,30 +13,14 @@ export const Transform3D: NodeDefinition = {
     tags: ["3D"],
     dataInputs: [
         Port.object3d("object"),
-        {
-            id: "position",
-            type: "vector3",
-            defaultValue: createVector3(0, 0, 0),
-        },
-        {
-            id: "dimension",
-            type: "vector3",
-            defaultValue: createVector3(1, 1, 1),
-        },
-        {
-            id: "rotation",
-            type: "quaternion",
-            defaultValue: [0, 0, 0, 1],
-        },
+        Port.vector3("position"),
+        Port.vector3("dimension", Vector3One()),
+        Port.quaternion("rotation"),
         Port.Hidden.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "object",
-            type: "object3d",
-            defaultValue: null,
-        },
+        Port.object3d("object"),
     ],
 
     settings: [],

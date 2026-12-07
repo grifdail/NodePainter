@@ -15,9 +15,12 @@ export const RecordPoints: NodeDefinition = {
     description: "Replay a handdrawn bezier path",
     icon: IconRoute,
     tags: ["Input"],
-    dataInputs: [Port.vector2("scale", [400, 400])],
-    dataOutputs: [Port["array-vector2"]("pos")],
-
+    dataInputs: [
+        Port.vector2("scale", [400, 400])
+    ],
+    dataOutputs: [
+        Port["array-vector2"]("pos")
+    ],
     settings: [
         {
             type: "dropdown",

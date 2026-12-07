@@ -23,7 +23,9 @@ export const GenerateLinearGradientImage: NodeDefinition = {
         Port.Hidden.cacheId(),
         Port.Hidden.version()
     ],
-    dataOutputs: [{ id: "output", type: "image", defaultValue: null }],
+    dataOutputs: [
+        Port.image("output")
+    ],
     tags: ["Image", "Color"],
     settings: [
         SettingGenerator.resolution("resolution", { mode: "static", width: 256, height: 256 })

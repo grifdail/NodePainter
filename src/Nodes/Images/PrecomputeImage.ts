@@ -10,16 +10,14 @@ export const PrecomputeImage: NodeDefinition = {
     label: "Render image",
     icon: IconPhoto,
     description: "Render the 'image' port first to an image you can use in the 'execute' port.",
-
-    dataInputs: [Port.drawing2d("drawing"), Port.cacheId()],
-    dataOutputs: [
-        {
-            id: "image",
-            type: "image",
-            defaultValue: null,
-        },
-    ],
     tags: ["Image"],
+    dataInputs: [
+        Port.drawing2d("drawing"),
+        Port.cacheId()
+    ],
+    dataOutputs: [
+        Port.image(),
+    ],
     settings: [
         SettingGenerator.resolution("resolution", { mode: "original" })
     ],

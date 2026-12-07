@@ -40,14 +40,12 @@ export const SortByNode: NodeDefinition = {
     icon: DoubleIconGen(IconList, IconReorder),
     tags: ["Array"],
     dataInputs: [
-        {
-            id: "array",
-            type: "array-number",
-            defaultValue: [],
-        },
+        Port["array-number"]("array"),
         Port.number('evaluate')
     ],
-    dataOutputs: [Port["array-number"]("sorted")],
+    dataOutputs: [
+        Port["array-number"]("sorted")
+    ],
 
     settings: [
         {

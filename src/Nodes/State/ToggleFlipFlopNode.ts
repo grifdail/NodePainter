@@ -9,8 +9,15 @@ export const ToggleFlipFlopNode: NodeDefinition = {
     icon: IconCircuitSwitchOpen,
     description: "Toggle between true and false everytime it's input is true",
 
-    dataInputs: [Port.bool("flip"), Port.tick(), Port.reset(), Port.cacheId()],
-    dataOutputs: [Port.bool("out")],
+    dataInputs: [
+        Port.bool("flip"),
+        Port.tick(),
+        Port.reset(),
+        Port.cacheId()
+    ],
+    dataOutputs: [
+        Port.bool("out")
+    ],
     tags: ["State"],
     settings: [],
     getData(portId, node, context) {

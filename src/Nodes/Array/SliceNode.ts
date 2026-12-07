@@ -1,6 +1,7 @@
 import { IconList } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { Constraints } from "../../Utils/ui/applyConstraints";
 
@@ -10,26 +11,13 @@ export const SliceNode: NodeDefinition = {
     icon: IconList,
     tags: ["Array"],
     dataInputs: [
-        {
-            id: "array",
-            type: "array-number",
-            defaultValue: [],
-        },
-        {
-            id: "start",
-            type: "number",
-            defaultValue: 0,
-            constrains: [Constraints.Positive(), Constraints.Integer()],
-        },
-        {
-            id: "count",
-            type: "number",
-            defaultValue: 2,
-            constrains: [Constraints.Positive(), Constraints.Integer()],
-        },
+        Port["array-number"]("array"),
+        Port.number("start", 0, [Constraints.Positive(), Constraints.Integer()]),
+        Port.number("count", 2, [Constraints.Positive(), Constraints.Integer()])
     ],
-    dataOutputs: [{ id: "out", defaultValue: [0], type: "array-number" }],
-
+    dataOutputs: [
+        Port["array-number"]("out")
+    ],
     codeBlockType: "expression",
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), [], [], ["array"], ["out"]),

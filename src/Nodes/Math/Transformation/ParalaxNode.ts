@@ -15,7 +15,7 @@ export const ParallaxNode: NodeDefinition = {
         Port.vector2("camera", createVector2(), "The position of the observer relative to layer 0"),
     ],
     dataOutputs: [
-        { id: "out", type: "vector2", defaultValue: createVector2() },
+        Port.vector2("out"),
     ],
 
     settings: [],

@@ -4,7 +4,7 @@ import { MeshBasicMaterial } from "three";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
-import { toThreeColor } from "../../../Utils/math/colorUtils";
+import { toThreeColor, White } from "../../../Utils/math/colorUtils";
 import { createMaterialSetting, toThreeSetting, updateTreeMaterial } from "./createMaterialSetting";
 
 
@@ -19,25 +19,12 @@ export const FlatMaterialNode: NodeDefinition = {
         "Material"
     ],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: [
-                1,
-                1,
-                1,
-                1
-            ]
-        },
+        Port.color("color", White()),
         Port.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "material",
-            defaultValue: null
-        }
+        Port.material("out")
     ],
     settings: [
         createMaterialSetting()

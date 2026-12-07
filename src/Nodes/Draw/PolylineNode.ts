@@ -1,7 +1,6 @@
 import { IconLine } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createColor, createVector2 } from "../../Types/vectorDataType";
 import { toP5Color } from "../../Utils/math/colorUtils";
 
 export const PolylineNode: NodeDefinition = {
@@ -11,16 +10,8 @@ export const PolylineNode: NodeDefinition = {
     icon: IconLine,
     tags: ["Drawing"],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: createColor(0, 0, 0),
-        },
-        {
-            id: "points",
-            type: "array-vector2",
-            defaultValue: [createVector2(25, 0), createVector2(0, 0), createVector2(0, 25)],
-        },
+        Port.color(),
+        Port["array-vector2"]("points"),
         Port.number("lineWidth", 1),
     ],
     dataOutputs: [Port.drawing2d("out")],

@@ -33,7 +33,9 @@ export const GamepadAxisNode: NodeDefinition = {
         Port.number("gamepad", 0, "If set to something other than one, will only listen to a specific gamepad"),
         Port.number("deadzone", 0.1)
     ],
-    dataOutputs: [Port.vector2("out")],
+    dataOutputs: [
+        Port.vector2("out")
+    ],
     settings: [
         {
             id: "key",

@@ -3,7 +3,7 @@ import { MeshStandardMaterial } from "three";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
-import { toThreeColor } from "../../../Utils/math/colorUtils";
+import { toThreeColor, White } from "../../../Utils/math/colorUtils";
 import { createMaterialSetting, toThreeSetting, updateTreeMaterial } from "./createMaterialSetting";
 
 
@@ -18,55 +18,14 @@ export const StandardMaterialNode: NodeDefinition = {
         "Material"
     ],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: [
-                1,
-                1,
-                1,
-                1
-            ]
-        },
-        {
-            id: "roughness",
-            type: "number",
-            defaultValue: 0.5
-        },
-        {
-            id: "metalness",
-            type: "number",
-            defaultValue: 0.5
-        },
+        Port.color("color", White()),
+        Port.number("roughness", 0.5),
+        Port.number("metalness", 0.5),
         Port.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "material",
-            defaultValue: {
-                type: "FlatMaterialType",
-                props: [
-                    [
-                        0,
-                        0.5,
-                        1,
-                        1
-                    ],
-                    {
-                        blendingMode: "NormalBlending",
-                        transparent: false,
-                        side: "FrontSide",
-                        alphaTest: 0,
-                        flatShading: false,
-                        wireframe: false
-                    }
-                ],
-                key: "material",
-                children: {}
-            }
-        }
+        Port.material("out")
     ],
     settings: [
         createMaterialSetting()

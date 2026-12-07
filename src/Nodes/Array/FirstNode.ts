@@ -11,8 +11,12 @@ export const FirstNode: NodeDefinition = {
     description: "Return the first element of an array",
     icon: DoubleIconGen(IconList, IconBrackets),
     tags: ["Array"],
-    dataInputs: [Port["array-number"]("array")],
-    dataOutputs: [Port["number"]("first")],
+    dataInputs: [
+        Port["array-number"]("array")
+    ],
+    dataOutputs: [
+        Port["number"]("first")
+    ],
     settings: [],
     codeBlockType: "expression",
     ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), [], ["first"], ["array"], []),

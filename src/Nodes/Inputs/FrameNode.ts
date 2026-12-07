@@ -1,5 +1,6 @@
 import { IconMovie } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 
 export const FrameNode: NodeDefinition = {
     id: "Input/Frame",
@@ -7,7 +8,9 @@ export const FrameNode: NodeDefinition = {
     icon: IconMovie,
     tags: ["Input"],
     dataInputs: [],
-    dataOutputs: [{ id: "frame", type: "number", defaultValue: 0 }],
+    dataOutputs: [
+        Port.number("frame")
+    ],
 
     settings: [],
     getData: (portId, node, context) => {

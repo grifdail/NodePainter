@@ -16,8 +16,9 @@ export const GaussianNode: NodeDefinition = {
         Port.cacheId(),
         Port.Hidden.version()
     ],
-    dataOutputs: [{ id: "value", type: "number", defaultValue: 0 }],
-
+    dataOutputs: [
+        Port.number("value")
+    ],
     settings: [],
     getData: (portId, node, context) => {
         const mean = context.getInputValueNumber(node, "mean");

@@ -14,16 +14,14 @@ export const ShuffleNode: NodeDefinition = {
     alias: "",
     tags: ["Array", "Random"],
     dataInputs: [
-        {
-            id: "array",
-            type: "array-color",
-            defaultValue: [],
-        },
+        Port["array-color"]("array"),
         Port.bool("cycle", false, "If this is on, all item are guaranted to move"),
         Port.cacheId(),
         Port.Hidden.version()
     ],
-    dataOutputs: [Port["array-color"]("out")],
+    dataOutputs: [
+        Port["array-color"]("out")
+    ],
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["array"]), ["array"], ["out"]),
     getData: (portId, node, context) => {

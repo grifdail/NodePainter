@@ -25,13 +25,8 @@ export const BillBoardNode: NodeDefinition = {
         Port.dropdown("type", BillboardType)
     ],
     dataOutputs: [
-        {
-            id: "rotation",
-            type: "quaternion",
-            defaultValue: [0, 0, 0, 1],
-        },
+        Port.quaternion("rotation"),
     ],
-
     settings: [],
     getData(portId, node, context) {
         const position = context.getInputValueVector3(node, "position");

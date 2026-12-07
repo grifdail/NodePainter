@@ -1,8 +1,7 @@
 import { IconCircle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createColor, createVector2 } from "../../Types/vectorDataType";
-import { toP5Color } from "../../Utils/math/colorUtils";
+import { Black, toP5Color } from "../../Utils/math/colorUtils";
 
 export const ArcNode: NodeDefinition = {
     id: "Draw/Arc",
@@ -11,41 +10,18 @@ export const ArcNode: NodeDefinition = {
     icon: IconCircle,
     tags: ["Drawing"],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: createColor(0, 0, 0),
-        },
-        {
-            id: "center",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
-        {
-            id: "innerRadius",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "outerRadius",
-            type: "number",
-            defaultValue: 50,
-        },
-        {
-            id: "startAngle",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "angle",
-            type: "number",
-            defaultValue: 1,
-        },
+        Port.color("color", Black()),
+        Port.vector2("center"),
+        Port.number("innerRadius"),
+        Port.number("outerRadius", 50),
+        Port.number("startAngle", 0),
+        Port.number("angle", 1),
         Port.Hidden.bool("fill", true),
         Port.Hidden.number("lineWidth", 0),
     ],
-    dataOutputs: [Port.drawing2d("out")],
-
+    dataOutputs: [
+        Port.drawing2d("out")
+    ],
     settings: [],
     getData(portId, node, context) {
         const color = context.getInputValueColor(node, "color");

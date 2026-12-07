@@ -8,8 +8,12 @@ export const Grayscale: NodeDefinition = {
     description: "Get the average value of a color",
     icon: IconColorFilter,
     tags: ["Color"],
-    dataInputs: [Port.color("color")],
-    dataOutputs: [Port.number("value")],
+    dataInputs: [
+        Port.color("color")
+    ],
+    dataOutputs: [
+        Port.number("value")
+    ],
     settings: [],
     getData: (portId, node, context) => {
         const color = context.getInputValueColor(node, "color");

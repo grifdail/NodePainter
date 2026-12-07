@@ -20,12 +20,14 @@ export const LinearControllerNode: NodeDefinition = {
         Port.tick(),
         Port.reset(),
         Port.cacheId()],
-    dataOutputs: [Port.vector3("position")],
+    dataOutputs: [
+        Port.vector3("position")
+    ],
     tags: ["State"],
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["vector", "common"], ["array"]), ["startPosition", "target"], ["position"]),
     getData(portId, node, context) {
-         
+
         return enforceCorrectVectorTypeForNode(node, readFromCacheWithVersion<{ position: any }>(context, node, (previous) => {
             if (!previous) {
                 previous = {

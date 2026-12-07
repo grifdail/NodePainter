@@ -1,5 +1,6 @@
 import { IconArrowsHorizontal } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 import { createVector2 } from "../../Types/vectorDataType";
 
 export const DimensionNode: NodeDefinition = {
@@ -8,8 +9,9 @@ export const DimensionNode: NodeDefinition = {
     icon: IconArrowsHorizontal,
     tags: ["Input"],
     dataInputs: [],
-    dataOutputs: [{ id: "dim", type: "vector2", defaultValue: createVector2(0, 0) }],
-
+    dataOutputs: [
+        Port.vector2("dim")
+    ],
     settings: [],
     getData: (portId, node, context) => {
         return createVector2(context.p5.width, context.p5.height);

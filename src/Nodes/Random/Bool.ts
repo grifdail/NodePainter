@@ -10,15 +10,11 @@ export const BoolNode: NodeDefinition = {
     icon: IconArrowsShuffle,
     tags: ["Random"],
     dataInputs: [
-        {
-            id: "probability",
-            type: "number",
-            defaultValue: 0.5,
-        },
+        Port.slider("probability"),
         Port.cacheId(),
         Port.Hidden.version()
     ],
-    dataOutputs: [{ id: "value", type: "bool", defaultValue: 0 }],
+    dataOutputs: [Port.bool("value")],
 
     settings: [],
     getData: (portId, node, context) => {

@@ -2,7 +2,6 @@ import { IconColorFilter, IconRectangle } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createDefaultGradient, createVector2 } from "../../Types/vectorDataType";
 import { toHex } from "../../Utils/math/colorUtils";
 
 export const GradientRectNode: NodeDefinition = {
@@ -12,33 +11,15 @@ export const GradientRectNode: NodeDefinition = {
     icon: DoubleIconGen(IconRectangle, IconColorFilter),
     tags: ["Drawing"],
     dataInputs: [
-        {
-            id: "gradient",
-            type: "gradient",
-            defaultValue: createDefaultGradient(),
-        },
-        {
-            id: "direction",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "corner",
-            type: "vector2",
-            defaultValue: createVector2(10, 10),
-        },
-        {
-            id: "width",
-            type: "number",
-            defaultValue: 10,
-        },
-        {
-            id: "height",
-            type: "number",
-            defaultValue: 10,
-        },
+        Port.gradient(),
+        Port.number("direction"),
+        Port.vector2("corner", [10, 1]),
+        Port.number("width", 100),
+        Port.number("height", 100)
     ],
-    dataOutputs: [Port.drawing2d("out")],
+    dataOutputs: [
+        Port.drawing2d("out")
+    ],
 
     settings: [],
     getData(portId, node, context) {

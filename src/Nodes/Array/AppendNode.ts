@@ -12,8 +12,13 @@ export const AppendNode: NodeDefinition = {
     description: "Return a copy of the array with the new elements added at the end",
     icon: DoubleIconGen(IconList, IconBrackets),
     tags: ["Array"],
-    dataInputs: [Port["array-number"]("array"), Port.number("value")],
-    dataOutputs: [Port["array-number"]("out")],
+    dataInputs: [
+        Port["array-number"]("array"),
+        Port.number("value")
+    ],
+    dataOutputs: [
+        Port["array-number"]("out")
+    ],
     codeBlockType: "expression",
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), ["value"], [], ["array"], ["out"]),

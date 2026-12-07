@@ -47,7 +47,9 @@ export const MixNode: NodeDefinition = {
         Port.color("b", Black()),
         Port.number("t", 0.5),
     ],
-    dataOutputs: [{ id: "out", type: "color", defaultValue: 1 }],
+    dataOutputs: [
+        Port.color("out")
+    ],
 
     codeBlockType: "expression",
     settings: [{ id: "blend", type: "dropdown", options: Object.keys(BLEND_MODES), defaultValue: "rgb" }],

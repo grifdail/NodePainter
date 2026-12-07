@@ -40,8 +40,8 @@ export const LoopNode: NodeDefinition = {
     description: "Compose an object from multiple object on a loop",
     featureLevel: 101,
     dataInputs: [
-        { id: "count", type: "number", defaultValue: 10 },
-        { id: "value", type: "drawing2d", defaultValue: null },
+        Port.number("count", 10),
+        Port.drawing2d("value", null),
         Port.Hidden.cacheId(),
         Port.Hidden.version(),
     ],

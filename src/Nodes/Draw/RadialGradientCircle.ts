@@ -2,7 +2,6 @@ import { IconColorFilter, IconRectangle } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createDefaultGradient, createVector2 } from "../../Types/vectorDataType";
 import { toHex } from "../../Utils/math/colorUtils";
 
 export const RadialGradientCircleNode: NodeDefinition = {
@@ -11,29 +10,14 @@ export const RadialGradientCircleNode: NodeDefinition = {
     icon: DoubleIconGen(IconRectangle, IconColorFilter),
     tags: ["Drawing"],
     dataInputs: [
-        {
-            id: "gradient",
-            type: "gradient",
-            defaultValue: createDefaultGradient(),
-        },
-        {
-            id: "radius",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "start-ratio",
-            type: "number",
-            defaultValue: 0,
-            hidden: true,
-        },
-        {
-            id: "center",
-            type: "vector2",
-            defaultValue: createVector2(10, 10),
-        }
+        Port.gradient(),
+        Port.number("radius", 100),
+        Port.Hidden.number("start-ratio", 0),
+        Port.vector2("center", [10, 10])
     ],
-    dataOutputs: [Port.drawing2d("out")],
+    dataOutputs: [
+        Port.drawing2d("out")
+    ],
 
     settings: [],
     getData(portId, node, context) {

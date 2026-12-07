@@ -20,11 +20,7 @@ export const EdgeGeometryNode: NodeDefinition = {
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "output",
-            type: "mesh",
-            defaultValue: null
-        }
+        Port.mesh("output")
     ],
     settings: [],
     getData(portId, node, context) {

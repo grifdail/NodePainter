@@ -12,15 +12,22 @@ export const PreviousNode: NodeDefinition = {
     icon: DoubleIconGen(IconStatusChange, IconArrowNarrowLeft),
     description: "Output the value of the input at the previous call",
 
-    dataInputs: [Port.bool("in"), Port.tick(), Port.reset(), Port.cacheId()],
-    dataOutputs: [Port.bool("out")],
+    dataInputs: [
+        Port.bool("in"),
+        Port.tick(),
+        Port.reset(),
+        Port.cacheId()
+    ],
+    dataOutputs: [
+        Port.bool("out")
+    ],
     tags: ["State"],
     ...generateOnChangeType(portTypesWithTags(["common"]), ["in"], ["out"]),
     settings: [],
     getData(portId, node, context) {
         return readFromCacheWithVersion<[any, any]>(context, node, (previous) => {
             const current = context.getInputValue(node, "in", node.selectedType);
-             
+
             if (previous === undefined) {
                 previous = [current, current]
             }

@@ -1,5 +1,6 @@
 import { IconMathEqualGreater } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 import { Comparator, ComparatorOps } from "../../Utils/math/logicUtils";
 
 export const CompareNode: NodeDefinition = {
@@ -9,18 +10,12 @@ export const CompareNode: NodeDefinition = {
     tags: ["Logic", "Math"],
     alias: "Equals Lower Greater Different",
     dataInputs: [
-        {
-            id: "a",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "b",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("a"),
+        Port.number("b")
     ],
-    dataOutputs: [{ id: "result", type: "bool", defaultValue: false }],
+    dataOutputs: [
+        Port.bool("result")
+    ],
 
     settings: [
         {

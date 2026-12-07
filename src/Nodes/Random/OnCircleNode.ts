@@ -14,7 +14,9 @@ export const OnCircleNode: NodeDefinition = {
         Port.cacheId(),
         Port.Hidden.version()
     ],
-    dataOutputs: [Port.vector2("value")],
+    dataOutputs: [
+        Port.vector2("value")
+    ],
     settings: [],
     getData: (portId, node, context) => {
         const value = readFromCacheWithVersion<[number, number]>(context, node, () => [context.RNG.next(), context.RNG.next()]);

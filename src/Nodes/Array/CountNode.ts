@@ -2,6 +2,7 @@ import { IconList, IconQuestionMark } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 export const CountNode: NodeDefinition = {
@@ -11,14 +12,12 @@ export const CountNode: NodeDefinition = {
     alias: "Length Size Count",
     tags: ["Array"],
     dataInputs: [
-        {
-            id: "array",
-            type: "array-color",
-            defaultValue: [],
-        },
+        Port["array-number"]("array")
     ],
     codeBlockType: "expression",
-    dataOutputs: [{ id: "out", defaultValue: 0, type: "number" }],
+    dataOutputs: [
+        Port.number("out", 0),
+    ],
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["array"]), ["array"], []),
     getData: (portId, node, context) => {

@@ -8,8 +8,15 @@ export const ToHSLNode: NodeDefinition = {
     description: "Convert a color to HSL",
     icon: IconColorFilter,
     tags: ["Color"],
-    dataInputs: [Port.color("color")],
-    dataOutputs: [Port.number("hue"), Port.number("saturation"), Port.number("lightness"), Port.number("alpha")],
+    dataInputs: [
+        Port.color("color")
+    ],
+    dataOutputs: [
+        Port.number("hue"),
+        Port.number("saturation"),
+        Port.number("lightness"),
+        Port.number("alpha")
+    ],
     settings: [],
     getData: (portId, node, context) => {
         const color = context.getInputValueColor(node, "color");

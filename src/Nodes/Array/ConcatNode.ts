@@ -11,9 +11,13 @@ export const ConcatNode: NodeDefinition = {
     alias: "Merge combine mix",
     icon: DoubleIconGen(IconList, IconBrackets),
     tags: ["Array"],
-    dataInputs: [Port["array-number"]("start"), Port["array-number"]("end")],
-    dataOutputs: [Port["array-number"]("out")],
-
+    dataInputs: [
+        Port["array-number"]("start"),
+        Port["array-number"]("end")
+    ],
+    dataOutputs: [
+        Port["array-number"]("out")
+    ],
     settings: [],
     ...generateOnChangeType(portTypesWithTags(["common", "array"]), ["start", "end"], ["out"]),
     getData: (portId, node, context) => {

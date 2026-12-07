@@ -33,11 +33,14 @@ export const OrbitCameraControllerNode: NodeDefinition = {
         Port.tick(),
         Port.reset(),
         Port.cacheId()],
-    dataOutputs: [Port.vector3("position"), Port.quaternion("rotation")],
+    dataOutputs: [
+        Port.vector3("position"),
+        Port.quaternion("rotation")
+    ],
     tags: ["State"],
     settings: [],
     getData(portId, node, context) {
-         
+
         const result = readFromCacheWithVersion<OrbitState>(context, node, (previous) => {
             const target = context.getInputValueVector3(node, "target");
             const cameraInput = context.getInputValueVector2(node, "cameraInput");

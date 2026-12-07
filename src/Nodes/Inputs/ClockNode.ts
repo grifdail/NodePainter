@@ -1,5 +1,6 @@
 import { IconClock } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 
 export const ClockNode: NodeDefinition = {
     id: "Input/Clock",
@@ -8,10 +9,10 @@ export const ClockNode: NodeDefinition = {
     tags: ["Input"],
     dataInputs: [],
     dataOutputs: [
-        { id: "hour24", type: "number", defaultValue: 0 },
-        { id: "hour12", type: "number", defaultValue: 0 },
-        { id: "minute", type: "number", defaultValue: 0 },
-        { id: "seconds", type: "number", defaultValue: 0 },
+        Port.number("hour24"),
+        Port.number("hour12"),
+        Port.number("minute"),
+        Port.number("seconds"),
     ],
 
     settings: [],

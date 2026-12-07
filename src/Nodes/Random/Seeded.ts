@@ -2,7 +2,8 @@ import { IconMathXPlusY } from "@tabler/icons-react";
 import { fraction } from "mathjs";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
-import { createVector2, Vector4 } from "../../Types/vectorDataType";
+import { Port } from "../../Types/PortTypeGenerator";
+import { Vector4 } from "../../Types/vectorDataType";
 import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { convertTypeValue } from "../../Utils/graph/execution/convertTypeValue";
 import { generateShaderCodeFromNodeData } from "../../Utils/graph/execution/generateShaderCodeFromNodeData";
@@ -17,18 +18,10 @@ export const SeededNode: NodeDefinition = {
     icon: IconMathXPlusY,
     tags: ["Math", "Vector", "Random"],
     dataInputs: [
-        {
-            id: "seed",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
+        Port.vector2("seed")
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("out"),
     ],
 
     settings: [],

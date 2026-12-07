@@ -9,7 +9,9 @@ export const MouseButtonNode: NodeDefinition = {
     icon: IconMouse,
     tags: ["Input"],
     dataInputs: [],
-    dataOutputs: [Port.bool("out")],
+    dataOutputs: [
+        Port.bool("out")
+    ],
     settings: [
         {
             id: "button",

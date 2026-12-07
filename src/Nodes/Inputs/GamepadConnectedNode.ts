@@ -13,7 +13,9 @@ export const GamepadConnectedNode: NodeDefinition = {
     dataInputs: [
         Port.number("gamepad", 0, "If set to something other than one, will only listen to a specific gamepad"),
     ],
-    dataOutputs: [Port.bool("connected")],
+    dataOutputs: [
+        Port.bool("connected")
+    ],
     settings: [
     ],
     getData: (portId, node, context) => {

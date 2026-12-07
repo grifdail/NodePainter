@@ -7,11 +7,10 @@ import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 import { PostProcessLayer } from "../../Types/PostProcessLayer";
 import { PostProcessNodeDefinition } from "../../Types/PostProcessNodeDefinition";
-import { createColor } from "../../Types/vectorDataType";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 import { computeResolution } from "../../Utils/graph/execution/computeResolution";
 import { ExecutionContext } from "../../Utils/graph/execution/createExecutionContext";
-import { toThreeColorWithAlpha } from "../../Utils/math/colorUtils";
+import { toThreeColorWithAlpha, White } from "../../Utils/math/colorUtils";
 import { toQuaternion } from "../../Utils/math/quaternionUtils";
 
 export const DEFAULT_CAMERA_TRANSFORM = {
@@ -38,31 +37,18 @@ export const Render3D: NodeDefinition = {
     label: "Render in 3D",
     icon: IconBadge3d,
     description: "Render  a 3d scene to an image.",
-
+    tags: ["3D"],
     dataInputs: [
+        Port.object3d("scene"),
+        Port.color("clearColor", White()),
         Port.object3d("camera"),
-        {
-            id: "clearColor",
-            type: "color",
-            defaultValue: createColor(1, 1, 1, 1),
-        },
-        {
-            id: "scene",
-            type: "object3d",
-            defaultValue: null,
-        },
         Port["array-struct"]("effects", []),
         Port.Hidden.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "image",
-            type: "image",
-            defaultValue: null,
-        },
+        Port.image(),
     ],
-    tags: ["3D"],
     settings: [
         SettingGenerator.resolution("resolution", { mode: "original" })
     ],

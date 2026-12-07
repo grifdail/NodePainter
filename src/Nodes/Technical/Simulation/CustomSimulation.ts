@@ -14,11 +14,15 @@ export const CustomSimulation: NodeDefinition = {
     tags: [],
     hideInLibrary: true,
     preventSnippet: true,
-    dataInputs: [Port.tick(), Port.cacheId(), Port.reset()],
+    dataInputs: [
+        Port.tick(),
+        Port.cacheId(),
+        Port.reset()
+    ],
     dataOutputs: [],
     settings: [{ id: "cache", label: "cache per frame", type: "bool", defaultValue: true }],
     getData: (portId, node, context) => {
-         
+
         const result = readFromCacheWithVersion<Record<string, any>>(context, node, (previous) => {
             const newItem = execute(node, context, previous)
 

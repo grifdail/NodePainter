@@ -6,6 +6,7 @@ import { NodeData } from "../../Types/NodeData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortType } from "../../Types/PortType";
 import { PortTypeDefinitions, portTypesWith } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { convertTypeValue } from "../../Utils/graph/execution/convertTypeValue";
 import { createPortConnection } from "../../Utils/graph/modification/createPortConnection";
 
@@ -16,7 +17,9 @@ export const HashNode: NodeDefinition = {
     icon: IconHash,
     tags: ["Misc"],
     dataInputs: [],
-    dataOutputs: [{ id: "hash", type: "number", defaultValue: 0 }],
+    dataOutputs: [
+        Port.number("hash")
+    ],
     settings: [
         {
             type: "button",

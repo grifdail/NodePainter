@@ -15,8 +15,9 @@ export const OKLCHNode: NodeDefinition = {
         Port.slider("hue", 0, 0, 360),
         Port.slider("alpha", 1),
     ],
-    dataOutputs: [{ id: "color", type: "color", defaultValue: 1 }],
-
+    dataOutputs: [
+        Port.color()
+    ],
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {

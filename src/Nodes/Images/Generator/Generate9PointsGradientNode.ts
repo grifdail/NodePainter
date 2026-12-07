@@ -71,7 +71,9 @@ export const Generate9PointGradientImage: NodeDefinition = {
 
         Port.Hidden.cacheId()
     ],
-    dataOutputs: [{ id: "output", type: "image", defaultValue: null }],
+    dataOutputs: [
+        Port.image("output")
+    ],
     tags: ["Image", "Color"],
     settings: [
         SettingGenerator.resolution("resolution", { mode: "original" })

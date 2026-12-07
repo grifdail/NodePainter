@@ -11,8 +11,16 @@ export const SaveNode: NodeDefinition = {
     icon: IconDeviceFloppy,
     description: "Save the input when the save boolean is on",
 
-    dataInputs: [Port.bool("in"), Port.bool("save"), Port.tick(), Port.reset(), Port.cacheId()],
-    dataOutputs: [Port.bool("out")],
+    dataInputs: [
+        Port.bool("in"),
+        Port.bool("save"),
+        Port.tick(),
+        Port.reset(),
+        Port.cacheId()
+    ],
+    dataOutputs: [
+        Port.bool("out")
+    ],
     tags: ["State"],
     ...generateOnChangeType(portTypesWithTags(["common"]), ["in"], ["out"]),
     settings: [],

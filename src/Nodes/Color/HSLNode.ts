@@ -19,7 +19,6 @@ export const HSLNode: NodeDefinition = {
     dataOutputs: [
         Port.color()
     ],
-
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {

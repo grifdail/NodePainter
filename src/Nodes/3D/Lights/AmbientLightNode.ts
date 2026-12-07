@@ -3,7 +3,7 @@ import { AmbientLight } from "three";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
-import { toThreeColor } from "../../../Utils/math/colorUtils";
+import { toThreeColor, White } from "../../../Utils/math/colorUtils";
 
 
 
@@ -15,16 +15,8 @@ export const AmbientLightNode: NodeDefinition = {
     icon: IconBulb,
     tags: ["3D", "Light"],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: [1, 1, 1, 1]
-        },
-        {
-            id: "intensity",
-            type: "number",
-            defaultValue: 0.3
-        },
+        Port.color("color", White()),
+        Port.number("intensity", 0.3),
         Port.cacheId(),
         Port.Hidden.version(),
     ],

@@ -16,7 +16,9 @@ export const RandomNode: NodeDefinition = {
         Port.cacheId(),
         Port.Hidden.version()
     ],
-    dataOutputs: [Port.number("value")],
+    dataOutputs: [
+        Port.number("value")
+    ],
     settings: [],
     ...generateOnChangeType(portTypesWithProperty("vectorLength"), [], ["value"]),
     getData: (portId, node, context) => {

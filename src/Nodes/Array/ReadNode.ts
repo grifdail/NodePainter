@@ -3,6 +3,7 @@ import { NodeData } from "../../Types/NodeData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortType } from "../../Types/PortType";
 import { PortTypeDefinitions, portTypesWithTags } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { convertTypeValue } from "../../Utils/graph/execution/convertTypeValue";
 
 const addNewPort = (node: NodeData) => {
@@ -20,17 +21,12 @@ export const ReadNode: NodeDefinition = {
     icon: IconList,
     tags: ["Array"],
     dataInputs: [
-        {
-            id: "array",
-            type: "array-number",
-            defaultValue: 0,
-        },
+        Port["array-number"]("array"),
     ],
     dataOutputs: [
-        { id: "value-0", defaultValue: 0, type: "number" },
-        { id: "value-1", defaultValue: 0, type: "number" },
+        Port.number("value-0"),
+        Port.number("value-1")
     ],
-
     settings: [
         {
             id: "buttons",

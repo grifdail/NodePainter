@@ -1,7 +1,7 @@
 import { IconVectorBezier2 } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createColor, Vector2 } from "../../Types/vectorDataType";
+import { Vector2 } from "../../Types/vectorDataType";
 import { toP5Color } from "../../Utils/math/colorUtils";
 
 export const SplineNode: NodeDefinition = {
@@ -12,17 +12,14 @@ export const SplineNode: NodeDefinition = {
     tags: ["Drawing"],
     dataInputs: [
         Port["array-vector2"]("spline"),
-        {
-            id: "color",
-            type: "color",
-            defaultValue: createColor(0, 0, 0),
-        },
+        Port.color(),
         Port.bool("close", true),
         Port.Hidden.bool("fill", true),
         Port.Hidden.number("lineWidth", 10)
     ],
-    dataOutputs: [Port.drawing2d("out")],
-
+    dataOutputs: [
+        Port.drawing2d("out")
+    ],
     settings: [],
     getData(portId, node, context) {
         const color = context.getInputValueColor(node, "color");

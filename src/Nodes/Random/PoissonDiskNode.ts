@@ -16,8 +16,9 @@ export const PoissonDiskNode: NodeDefinition = {
         Port.cacheId(),
         Port.Hidden.version(),
     ],
-    dataOutputs: [Port["array-vector2"]("points")],
-
+    dataOutputs: [
+        Port["array-vector2"]("points")
+    ],
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {

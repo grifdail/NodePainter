@@ -11,23 +11,14 @@ export const IntNode: NodeDefinition = {
     icon: IconArrowsShuffle,
     tags: ["Random"],
     dataInputs: [
-        {
-            id: "min",
-            type: "number",
-            defaultValue: 0,
-            constrains: [Constraints.Integer()],
-        },
-        {
-            id: "max",
-            type: "number",
-            defaultValue: 6,
-            constrains: [Constraints.Integer()],
-        },
+        Port.number("min", 0, [Constraints.Integer()]),
+        Port.number("max", 6, [Constraints.Integer()]),
         Port.cacheId(),
         Port.Hidden.version()
     ],
-    dataOutputs: [{ id: "value", type: "number", defaultValue: 0 }],
-
+    dataOutputs: [
+        Port.number("value")
+    ],
     settings: [],
     getData: (portId, node, context) => {
         const min = context.getInputValueNumber(node, "min");

@@ -7,6 +7,7 @@ import { NodeData } from "../../Types/NodeData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortType } from "../../Types/PortType";
 import { PortTypeDefinitions, portTypesWith } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { convertTypeValue } from "../../Utils/graph/execution/convertTypeValue";
 import { createPortConnection } from "../../Utils/graph/modification/createPortConnection";
 import { Constraints } from "../../Utils/ui/applyConstraints";
@@ -18,7 +19,9 @@ export const InterpolateNode: NodeDefinition = {
     icon: IconFileText,
     tags: ["Text"],
     dataInputs: [],
-    dataOutputs: [{ id: "result", type: "string", defaultValue: "" }],
+    dataOutputs: [
+        Port.string("result")
+    ],
     settings: [
         { type: "text-area", id: "text", defaultValue: "The value is $input" },
         {

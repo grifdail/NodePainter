@@ -1,5 +1,6 @@
 import { IconCalendar } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 
 export const CalendarNoda: NodeDefinition = {
     id: "Input/Calendar",
@@ -8,12 +9,11 @@ export const CalendarNoda: NodeDefinition = {
     tags: ["Input"],
     dataInputs: [],
     dataOutputs: [
-        { id: "day", type: "number", defaultValue: 0 },
-        { id: "month", type: "number", defaultValue: 0 },
-        { id: "year", type: "number", defaultValue: 0 },
-        { id: "dayOfTheWeek", type: "number", defaultValue: 0 },
+        Port.number("day"),
+        Port.number("month"),
+        Port.number("year"),
+        Port.number("dayOfTheWeek"),
     ],
-
     settings: [],
     getData: (portId, node, context) => {
         if (portId === "day") {

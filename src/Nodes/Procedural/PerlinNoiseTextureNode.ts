@@ -24,7 +24,8 @@ export const PerlinNoiseTextureNode: NodeDefinition = {
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        { id: "image", type: "image", defaultValue: null }],
+        Port.image()
+    ],
     tags: ["Image", "Noise"],
 
     settings: [

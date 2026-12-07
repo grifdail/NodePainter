@@ -3,7 +3,7 @@ import { DirectionalLight } from "three";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
-import { toThreeColor } from "../../../Utils/math/colorUtils";
+import { toThreeColor, White } from "../../../Utils/math/colorUtils";
 
 
 
@@ -18,30 +18,10 @@ export const DirectionalLightNode: NodeDefinition = {
         "Light"
     ],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: [
-                1,
-                1,
-                1,
-                1
-            ]
-        },
-        {
-            id: "intensity",
-            type: "number",
-            defaultValue: 0.3
-        },
-        {
-            id: "direction",
-            type: "vector3",
-            defaultValue: [
-                0,
-                1,
-                0
-            ]
-        }, Port.cacheId(),
+        Port.color("color", White()),
+        Port.number("intensity", 0.3),
+        Port.vector3("direction", [1, 1, 1]),
+        Port.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [

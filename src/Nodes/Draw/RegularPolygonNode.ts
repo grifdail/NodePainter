@@ -1,7 +1,6 @@
 import { IconTriangle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createColor, createVector2 } from "../../Types/vectorDataType";
 import { toP5Color } from "../../Utils/math/colorUtils";
 import { Constraints } from "../../Utils/ui/applyConstraints";
 
@@ -12,33 +11,11 @@ export const RegularPolygonNode: NodeDefinition = {
     icon: IconTriangle,
     tags: ["Drawing"],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: createColor(0, 0, 0),
-        },
-        {
-            id: "center",
-            type: "vector2",
-            defaultValue: createVector2(),
-        },
-        {
-            id: "radius",
-            type: "number",
-            defaultValue: 100,
-        },
-        {
-            id: "side",
-            type: "number",
-            defaultValue: 3,
-            constrains: [Constraints.Integer(), Constraints.GreaterThan(3)],
-        },
-        {
-            id: "offset",
-            type: "number",
-            defaultValue: 0,
-            hidden: true,
-        },
+        Port.color(),
+        Port.vector2("center"),
+        Port.number("radius", 100),
+        Port.number("side", 3, [Constraints.Integer(), Constraints.GreaterThan(3)]),
+        Port.Hidden.number("offset", 0),
         Port.Hidden.number("lineWidth", 0),
         Port.Hidden.bool("fill", true),
     ],

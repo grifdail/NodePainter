@@ -1,7 +1,6 @@
 import { IconLine } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createColor, createVector2 } from "../../Types/vectorDataType";
 import { toP5Color } from "../../Utils/math/colorUtils";
 
 export const LineNode: NodeDefinition = {
@@ -11,26 +10,10 @@ export const LineNode: NodeDefinition = {
     icon: IconLine,
     tags: ["Drawing"],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: createColor(0, 0, 0),
-        },
-        {
-            id: "start",
-            type: "vector2",
-            defaultValue: createVector2(10, 10),
-        },
-        {
-            id: "end",
-            type: "vector2",
-            defaultValue: createVector2(90, 90),
-        },
-        {
-            id: "lineWidth",
-            type: "number",
-            defaultValue: 10,
-        },
+        Port.color(),
+        Port.vector2("start", [10, 10]),
+        Port.vector2("end", [90, 90]),
+        Port.number("lineWidth", 1),
     ],
     dataOutputs: [Port.drawing2d("out")],
     settings: [],

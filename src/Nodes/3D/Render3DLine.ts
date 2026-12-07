@@ -2,7 +2,6 @@ import { IconBadge3d } from "@tabler/icons-react";
 import { CylinderGeometry, Material, Mesh, Vector3 } from "three";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createDefaultMaterial } from "../../Utils/graph/definition/createDefaultMaterial";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 import { vectorMagnitude, vectorNormalize, vectorSubstraction } from "../../Utils/math/vectorUtils";
 import { processMaterial } from "./Materials/createMaterialSetting";
@@ -18,11 +17,7 @@ export const Render3DLine: NodeDefinition = {
         Port.vector3("start"),
         Port.vector3("end"),
         Port.number("size", 0.2),
-        {
-            id: "material",
-            type: "material",
-            defaultValue: createDefaultMaterial(),
-        },
+        Port.material(),
         Port.Hidden.cacheId(),
         Port.Hidden.version(),
     ],

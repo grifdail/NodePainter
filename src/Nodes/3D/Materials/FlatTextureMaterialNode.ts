@@ -5,7 +5,7 @@ import { ImageData } from "../../../Types/ImageData";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
-import { toThreeColor } from "../../../Utils/math/colorUtils";
+import { toThreeColor, White } from "../../../Utils/math/colorUtils";
 import { createMaterialSetting, toThreeSetting, updateTreeMaterial } from "./createMaterialSetting";
 
 
@@ -20,50 +20,13 @@ export const FlatTextureMaterialNode: NodeDefinition = {
         "Material"
     ],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: [
-                1,
-                1,
-                1,
-                1
-            ]
-        },
-        {
-            type: "image",
-            id: "texture",
-            defaultValue: null
-        },
+        Port.color("color", White()),
+        Port.image("texture"),
         Port.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "material",
-            defaultValue: {
-                type: "FlatMaterialType",
-                props: [
-                    [
-                        0,
-                        0.5,
-                        1,
-                        1
-                    ],
-                    {
-                        blendingMode: "NormalBlending",
-                        transparent: false,
-                        side: "FrontSide",
-                        alphaTest: 0,
-                        flatShading: false,
-                        wireframe: false
-                    }
-                ],
-                key: "material",
-                children: {}
-            }
-        }
+        Port.material("out")
     ],
     settings: [
         createMaterialSetting()

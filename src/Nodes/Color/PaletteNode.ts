@@ -3,10 +3,11 @@ import { useTree } from "../../Hooks/useTree";
 import { NodeData } from "../../Types/NodeData";
 import { ContextMenuData, NodeDefinition } from "../../Types/NodeDefinition";
 import { PortDefinition } from "../../Types/PortDefinition";
-import { ColorPalette, createColor } from "../../Types/vectorDataType";
+import { Port } from "../../Types/PortTypeGenerator";
+import { ColorPalette } from "../../Types/vectorDataType";
 import { Black, White } from "../../Utils/math/colorUtils";
 
-const BASE_COLOR_PORT: PortDefinition = { id: "color", type: "array-color", defaultValue: [createColor()] };
+const BASE_COLOR_PORT: PortDefinition = Port["array-color"]("color");
 
 export const PaletteNode: NodeDefinition = {
     id: "Color/Palette",
@@ -15,7 +16,8 @@ export const PaletteNode: NodeDefinition = {
     icon: IconColorSwatch,
     tags: ["Color", "Array"],
     dataInputs: [],
-    dataOutputs: [BASE_COLOR_PORT,
+    dataOutputs: [
+        BASE_COLOR_PORT,
     ],
     settings: [{
         id: "palette", type: "palette", defaultValue: [Black(), White()], onChange(node, newValue, oldValue, definitions) {

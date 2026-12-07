@@ -13,7 +13,10 @@ export const JavascriptFunctionNode: NodeDefinition = {
     tags: ["Misc"],
     preventSnippet: false,
     hideInLibrary: false,
-    dataInputs: [Port.cacheId(), Port.version()],
+    dataInputs: [
+        Port.cacheId(),
+        Port.version()
+    ],
     dataOutputs: [],
     settings: [
         {

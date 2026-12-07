@@ -1,5 +1,6 @@
 import { IconLogicOr } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 
 export const OrNode: NodeDefinition = {
     id: "Logic/Or",
@@ -7,10 +8,12 @@ export const OrNode: NodeDefinition = {
     icon: IconLogicOr,
     tags: ["Logic"],
     dataInputs: [
-        { id: "a", type: "bool", defaultValue: false },
-        { id: "b", type: "bool", defaultValue: false },
+        Port.bool("a"),
+        Port.bool("b"),
     ],
-    dataOutputs: [{ id: "result", type: "bool", defaultValue: false }],
+    dataOutputs: [
+        Port.bool("result")
+    ],
     settings: [],
     getData: (portId, node, context) => {
         return context.getInputValueBoolean(node, "a") || context.getInputValueBoolean(node, "b");

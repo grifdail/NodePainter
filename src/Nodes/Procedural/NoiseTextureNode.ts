@@ -4,6 +4,7 @@ import Rand from "rand-seed";
 import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { ImageData } from "../../Types/ImageData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 import { createVector2, Vector2 } from "../../Types/vectorDataType";
 
 
@@ -14,7 +15,8 @@ export const NoiseTextureNode: NodeDefinition = {
     description: "Generate a static random noise texture",
     dataInputs: [],
     dataOutputs: [
-        { id: "image", type: "image", defaultValue: null }],
+        Port.image(),
+    ],
     tags: ["Image", "Noise"],
 
     settings: [

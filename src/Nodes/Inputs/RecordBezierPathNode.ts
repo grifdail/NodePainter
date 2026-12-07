@@ -12,8 +12,10 @@ export const RecordBezierPathNode: NodeDefinition = {
     dataInputs: [
         Port.slider("pos", 0.5),
         Port.vector2("scale", [400, 400])],
-    dataOutputs: [Port.vector2("pos"), Port.vector2("dir")],
-
+    dataOutputs: [
+        Port.vector2("pos"),
+        Port.vector2("dir")
+    ],
     settings: [
         {
             id: "path",

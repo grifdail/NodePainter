@@ -3,6 +3,7 @@ import { useTree } from "../../Hooks/useTree";
 import { NodeData } from "../../Types/NodeData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 const createIndexNode = ({ id, positionX, positionY, selectedType }: NodeData): void => {
@@ -42,16 +43,12 @@ export const RepeatForNode: NodeDefinition = {
     alias: "for loop recursive",
     description: "Repeat some block of code a number of time, until 'condition' become true",
     dataInputs: [
-        { id: "count", type: "number", defaultValue: 10 },
-        { id: "value", type: "number", defaultValue: 0 },
-        { id: "startingValue", type: "number", defaultValue: 0 },
+        Port.number("count", 10),
+        Port.number("value", 0),
+        Port.number("startingValue", 0),
     ],
     dataOutputs: [
-        {
-            id: "output",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port.number("output")
     ],
     tags: ["Misc"],
     settings: [

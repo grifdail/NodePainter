@@ -8,8 +8,12 @@ export const Luminance: NodeDefinition = {
     description: "Get the luminosity value of a color",
     icon: IconColorFilter,
     tags: ["Color"],
-    dataInputs: [Port.color("color")],
-    dataOutputs: [Port.number("lum")],
+    dataInputs: [
+        Port.color("color")
+    ],
+    dataOutputs: [
+        Port.number("lum")
+    ],
     settings: [],
     getData: (portId, node, context) => {
         const color = context.getInputValueColor(node, "color");

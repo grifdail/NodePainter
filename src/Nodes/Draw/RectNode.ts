@@ -1,7 +1,6 @@
 import { IconRectangle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createColor, createVector2 } from "../../Types/vectorDataType";
 import { toP5Color } from "../../Utils/math/colorUtils";
 
 export const RectNode: NodeDefinition = {
@@ -12,31 +11,17 @@ export const RectNode: NodeDefinition = {
     icon: IconRectangle,
     tags: ["Drawing"],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: createColor(0, 0, 0),
-        },
-        {
-            id: "corner",
-            type: "vector2",
-            defaultValue: createVector2(10, 10),
-        },
-        {
-            id: "width",
-            type: "number",
-            defaultValue: 10,
-        },
-        {
-            id: "height",
-            type: "number",
-            defaultValue: 10,
-        },
+        Port.color(),
+        Port.vector2("corner", [10, 10]),
+        Port.number("width", 10),
+        Port.number("height", 10),
         Port.Hidden.bool("fill", true),
         Port.Hidden.number("lineWidth", 0),
         Port.Hidden.number("cornerRadius", 0),
     ],
-    dataOutputs: [Port.drawing2d("out")],
+    dataOutputs: [
+        Port.drawing2d("out")
+    ],
 
     settings: [],
     getData(portId, node, context) {

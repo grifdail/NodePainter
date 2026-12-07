@@ -1,5 +1,6 @@
 import { IconPhone } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 
 export const DeviceRotationNode: NodeDefinition = {
     id: "Input/DeviceRotation",
@@ -9,9 +10,9 @@ export const DeviceRotationNode: NodeDefinition = {
     tags: ["Input"],
     dataInputs: [],
     dataOutputs: [
-        { id: "x", type: "number", defaultValue: 0 },
-        { id: "y", type: "number", defaultValue: 0 },
-        { id: "z", type: "number", defaultValue: 0 },
+        Port.number("x"),
+        Port.number("y"),
+        Port.number("z"),
     ],
 
     settings: [],

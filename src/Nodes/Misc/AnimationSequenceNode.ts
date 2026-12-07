@@ -14,7 +14,11 @@ export const AnimationSequenceNode: NodeDefinition = {
     tags: ["Misc"],
     preventSnippet: false,
     hideInLibrary: false,
-    dataInputs: [Port.tick(), Port.cacheId(), Port.reset()],
+    dataInputs: [
+        Port.tick(),
+        Port.cacheId(),
+        Port.reset()
+    ],
     dataOutputs: [],
     settings: [
         {

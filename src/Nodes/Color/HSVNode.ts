@@ -16,8 +16,9 @@ export const HSVNode: NodeDefinition = {
         Port.slider("value", 1),
         Port.slider("alpha", 1),
     ],
-    dataOutputs: [{ id: "color", type: "color", defaultValue: 1 }],
-
+    dataOutputs: [
+        Port.color()
+    ],
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {

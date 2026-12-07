@@ -4,6 +4,7 @@ import { useTree } from "../../Hooks/useTree";
 import { NodeData } from "../../Types/NodeData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortTypeDefinitions, portTypesWithTags } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 
 const createIndexNode = ({ id, positionX, positionY, selectedType }: NodeData): void => {
@@ -39,19 +40,12 @@ export const FilterNode: NodeDefinition = {
     icon: DoubleIconGen(IconList, IconFilter),
     tags: ["Array"],
     dataInputs: [
-        {
-            id: "array",
-            type: "array-number",
-            defaultValue: [],
-        },
-        {
-            id: "evaluate",
-            type: "bool",
-            defaultValue: false,
-        },
+        Port["array-number"]("array"),
+        Port.bool("evaluate")
     ],
-    dataOutputs: [{ id: "filtered", defaultValue: [], type: "array-number" }],
-
+    dataOutputs: [
+        Port["array-number"]("filtered")
+    ],
     settings: [
         {
             id: "buttons",

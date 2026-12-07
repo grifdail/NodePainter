@@ -10,8 +10,13 @@ export const RemoveAtNode: NodeDefinition = {
     description: "Return a copy of the array the element at a specific position removed",
     icon: DoubleIconGen(IconList, IconBrackets),
     tags: ["Array"],
-    dataInputs: [Port["array-number"]("array"), Port.number("position")],
-    dataOutputs: [Port["array-number"]("out")],
+    dataInputs: [
+        Port["array-number"]("array"),
+        Port.number("position")
+    ],
+    dataOutputs: [
+        Port["array-number"]("out")
+    ],
     settings: [],
     codeBlockType: "expression",
     ...generateOnChangeType(portTypesWithTags(["common", "array"]), ["array"], ["out"]),

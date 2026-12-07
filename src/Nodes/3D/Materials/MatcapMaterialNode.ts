@@ -18,40 +18,12 @@ export const MatcapMaterialNode: NodeDefinition = {
         "Material"
     ],
     dataInputs: [
-        {
-            type: "image",
-            id: "texture",
-            defaultValue: null
-        },
+        Port.image("texture"),
         Port.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "out",
-            type: "material",
-            defaultValue: {
-                type: "FlatMaterialType",
-                props: [
-                    [
-                        0,
-                        0.5,
-                        1,
-                        1
-                    ],
-                    {
-                        blendingMode: "NormalBlending",
-                        transparent: false,
-                        side: "FrontSide",
-                        alphaTest: 0,
-                        flatShading: false,
-                        wireframe: false
-                    }
-                ],
-                key: "material",
-                children: {}
-            }
-        }
+        Port.material("out")
     ],
     settings: [
         createMaterialSetting()

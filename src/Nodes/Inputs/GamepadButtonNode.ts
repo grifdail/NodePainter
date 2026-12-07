@@ -67,8 +67,12 @@ export const GamepadButtonNode: NodeDefinition = {
     description: "Whether a specific button on a gamepad is pressed",
     icon: IconDeviceGamepad2,
     tags: ["Input"],
-    dataInputs: [Port.number("gamepad", 0, "If set to something other than one, will only listen to a specific gamepad")],
-    dataOutputs: [Port.bool("out")],
+    dataInputs: [
+        Port.number("gamepad", 0, "If set to something other than one, will only listen to a specific gamepad")
+    ],
+    dataOutputs: [
+        Port.bool("out")
+    ],
     settings: [
         {
             id: "key",

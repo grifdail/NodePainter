@@ -13,8 +13,12 @@ export const FlipbookNode: NodeDefinition = {
     id: "Image/Flipbook",
     icon: IconBrush,
     description: "Paint a flipbook animation",
-    dataInputs: [Port.number("image", 0, "Loop when going above the frame count", [Constraints.Integer(), Constraints.Positive()])],
-    dataOutputs: [{ id: "image", type: "image", defaultValue: null }],
+    dataInputs: [
+        Port.number("image", 0, "Loop when going above the frame count", [Constraints.Integer(), Constraints.Positive()])
+    ],
+    dataOutputs: [
+        Port.image("image")
+    ],
     tags: ["Image"],
 
     settings: [

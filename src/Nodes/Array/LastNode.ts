@@ -11,8 +11,12 @@ export const LastNode: NodeDefinition = {
     description: "Return the last element of an array",
     icon: DoubleIconGen(IconList, IconBrackets),
     tags: ["Array"],
-    dataInputs: [Port["array-number"]("array")],
-    dataOutputs: [Port["number"]("last")],
+    dataInputs: [
+        Port["array-number"]("array")
+    ],
+    dataOutputs: [
+        Port["number"]("last")
+    ],
     settings: [],
     codeBlockType: "expression",
     ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), [], ["last"], ["array"], []),

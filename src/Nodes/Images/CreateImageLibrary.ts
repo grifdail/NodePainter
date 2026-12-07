@@ -13,7 +13,9 @@ export function CreateImageLibraryNode(type: string, library: Record<string, str
         icon: IconPhoto,
         description: `Use one of the provided ${type} image.`,
         dataInputs: [],
-        dataOutputs: [Port.image("out")],
+        dataOutputs: [
+            Port.image("out")
+        ],
         tags: ["Image"],
         settings: [
             {

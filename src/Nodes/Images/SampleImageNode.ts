@@ -12,16 +12,17 @@ export const SampleImageNode: NodeDefinition = {
     id: "Shader/SampleImage",
     hideInLibrary: false,
     icon: IconGizmo,
+    tags: ["Color", "Image"],
     description: "Sample a pixel from a UV",
     dataInputs: [
-        { id: "source", type: "vector2", defaultValue: createVector2(0, 0) },
-        { id: "image", type: "image", defaultValue: null },
+        Port.vector2("source", [0, 1]),
+        Port.image(),
         Port.cacheId(),
         Port.version()
     ],
-
-    dataOutputs: [{ id: "out", type: "color", defaultValue: createColor() }],
-    tags: ["Shader", "Image"],
+    dataOutputs: [
+        Port.color("out")
+    ],
 
     settings: [
         SettingGenerator.dropdown("coordinate", "relative", { options: ["absolute", "relative"] }),

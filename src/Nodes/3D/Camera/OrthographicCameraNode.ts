@@ -1,6 +1,7 @@
 import { IconVideo } from "@tabler/icons-react";
 import { OrthographicCamera } from "three";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
 
 export const OrthographicCameraNode: NodeDefinition = {
@@ -12,42 +13,13 @@ export const OrthographicCameraNode: NodeDefinition = {
         "3D"
     ],
     dataInputs: [
-        {
-            type: "vector3",
-            id: "position",
-            defaultValue: [
-                0,
-                0,
-                0
-            ]
-        },
-        {
-            type: "quaternion",
-            id: "rotation",
-            defaultValue: [
-                0,
-                0,
-                0,
-                1
-            ]
-        },
-        {
-            type: "number",
-            id: "width",
-            defaultValue: 6
-        },
-        {
-            type: "number",
-            id: "height",
-            defaultValue: 6
-        }
+        Port.vector3("position"),
+        Port.quaternion("rotation"),
+        Port.number("width", 6),
+        Port.number("height", 6)
     ],
     dataOutputs: [
-        {
-            type: "object3d",
-            id: "out",
-            defaultValue: null
-        }
+        Port.object3d("out")
     ],
     settings: [],
     getData(portId, node, context) {

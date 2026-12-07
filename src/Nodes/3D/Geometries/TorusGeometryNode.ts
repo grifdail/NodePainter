@@ -3,6 +3,7 @@ import { TorusGeometry } from "three";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
+import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const TorusGeometryNode: NodeDefinition = {
     id: "3D/Geometry/TorusGeometry",
@@ -13,72 +14,15 @@ export const TorusGeometryNode: NodeDefinition = {
         "3D", "Mesh"
     ],
     dataInputs: [
-        {
-            id: "radius",
-            type: "number",
-            defaultValue: 1,
-            constrains: [
-                {
-                    id: "Positive",
-                    params: []
-                }
-            ]
-        },
-        {
-            id: "tubeRadius",
-            type: "number",
-            defaultValue: 0.25,
-            constrains: [
-                {
-                    id: "Positive",
-                    params: []
-                }
-            ]
-        },
-        {
-            id: "radialSegment",
-            type: "number",
-            defaultValue: 16,
-            constrains: [
-                {
-                    id: "Integer",
-                    params: []
-                },
-                {
-                    id: "GreaterThan",
-                    params: [
-                        2
-                    ]
-                }
-            ]
-        },
-        {
-            id: "tubeSegment",
-            type: "number",
-            defaultValue: 32,
-            constrains: [
-                {
-                    id: "Integer",
-                    params: []
-                },
-                {
-                    id: "GreaterThan",
-                    params: [
-                        3
-                    ]
-                }
-            ]
-        },
-
+        Port.number("radius", 1, [Constraints.Positive()]),
+        Port.number("tubeRadius", 0.25, [Constraints.Positive()]),
+        Port.number("radialSegment", 0.25, [Constraints.Integer(), Constraints.GreaterThan(2)]),
+        Port.number("tubeSegment", 0.25, [Constraints.Integer(), Constraints.GreaterThan(2)]),
         Port.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "output",
-            type: "mesh",
-            defaultValue: null
-        }
+        Port.mesh("output")
     ],
     settings: [],
     getData(portId, node, context) {

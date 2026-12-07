@@ -13,7 +13,9 @@ export const RecordPathNode: NodeDefinition = {
         Port.slider("pos", 0),
         Port.vector2("scale", [400, 400])
     ],
-    dataOutputs: [Port.vector2("out")],
+    dataOutputs: [
+        Port.vector2("out")
+    ],
     settings: [
         {
             id: "path",

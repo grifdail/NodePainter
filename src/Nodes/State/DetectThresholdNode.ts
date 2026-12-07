@@ -20,7 +20,9 @@ export const DetectThresholdNode: NodeDefinition = {
         Port.tick(),
         Port.reset(),
         Port.cacheId()],
-    dataOutputs: [Port.bool("out")],
+    dataOutputs: [
+        Port.bool("out")
+    ],
     tags: ["State"],
     settings: [],
     getData(portId, node, context) {
@@ -32,7 +34,7 @@ export const DetectThresholdNode: NodeDefinition = {
             if (previous === undefined) {
                 previous = [false, current];
             }
-             
+
 
             const signPrevious = Math.sign(previous[1] - target);
             const signCurrent = Math.sign(current - target);

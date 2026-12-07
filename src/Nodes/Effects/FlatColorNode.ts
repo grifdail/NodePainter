@@ -62,10 +62,16 @@ export const FlatColorNode: NodeDefinition = {
     label: "Apply Flat Color effect",
     description: "Apply the same color to all pixel above or below a treshold",
     icon: IconPhoto,
-    dataInputs: [{ id: "image", type: "image", defaultValue: null }, Port.number("threshold", 0.5), Port.color("color1", White()), Port.color("color2", Black())],
-    dataOutputs: [{ id: "output", type: "image", defaultValue: null }],
+    dataInputs: [
+        Port.image(),
+        Port.number("threshold", 0.5),
+        Port.color("color1", White()),
+        Port.color("color2", Black())
+    ],
+    dataOutputs: [
+        Port.image("output")
+    ],
     tags: ["Image"],
-
     settings: [],
     getData(portId, node, context) {
         const sourceImage = context.getInputValueImage(node, "image");

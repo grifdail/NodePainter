@@ -3,6 +3,7 @@ import { PlaneGeometry } from "three";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
+import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const PlaneGeometryNode: NodeDefinition = {
     id: "3D/Geometry/PlaneGeometry",
@@ -13,34 +14,12 @@ export const PlaneGeometryNode: NodeDefinition = {
         "3D", "Mesh"
     ],
     dataInputs: [
-        {
-            id: "detail",
-            type: "vector2",
-            defaultValue: [
-                0,
-                0
-            ],
-            constrains: [
-                {
-                    id: "VecInteger",
-                    params: []
-                },
-                {
-                    id: "VecPositive",
-                    params: []
-                }
-            ]
-        },
-
+        Port.vector2("detail", [0, 0], [Constraints.VecInteger(), Constraints.VecPositive()]),
         Port.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "output",
-            type: "mesh",
-            defaultValue: null
-        }
+        Port.mesh("output")
     ],
     settings: [],
     getData(portId, node, context) {

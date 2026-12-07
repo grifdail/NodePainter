@@ -26,12 +26,16 @@ export const FreecamControllerNode: NodeDefinition = {
         Port.number("movementSpeed", 1),
         Port.tick(),
         Port.reset(),
-        Port.cacheId()],
-    dataOutputs: [Port.vector3("position"), Port.quaternion("rotation")],
+        Port.cacheId()
+    ],
+    dataOutputs: [
+        Port.vector3("position"),
+        Port.quaternion("rotation")
+    ],
     tags: ["State"],
     settings: [],
     getData(portId, node, context) {
-         
+
         const result = readFromCacheWithVersion<CameraControllerState>(context, node, (previous) => {
 
             const cameraInput = context.getInputValueVector2(node, "cameraInput");

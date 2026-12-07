@@ -58,8 +58,16 @@ export const CellularAutomataNode: NodeDefinition = {
     icon: IconStatusChange,
     description: "Run a cellular automaton for a given grid",
 
-    dataInputs: [Port.bool("defaultValue"), Port.bool("nextValue"), Port.tick(), Port.reset(), Port.cacheId()],
-    dataOutputs: [Port["array-bool"]("out")],
+    dataInputs: [
+        Port.bool("defaultValue"),
+        Port.bool("nextValue"),
+        Port.tick(),
+        Port.reset(),
+        Port.cacheId()
+    ],
+    dataOutputs: [
+        Port["array-bool"]("out")
+    ],
     tags: ["State", "Misc"],
     ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), ["defaultValue", "nextValue"], [], [], ["out"]),
     settings: [

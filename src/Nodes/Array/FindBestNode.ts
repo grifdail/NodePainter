@@ -40,18 +40,12 @@ export const FindBestNode: NodeDefinition = {
     icon: DoubleIconGen(IconList, IconSearch),
     tags: ["Array"],
     dataInputs: [
-        {
-            id: "array",
-            type: "array-number",
-            defaultValue: [],
-        },
-        {
-            id: "score",
-            type: "number",
-            defaultValue: 0,
-        },
+        Port["array-number"]("array"),
+        Port.number("score"),
     ],
-    dataOutputs: [Port.number("index")],
+    dataOutputs: [
+        Port.number("index")
+    ],
 
     settings: [
         {

@@ -112,7 +112,9 @@ export const KeyPressedNode: NodeDefinition = {
     icon: IconKeyboard,
     tags: ["Input"],
     dataInputs: [],
-    dataOutputs: [Port.bool("out")],
+    dataOutputs: [
+        Port.bool("out")
+    ],
     settings: [
         {
             id: "key",

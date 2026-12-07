@@ -22,11 +22,7 @@ export const RenderModel: NodeDefinition = {
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "object",
-            type: "object3d",
-            defaultValue: null,
-        },
+        Port.object3d("object"),
     ],
 
     settings: [],

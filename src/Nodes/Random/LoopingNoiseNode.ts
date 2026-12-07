@@ -2,6 +2,7 @@ import { noise2D, noise4D } from "@remotion/noise";
 import { IconGridDots, IconWaveSine } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 import { createMultiTypeNodeDefinition } from "../../Utils/graph/definition/createMultyTypeNodeDefinition";
 
 export const LoopingNoiseNode: NodeDefinition = createMultiTypeNodeDefinition({
@@ -13,12 +14,14 @@ export const LoopingNoiseNode: NodeDefinition = createMultiTypeNodeDefinition({
 }, {
     number: {
         dataInputs: [
-            { id: "pos", type: "number", defaultValue: 0 },
-            { id: "scale", type: "number", defaultValue: 1 },
-            { id: "offset", type: "vector2", defaultValue: [0, 0] },
-            { id: "seed", type: "number", defaultValue: 0 },
+            Port.number("pos", 0),
+            Port.number("scale", 1),
+            Port.vector2("offset", [0, 0]),
+            Port.number("seed", 0),
         ],
-        dataOutputs: [{ id: "result", type: "number", defaultValue: 0 }],
+        dataOutputs: [
+            Port.number("result")
+        ],
         getData: (portId, node, context) => {
             const pos = context.getInputValueNumber(node, "pos");
             const scale = context.getInputValueNumber(node, "scale");
@@ -30,12 +33,14 @@ export const LoopingNoiseNode: NodeDefinition = createMultiTypeNodeDefinition({
     },
     vector2: {
         dataInputs: [
-            { id: "pos", type: "vector2", defaultValue: [0, 0] },
-            { id: "scale", type: "vector2", defaultValue: [1, 1] },
-            { id: "offset", type: "vector4", defaultValue: [0, 0, 0, 0] },
-            { id: "seed", type: "number", defaultValue: 0 },
+            Port.vector2("pos", [0, 0]),
+            Port.vector2("scale", [1, 1]),
+            Port.vector4("offset", [0, 0, 0, 0]),
+            Port.number("seed", 0),
         ],
-        dataOutputs: [{ id: "result", type: "number", defaultValue: 0 }],
+        dataOutputs: [
+            Port.number("result")
+        ],
         getData: (portId, node, context) => {
             const pos = context.getInputValueVector2(node, "pos");
             const scale = context.getInputValueVector2(node, "scale");

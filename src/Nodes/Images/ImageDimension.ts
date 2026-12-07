@@ -2,6 +2,7 @@ import { IconPhoto, IconRuler } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { ImageData } from "../../Types/ImageData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 import { createVector2 } from "../../Types/vectorDataType";
 
 export const ImageDimension: NodeDefinition = {
@@ -9,17 +10,13 @@ export const ImageDimension: NodeDefinition = {
     label: "Image dimension",
     icon: DoubleIconGen(IconPhoto, IconRuler),
     description: "Return the dimension of an image",
-
-    dataInputs: [{ id: "image", type: "image", defaultValue: null }],
-    dataOutputs: [
-        {
-            id: "dim",
-            type: "vector2",
-            defaultValue: createVector2(100, 100),
-        },
-    ],
     tags: ["Image"],
-
+    dataInputs: [
+        Port.image()
+    ],
+    dataOutputs: [
+        Port.vector2("dim")
+    ],
     settings: [],
     getData(portId, node, context) {
         const image = context.getInputValueImage(node, "image");

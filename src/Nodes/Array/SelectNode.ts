@@ -3,6 +3,7 @@ import { DoubleIconGen } from "../../Components/Generics/DoubleIcon";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { PortType } from "../../Types/PortType";
 import { PortTypeDefinitions, portTypesWithTags } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { Constraints } from "../../Utils/ui/applyConstraints";
 
@@ -14,17 +15,8 @@ export const SelectNode: NodeDefinition = {
     icon: DoubleIconGen(IconList, IconBrackets),
     tags: ["Array"],
     dataInputs: [
-        {
-            id: "index",
-            type: "number",
-            defaultValue: 0,
-            constrains: [Constraints.Positive(), Constraints.Integer()],
-        },
-        {
-            id: "array",
-            type: "array-number",
-            defaultValue: [],
-        },
+        Port.number("index", 0, [Constraints.Positive(), Constraints.Integer()]),
+        Port["array-number"]("array"),
     ],
     dataOutputs: [{ id: "out", defaultValue: 0, type: "number" }],
     codeBlockType: "expression",

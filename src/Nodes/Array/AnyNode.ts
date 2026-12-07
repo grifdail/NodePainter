@@ -41,16 +41,8 @@ export const AnyNode: NodeDefinition = {
     icon: DoubleIconGen(IconList, IconSquareCheck),
     tags: ["Array"],
     dataInputs: [
-        {
-            id: "array",
-            type: "array-number",
-            defaultValue: [],
-        },
-        {
-            id: "evaluate",
-            type: "bool",
-            defaultValue: false,
-        },
+        Port["array-number"]("array"),
+        Port.bool("evaluate")
     ],
     dataOutputs: [Port.bool("result")],
 

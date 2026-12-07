@@ -1,6 +1,7 @@
 import { IconArrowUpRightCircle } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
-import { createVector2, createVector3 } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
+import { createVector2 } from "../../../Types/vectorDataType";
 
 export const FocalLengthNode: NodeDefinition = {
     id: "Math/Transformation/FocalLength",
@@ -8,22 +9,14 @@ export const FocalLengthNode: NodeDefinition = {
     icon: IconArrowUpRightCircle,
     tags: ["Vector"],
     dataInputs: [
-        {
-            id: "position",
-            type: "vector3",
-            defaultValue: createVector3(),
-        },
-        {
-            id: "focalLength",
-            type: "number",
-            defaultValue: 400,
-        },
+        Port.vector3("position"),
+        Port.number("focalLength", 400)
+
     ],
     dataOutputs: [
-        { id: "vec", type: "vector2", defaultValue: createVector2() },
-        { id: "scale", type: "number", defaultValue: 1 },
+        Port.vector2("vec"),
+        Port.number("scale"),
     ],
-
     settings: [],
     getData: (portId, node, context) => {
         const position = context.getInputValueVector3(node, "position");

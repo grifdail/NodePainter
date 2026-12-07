@@ -26,7 +26,10 @@ export const FirstPersonControllerNode: NodeDefinition = {
         Port.bool("reset", false),
         Port.cacheId()
     ],
-    dataOutputs: [Port.vector3("position"), Port.quaternion("rotation")],
+    dataOutputs: [
+        Port.vector3("position"),
+        Port.quaternion("rotation")
+    ],
     tags: ["State"],
     settings: [],
     getData(portId, node, context) {

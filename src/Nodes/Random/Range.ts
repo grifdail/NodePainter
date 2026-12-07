@@ -10,21 +10,14 @@ export const RangeNode: NodeDefinition = {
     icon: IconArrowsShuffle,
     tags: ["Random"],
     dataInputs: [
-        {
-            id: "min",
-            type: "number",
-            defaultValue: 0,
-        },
-        {
-            id: "max",
-            type: "number",
-            defaultValue: 10,
-        },
+        Port.number("min", 0),
+        Port.number("max", 100),
         Port.cacheId(),
         Port.Hidden.version()
     ],
-    dataOutputs: [{ id: "value", type: "number", defaultValue: 0 }],
-
+    dataOutputs: [
+        Port.number("value")
+    ],
     settings: [],
     getData: (portId, node, context) => {
         const min = context.getInputValueNumber(node, "min");

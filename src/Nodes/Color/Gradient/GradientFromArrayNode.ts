@@ -1,6 +1,7 @@
 import { IconColorFilter } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
-import { Color, createColor, createDefaultGradient } from "../../../Types/vectorDataType";
+import { Port } from "../../../Types/PortTypeGenerator";
+import { Color } from "../../../Types/vectorDataType";
 
 export const GradientFromArrayNode: NodeDefinition = {
     id: "Color/Gradient/FromArray",
@@ -8,8 +9,12 @@ export const GradientFromArrayNode: NodeDefinition = {
     description: "Generate Gradient from the color in a array, spaced evenly",
     icon: IconColorFilter,
     tags: ["Color"],
-    dataInputs: [{ id: "array", type: "array-color", defaultValue: [createColor()] }],
-    dataOutputs: [{ id: "gradient", type: "gradient", defaultValue: createDefaultGradient() }],
+    dataInputs: [
+        Port["array-color"]("array")
+    ],
+    dataOutputs: [
+        Port.gradient()
+    ],
 
     codeBlockType: "expression",
     settings: [],

@@ -50,8 +50,10 @@ export const GridLoopNode: NodeDefinition = {
         Port.Hidden.cacheId(),
         Port.Hidden.version(),
     ],
-    dataOutputs: [Port.drawing2d("output")],
-    tags: ["3D"],
+    dataOutputs: [
+        Port.drawing2d("output")
+    ],
+    tags: ["Misc"],
     settings: [
         {
             id: "buttons",

@@ -8,7 +8,9 @@ export const ToCMYWNode: NodeDefinition = {
     description: "Convert a color to CMYK",
     icon: IconColorFilter,
     tags: ["Color"],
-    dataInputs: [Port.color("color")],
+    dataInputs: [
+        Port.color("color")
+    ],
     dataOutputs: [
         //
         Port.number("cyan"),

@@ -17,11 +17,7 @@ export const QuadGeometryNode: NodeDefinition = {
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "output",
-            type: "mesh",
-            defaultValue: null
-        }
+        Port.mesh("output")
     ],
     settings: [],
     getData(portId, node, context) {

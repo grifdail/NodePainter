@@ -3,7 +3,7 @@ import { ShaderMaterial } from "three";
 import { NodeData } from "../../../Types/NodeData";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { PortTypeDefinitions } from "../../../Types/PortTypeDefinitions";
-import { createDefaultMaterial } from "../../../Utils/graph/definition/createDefaultMaterial";
+import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheStatic } from "../../../Utils/graph/execution/blackboardCache";
 import { ExecutionContext } from "../../../Utils/graph/execution/createExecutionContext";
 import { sanitizeForShader } from "../../../Utils/graph/execution/sanitizeForShader";
@@ -15,8 +15,10 @@ export const ShaderMaterialNode: NodeDefinition = {
     icon: IconPhoto,
     description: "[WIP] Use a shader to render the material",
     dataInputs: [],
-    dataOutputs: [{ id: "material", type: "material", defaultValue: createDefaultMaterial() }],
-    tags: ["Shader", "Material"],
+    tags: ["Shader", "Material", "Custom"],
+    dataOutputs: [
+        Port.material()
+    ],
 
     settings: [
         createMaterialSetting(),

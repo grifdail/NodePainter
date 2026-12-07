@@ -1,7 +1,6 @@
 import { IconPolygon } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createColor, createVector2 } from "../../Types/vectorDataType";
 import { toP5Color } from "../../Utils/math/colorUtils";
 
 export const QuadNode: NodeDefinition = {
@@ -11,32 +10,11 @@ export const QuadNode: NodeDefinition = {
     icon: IconPolygon,
     tags: ["Drawing"],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: createColor(),
-        },
-        {
-            id: "corner1",
-            type: "vector2",
-            defaultValue: createVector2(25, 0),
-        },
-        {
-            id: "corner2",
-            type: "vector2",
-            defaultValue: createVector2(0, 0),
-        },
-        {
-            id: "corner3",
-            type: "vector2",
-            defaultValue: createVector2(0, 25),
-        },
-        {
-            id: "corner4",
-            type: "vector2",
-            defaultValue: createVector2(25, 25),
-        },
-
+        Port.color(),
+        Port.vector2("corner1", [25, 0]),
+        Port.vector2("corner2", [0, 0]),
+        Port.vector2("corner3", [0, 25]),
+        Port.vector2("corner4", [25, 25]),
         Port.Hidden.number("lineWidth", 0),
         Port.Hidden.bool("fill", true),
     ],

@@ -3,7 +3,9 @@ import { useTree } from "../../Hooks/useTree";
 import { NodeData } from "../../Types/NodeData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
+import { Constraints } from "../../Utils/ui/applyConstraints";
 
 const createIndexNode = ({ id, positionX, positionY }: NodeData): void => {
     setTimeout(() => {
@@ -36,8 +38,8 @@ export const GenerateNode: NodeDefinition = {
     icon: IconList,
     tags: ["Array"],
     dataInputs: [
-        { id: "count", type: "number", defaultValue: 10 },
-        { id: "value", type: "number", defaultValue: 0 },
+        Port.number("count", 10, [Constraints.Integer(), Constraints.Positive()]),
+        Port.number("value", 0),
     ],
     dataOutputs: [{ id: "array", type: "array-number", defaultValue: [] }],
 

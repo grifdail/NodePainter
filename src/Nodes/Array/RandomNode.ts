@@ -15,11 +15,7 @@ export const RandomNode: NodeDefinition = {
     icon: DoubleIconGen(IconList, IconBrackets),
     tags: ["Array", "Random"],
     dataInputs: [
-        {
-            id: "array",
-            type: "array-number",
-            defaultValue: [],
-        },
+        Port["array-number"]("array"),
         Port.cacheId(),
         Port.Hidden.version()
     ],

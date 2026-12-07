@@ -1,5 +1,6 @@
 import { IconFileText } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
+import { Port } from "../../Types/PortTypeGenerator";
 
 export const ConcatNode: NodeDefinition = {
     id: "Text/Concat",
@@ -9,11 +10,12 @@ export const ConcatNode: NodeDefinition = {
     icon: IconFileText,
     tags: ["Text"],
     dataInputs: [
-        { id: "start", type: "string", defaultValue: "hello" },
-        { id: "end", type: "string", defaultValue: "world" },
+        Port.string("start", "hello"),
+        Port.string("end", "world")
     ],
-    dataOutputs: [{ id: "result", type: "string", defaultValue: "" }],
-
+    dataOutputs: [
+        Port.string("result")
+    ],
     codeBlockType: "expression",
     settings: [],
     getData: (portId, node, context) => {

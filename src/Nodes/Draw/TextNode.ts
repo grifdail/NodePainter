@@ -1,7 +1,6 @@
 import { IconCursorText } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createColor, createVector2 } from "../../Types/vectorDataType";
 import { toP5Color } from "../../Utils/math/colorUtils";
 
 const HorizontalAlign = {
@@ -35,26 +34,10 @@ export const TextNode: NodeDefinition = {
     icon: IconCursorText,
     tags: ["Drawing", "Text"],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: createColor(),
-        },
-        {
-            id: "text",
-            type: "string",
-            defaultValue: "Hello !",
-        },
-        {
-            id: "position",
-            type: "vector2",
-            defaultValue: createVector2(200, 200),
-        },
-        {
-            id: "size",
-            type: "number",
-            defaultValue: 25,
-        },
+        Port.color(),
+        Port.string("text", "Hello !"),
+        Port.vector2("position", [200, 200]),
+        Port.number("size", 25),
         Port.dropdown("horizontal-align", HorizontalAlign),
         Port.dropdown("vertical-align", VerticalAlign),
         {

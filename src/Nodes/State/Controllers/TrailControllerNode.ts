@@ -19,14 +19,16 @@ export const TrailControllerNode: NodeDefinition = {
         Port.tick(),
         Port.reset(),
         Port.cacheId()],
-    dataOutputs: [Port["array-vector2"]("trail")],
+    dataOutputs: [
+        Port["array-vector2"]("trail")
+    ],
     tags: ["State"],
     settings: [
         SettingGenerator.number("count", 10, { constrains: [Constraints.Integer(), Constraints.GreaterThan(1)] }),
     ],
     ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), ["target"], [], [], ["trail"]),
     getData(portId, node, context) {
-         
+
         return readFromCacheWithVersion<any[]>(context, node, (current) => {
             current ||= [];
             const target = context.getInputValue(node, "target", node.dataInputs.target.type);

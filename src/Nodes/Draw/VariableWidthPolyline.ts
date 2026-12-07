@@ -1,7 +1,7 @@
 import { IconLine } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createColor, createVector2, Vector2 } from "../../Types/vectorDataType";
+import { Vector2 } from "../../Types/vectorDataType";
 import { toP5Color } from "../../Utils/math/colorUtils";
 import { vector2Perpendicular, vectorAddition, vectorLerp, vectorNormalize, vectorSubstraction } from "../../Utils/math/vectorUtils";
 
@@ -19,21 +19,9 @@ export const VariableWidthPolylineNode: NodeDefinition = {
     icon: IconLine,
     tags: ["Drawing"],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: createColor(0, 0, 0),
-        },
-        {
-            id: "points",
-            type: "array-vector2",
-            defaultValue: [createVector2(25, 0), createVector2(0, 0), createVector2(0, 25)],
-        },
-        {
-            id: "weight",
-            type: "array-number",
-            defaultValue: [createVector2(25, 0), createVector2(0, 0), createVector2(0, 25)],
-        },
+        Port.color(),
+        Port["array-vector2"]("points"),
+        Port["array-number"]("weight"),
         Port.dropdown("cap", CapType)
     ],
     dataOutputs: [Port.drawing2d("out")],

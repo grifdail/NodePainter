@@ -3,6 +3,7 @@ import { CylinderGeometry } from "three";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
+import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const CylinderGeometryNode: NodeDefinition = {
     id: "3D/Geometry/CylinderGeometry",
@@ -13,45 +14,13 @@ export const CylinderGeometryNode: NodeDefinition = {
         "3D", "Mesh"
     ],
     dataInputs: [
-        {
-            id: "side",
-            type: "number",
-            defaultValue: 6,
-            constrains: [
-                {
-                    id: "Integer",
-                    params: []
-                },
-                {
-                    id: "GreaterThan",
-                    params: [
-                        3
-                    ]
-                }
-            ]
-        },
-        {
-            id: "ratio",
-            type: "number",
-            defaultValue: 0.5,
-            alternateInput: "slider",
-            constrains: [
-                {
-                    id: "Clamp01",
-                    params: []
-                }
-            ]
-        },
-
+        Port.number("side", 6, [Constraints.Integer(), Constraints.GreaterThan(3)]),
+        Port.slider("ratio", 0.5),
         Port.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "output",
-            type: "mesh",
-            defaultValue: null
-        }
+        Port.mesh("output")
     ],
     settings: [],
     getData(portId, node, context) {

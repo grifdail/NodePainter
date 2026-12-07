@@ -21,7 +21,9 @@ export const ImageNode: NodeDefinition = {
         Port.Hidden.vector2("sourcePos", createVector2(0, 0)),
         Port.Hidden.vector2("sourceDim", createVector2(-1, -1)),
     ],
-    dataOutputs: [Port.drawing2d("out")],
+    dataOutputs: [
+        Port.drawing2d("out")
+    ],
     tags: ["Image"],
 
     settings: [

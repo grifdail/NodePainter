@@ -1,7 +1,7 @@
 import { IconPolygon } from "@tabler/icons-react";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
-import { createColor, createVector2 } from "../../Types/vectorDataType";
+import { createVector2 } from "../../Types/vectorDataType";
 import { toP5Color } from "../../Utils/math/colorUtils";
 
 export const PolygonNode: NodeDefinition = {
@@ -11,21 +11,14 @@ export const PolygonNode: NodeDefinition = {
     icon: IconPolygon,
     tags: ["Drawing"],
     dataInputs: [
-        {
-            id: "color",
-            type: "color",
-            defaultValue: createColor(0, 0, 0),
-        },
-        {
-            id: "points",
-            type: "array-vector2",
-            defaultValue: [createVector2(25, 0), createVector2(0, 0), createVector2(0, 25)],
-        },
+        Port.color(),
+        Port["array-vector2"]("points", [createVector2(25, 0), createVector2(0, 0), createVector2(0, 25)]),
         Port.Hidden.number("lineWidth", 0),
         Port.Hidden.bool("fill", true),
     ],
-    dataOutputs: [Port.drawing2d("out")],
-
+    dataOutputs: [
+        Port.drawing2d("out")
+    ],
     settings: [],
     getData(portId, node, context) {
         const color = context.getInputValueColor(node, "color");

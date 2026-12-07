@@ -2,6 +2,7 @@ import { IconAssembly } from "@tabler/icons-react";
 import { SettingGenerator } from "../../Components/Settings/SettingGenerator";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { portTypesWithTags } from "../../Types/PortTypeDefinitions";
+import { Port } from "../../Types/PortTypeGenerator";
 import { generateOnChangeType } from "../../Utils/graph/definition/changeTypeGenerator";
 import { Black, White } from "../../Utils/math/colorUtils";
 
@@ -12,12 +13,13 @@ export const SwitchNode: NodeDefinition = {
     alias: "Select If Conditional Ternary ?",
     tags: ["Logic"],
     dataInputs: [
-        { id: "condition", type: "bool", defaultValue: false },
-        { id: "true", type: "color", defaultValue: Black() },
-        { id: "false", type: "color", defaultValue: White() },
+        Port.bool("condition"),
+        Port.color("true", Black()),
+        Port.color("false", White())
     ],
-    dataOutputs: [{ id: "result", type: "color", defaultValue: Black() }],
-
+    dataOutputs: [
+        Port.color("result")
+    ],
     settings: [SettingGenerator.bool("evalall", false, { label: "Evaluate anyway", tooltip: "When this is true, both option will be evaluated" })],
     ...generateOnChangeType(portTypesWithTags(["common"]), ["true", "false"], ["result"]),
     getData: (portId, node, context) => {

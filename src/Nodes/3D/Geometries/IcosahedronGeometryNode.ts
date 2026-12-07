@@ -3,6 +3,7 @@ import { IcosahedronGeometry } from "three";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
+import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const IcosahedronGeometryNode: NodeDefinition = {
     id: "3D/Geometry/IcosahedronGeometry",
@@ -13,30 +14,12 @@ export const IcosahedronGeometryNode: NodeDefinition = {
         "3D", "Mesh"
     ],
     dataInputs: [
-        {
-            id: "detail",
-            type: "number",
-            defaultValue: 0,
-            constrains: [
-                {
-                    id: "Integer",
-                    params: []
-                },
-                {
-                    id: "Positive",
-                    params: []
-                }
-            ]
-        },
+        Port.number("detail", 6, [Constraints.Integer(), Constraints.Positive()]),
         Port.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "output",
-            type: "mesh",
-            defaultValue: null
-        }
+        Port.mesh("output")
     ],
     settings: [],
     getData(portId, node, context) {

@@ -25,8 +25,14 @@ export const StaticNode: NodeDefinition = {
     icon: IconArrowMerge,
     featureLevel: 101,
     description: "Compose an object from multiple object",
-    dataInputs: [Port.drawing2d("object-1"), Port.drawing2d("object-2"), Port.Hidden.cacheId()],
-    dataOutputs: [Port.drawing2d("out")],
+    dataInputs: [
+        Port.drawing2d("object-1"),
+        Port.drawing2d("object-2"),
+        Port.Hidden.cacheId()
+    ],
+    dataOutputs: [
+        Port.drawing2d("out")
+    ],
     tags: ["Misc"],
     settings: [
         {

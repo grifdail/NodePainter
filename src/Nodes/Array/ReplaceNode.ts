@@ -11,8 +11,14 @@ export const ReplaceNode: NodeDefinition = {
     description: "Return a copy of the array the element at a specific position replaced",
     icon: DoubleIconGen(IconList, IconBrackets),
     tags: ["Array"],
-    dataInputs: [Port["array-number"]("array"), Port.number("position"), Port.number("value")],
-    dataOutputs: [Port["array-number"]("out")],
+    dataInputs: [
+        Port["array-number"]("array"),
+        Port.number("position"),
+        Port.number("value")
+    ],
+    dataOutputs: [
+        Port["array-number"]("out")
+    ],
     settings: [],
     codeBlockType: "expression",
     ...generateOnChangeType(portTypesWithTags(["common"], ["array"]), ["value"], [], ["array"], ["out"]),

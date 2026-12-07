@@ -3,6 +3,7 @@ import { SphereGeometry } from "three";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
+import { Constraints } from "../../../Utils/ui/applyConstraints";
 
 export const SphereGeometryNode: NodeDefinition = {
     id: "3D/Geometry/SphereGeometry",
@@ -13,36 +14,12 @@ export const SphereGeometryNode: NodeDefinition = {
         "3D", "Mesh"
     ],
     dataInputs: [
-        {
-            id: "detail",
-            type: "vector2",
-            defaultValue: [
-                24,
-                24
-            ],
-            constrains: [
-                {
-                    id: "VecInteger",
-                    params: []
-                },
-                {
-                    id: "VecGreaterThan",
-                    params: [
-                        3
-                    ]
-                }
-            ]
-        },
-
+        Port.vector2("detail", [24, 24], [Constraints.VecInteger(), Constraints.VecGreaterThan(3)]),
         Port.cacheId(),
         Port.Hidden.version(),
     ],
     dataOutputs: [
-        {
-            id: "output",
-            type: "mesh",
-            defaultValue: null
-        }
+        Port.mesh("output")
     ],
     settings: [],
     getData(portId, node, context) {
