@@ -13,7 +13,9 @@ export const NoiseTextureNode: NodeDefinition = {
     label: "Noise Texture",
     icon: DoubleIconGen(IconGridDots, IconWaveSine),
     description: "Generate a static random noise texture",
-    dataInputs: [],
+    dataInputs: [
+
+    ],
     dataOutputs: [
         Port.image(),
     ],

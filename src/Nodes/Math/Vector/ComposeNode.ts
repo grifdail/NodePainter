@@ -17,7 +17,7 @@ export const ComposeNode: NodeDefinition = {
 
     ],
     dataOutputs: [
-        Port.vector2("vector"),
+        Port.vector2("out"),
     ],
 
     settings: [],

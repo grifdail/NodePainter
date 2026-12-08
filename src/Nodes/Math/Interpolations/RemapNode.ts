@@ -14,7 +14,7 @@ export const RemapNode: NodeDefinition = {
     description: "Remap a number from one interval to the other",
     featureLevel: 99,
     dataInputs: [
-        Port.slider("t"),
+        Port.number("t"),
         Port.number("inmin", -1),
         Port.number("inmax", 1),
         Port.number("outmin", 0),

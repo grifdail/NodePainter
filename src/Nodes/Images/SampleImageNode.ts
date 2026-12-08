@@ -1,12 +1,21 @@
 import { IconGizmo } from "@tabler/icons-react";
-import { SettingGenerator } from "../../Components/Settings/SettingGenerator";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
+import { PositioningMode } from "../../Types/PositioningMode";
 import { createColor, createVector2 } from "../../Types/vectorDataType";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 import { clamp01 } from "../../Utils/math/clamp01";
 import { trueMod } from "../../Utils/math/trueMod";
 import { vectorLerp, vectorScale } from "../../Utils/math/vectorUtils";
+
+export const LoopingMode = {
+    Loop: 0,
+    Clamp: 1
+}
+export const InterpolationMode = {
+    Point: 0,
+    Bilinear: 1
+}
 
 export const SampleImageNode: NodeDefinition = {
     id: "Shader/SampleImage",
@@ -17,17 +26,18 @@ export const SampleImageNode: NodeDefinition = {
     dataInputs: [
         Port.vector2("source", [0, 1]),
         Port.image(),
+        Port.dropdown("positioning", PositioningMode, PositioningMode.Relative),
+        Port.dropdown("loop", LoopingMode, LoopingMode.Loop),
+        Port.dropdown("interpolation", InterpolationMode, InterpolationMode.Bilinear),
         Port.cacheId(),
-        Port.version()
+        Port.version(),
     ],
     dataOutputs: [
         Port.color("out")
     ],
 
     settings: [
-        SettingGenerator.dropdown("coordinate", "relative", { options: ["absolute", "relative"] }),
-        SettingGenerator.dropdown("loop", "loop", { options: ["loop", "clamp"] }),
-        SettingGenerator.dropdown("interpolation", "points", { options: ["points", "bilinear"] })
+
     ],
     getData(portId, node, context) {
         const pixels = readFromCacheWithVersion<{ width: number, height: number, pixels: number[] }>(context, node, () => {
@@ -48,9 +58,12 @@ export const SampleImageNode: NodeDefinition = {
         })
         if (pixels) {
             const pt = context.getInputValueVector2(node, "source");
-            let coor = node.settings.coordinate === "absolute" ? createVector2(pt[0] / pixels.width, pt[1] / pixels.height) : pt;
-            coor = node.settings.coordinate === "clamp" ? [clamp01(coor[0]), clamp01(coor[1])] : [trueMod(coor[0], 1), trueMod(coor[1], 1)];
-            if (node.settings.interpolation === "bilinear") {
+            const positioning = context.getInputValueNumber(node, "positioning");
+            const loop = context.getInputValueNumber(node, "loop");
+            const interpolation = context.getInputValueNumber(node, "interpolation");
+            let coor = positioning === PositioningMode.Absolute ? createVector2(pt[0] / pixels.width, pt[1] / pixels.height) : pt;
+            coor = loop === LoopingMode.Clamp ? [clamp01(coor[0]), clamp01(coor[1])] : [trueMod(coor[0], 1), trueMod(coor[1], 1)];
+            if (interpolation === InterpolationMode.Bilinear) {
                 const coorX = Math.floor(coor[0] * pixels.width);
                 const coorY = Math.floor(coor[1] * pixels.height);
                 const i1 = (coorY * pixels.width + coorX) * 4;
@@ -71,10 +84,6 @@ export const SampleImageNode: NodeDefinition = {
                 )
                 return vectorScale(vectorLerp(c0, c1, ty), 1 / 256)
             } else {
-                const coorX = Math.round(coor[0] * pixels.width);
-                const coorY = Math.round(coor[1] * pixels.height);
-                const i1 = (coorY * pixels.width + coorX) * 4;
-                return vectorScale([pixels.pixels[i1 + 0], pixels.pixels[i1 + 1], pixels.pixels[i1 + 2], pixels.pixels[i1 + 3]], 1 / 256)
             }
         }
         return createColor();
