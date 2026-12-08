@@ -72,6 +72,7 @@ export type TreeStore = {
     sortAroundNode: (nodeId: string) => void;
     replaceInputs: (filter: (node: NodeData) => boolean, newPorts: PortDefinition[]) => void;
     replaceOutput: (filter: (node: NodeData) => boolean, newPorts: PortDefinition[]) => void;
+    reloadPort: (node: NodeData, def: NodeDefinition) => void;
     convertPortToNode(nodeId: string, id: string, role: PortRole): void;
     align: (nodeIds: string[], callback: (boundingBox: BoundingBox, nodes: { node: NodeData; boundingBox: BoundingBox }[]) => void) => void;
     loadSnipets: (snipets: Snippet, posX: number, posY: number, graph: string | undefined, callback: (arg: Record<string, string>) => void) => void;

@@ -32,6 +32,7 @@ export const NodeMenu = memo(function NodeMenu({ node, def }: { node: NodeData; 
     const resetNode = useTree((state) => state.resetNode);
     const sortAroundNode = useTree((state) => state.sortAroundNode);
     const executeCallback = useTree((state) => state.executeCallback);
+    const reloadPort = useTree((state) => state.reloadPort);
     const updateInputVisibility = useCallback((port: string) => {
         executeCallback(node.id, node => node.dataInputs[port].hidden = !node.dataInputs[port].hidden);
     }, [executeCallback, node])
@@ -65,6 +66,8 @@ export const NodeMenu = memo(function NodeMenu({ node, def }: { node: NodeData; 
                 }>
                 {() => {
                     const contextMenu = def.contextMenu && (typeof def.contextMenu === "function" ? def.contextMenu(node) : def.contextMenu);
+
+
                     return <><MenuItem
                         key="delete"
                         onClick={() => deleteNode(node.id)}>
@@ -80,6 +83,13 @@ export const NodeMenu = memo(function NodeMenu({ node, def }: { node: NodeData; 
                             onClick={() => resetNode(node.id)}>
                             Reset
                         </MenuItem>
+                        {
+                            !def.disablePortRefresh && <MenuItem
+                                key="Reload Port"
+                                onClick={() => reloadPort(node, def)}>
+                                Reload Port
+                            </MenuItem>
+                        }
                         <MenuItem
                             key="sortAround"
                             onClick={() => sortAroundNode(node.id)}>
@@ -160,7 +170,4 @@ export const NodeMenu = memo(function NodeMenu({ node, def }: { node: NodeData; 
         </foreignObject >
     );
 });
-function useMemo(arg0: () => boolean, arg1: NodeData[]) {
-    throw new Error("Function not implemented.");
-}
 

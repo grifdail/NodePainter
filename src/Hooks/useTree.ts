@@ -636,6 +636,24 @@ export const useTree = create<TreeStore>()((set, get) => {
             }
 
         },
+        reloadPort(node, def) {
+            set(p => {
+                return {
+                    nodes: {
+                        ...p.nodes,
+                        [node.id]: {
+                            ...p.nodes[node.id],
+                            dataInputs: {
+                                ...p.nodes[node.id].dataInputs,
+                                ...Object.fromEntries(def.dataInputs
+                                    .filter((port) => !node.dataInputs[port.id])
+                                    .map(p => [p.id, createPortConnection(p)]))
+                            }
+                        }
+                    }
+                }
+            })
+        },
         ...implementTreeStoreProxy(get, set)
     };
     return a;

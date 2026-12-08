@@ -15,7 +15,8 @@ export const NoiseNode: NodeDefinition = {
     dataInputs: [
         Port.vector2("pos", createVector2()),
         Port.vector2("scale", createVector2(1, 1)),
-        Port.number(["time", "seed"])
+        Port.number(["time", "seed"]),
+        Port.bool("positive", false)
     ],
     dataOutputs: [
         Port.number("result")
@@ -25,24 +26,27 @@ export const NoiseNode: NodeDefinition = {
     getData: (portId, node, context) => {
         if (portId === "result") {
             const seed = context.getInputValueNumber(node, "time");
+            const positive = context.getInputValueBoolean(node, "positive");
+            let n = 0;
             if (node.selectedType === "vector4") {
                 const pos = context.getInputValueVector4(node, "pos");
                 const scale = context.getInputValueVector4(node, "scale");
-                return noise4D(seed, pos[0] * scale[0], pos[1] * scale[1], pos[2] * scale[2], pos[3] * scale[3]);
+                n = noise4D(seed, pos[0] * scale[0], pos[1] * scale[1], pos[2] * scale[2], pos[3] * scale[3]);
             } else if (node.selectedType === "vector2") {
                 const pos = context.getInputValueVector2(node, "pos");
                 const scale = context.getInputValueVector2(node, "scale");
-                return noise2D(seed, pos[0] * scale[0], pos[1] * scale[1])
+                n = noise2D(seed, pos[0] * scale[0], pos[1] * scale[1])
             }
             else if (node.selectedType === "vector3") {
                 const pos = context.getInputValueVector3(node, "pos");
                 const scale = context.getInputValueVector3(node, "scale");
-                return noise3D(seed, pos[0] * scale[0], pos[1] * scale[1], pos[2] * scale[2])
+                n = noise3D(seed, pos[0] * scale[0], pos[1] * scale[1], pos[2] * scale[2])
             } else {
                 const pos = context.getInputValueNumber(node, "pos");
                 const scale = context.getInputValueNumber(node, "scale");
-                return noise2D(seed, pos * scale, 12.354);
+                n = noise2D(seed, pos * scale, 12.354);
             }
+            return positive ? (n * 0.5 + 0.5) : n;
         }
     },
 };

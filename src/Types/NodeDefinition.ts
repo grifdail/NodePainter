@@ -22,6 +22,7 @@ export type BaseNodeDefinition = {
     IsUnique?: boolean; //There can only be one of these node per sketch: Start, Custom Function Start & End, ect...
     description?: string;
     preventSnippet?: boolean;
+    disablePortRefresh?: boolean;
 
     /**
      * @TJS-ignore
