@@ -88,6 +88,8 @@ export type ScanlineEffectPostProcessLayer = {
     effectType: "PostProcess3D/ScanlineEffect",
     id: string,
     density: number,
+    opacity: number,
+    blendmode: number
 }
 
 
