@@ -391,6 +391,10 @@ const UPGRADES: UpgradeFunction[] = [
         return sketch;
     },
     (sketch) => addMissingSettings(["3D/Model/Mesh", "3D/Render"], sketch),
+    (sketch) => redefineNodes({
+        "Procedural/NoiseTexture": "Image/Generate/NoiseTexture",
+        "Procedural/PerlinNoiseTexture": "Image/Generate/PerlinTexture"
+    }, sketch)
 
 ];
 

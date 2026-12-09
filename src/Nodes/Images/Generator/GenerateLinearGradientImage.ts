@@ -12,7 +12,7 @@ import { vectorMultiplication } from "../../../Utils/math/vectorUtils";
 
 export const GenerateLinearGradientImage: NodeDefinition = {
     id: "Image/Generate/LinearGradient",
-    label: "Generate Linear Gradient Image",
+    label: "Generate Linear Gradient Texture",
     description: "Create an image based on a linear gradients",
     icon: IconPhoto,
     dataInputs: [
