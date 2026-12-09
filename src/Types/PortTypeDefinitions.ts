@@ -527,6 +527,10 @@ export const ArrayPortTypeDefinitions: { [key in ArrayPortType]: PortTypeDefinit
     })
 ) as any;
 
+ArrayPortTypeDefinitions["array-drawing2d"].convert.drawing2d = (v) => {
+    return () => v.forEach((v: (() => void) | undefined) => v?.())
+}
+
 export const PortTypeDefinitions: { [key in PortType]: PortTypeDefinition } = {
     ...BasePortTypeDefinitions,
     ...ArrayPortTypeDefinitions,
