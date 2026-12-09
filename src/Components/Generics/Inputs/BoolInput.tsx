@@ -19,6 +19,41 @@ const BoolDiv = styled.div`
   &:hover {
     background: var(--color-selected);
   }
+
+  input {
+    appearance: none;
+    min-width: 50px;
+    height:24px;
+    border-radius: 24px ;
+    background: transparent;
+    position: relative;
+    cursor:pointer;
+    border: 3px solid var(--color-property, var(--color-text));
+    transition: background 0.3s ease-in-out;
+
+    &::after {
+        content:"";
+        width: 24px;
+        aspect-ratio:1;
+        display: block;
+        position: absolute;
+        left: -3px;
+        top: -3px;
+        border-radius: 20px ;
+        transition: all 0.3s ease-in-out;
+        border: 3px solid var(--color-property, var(--color-text));
+        box-sizing: border-box;
+        background: white;
+    }
+     &:checked {
+        background: var(--color-property, var(--color-text-minor));
+        
+    }
+    &:checked::after {
+        left: calc(100% - 24px + 3px);
+        //background:var(--color-property);
+    }
+  }
 `;
 
 export function BoolInput({ onChange, value, disabled }: InputProps<boolean>) {

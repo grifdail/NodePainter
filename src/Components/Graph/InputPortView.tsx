@@ -32,7 +32,7 @@ const ImprovedFieldSet = styled(Fieldset)`
     cursor: pointer;
   }
 
-  & input:last-of-type, ${ColorInputDiv} {
+  & input:last-of-type:not([type="checkbox"]), ${ColorInputDiv} {
      border-radius: var(--padding-small) 24px 24px var(--padding-small);
   }
 
