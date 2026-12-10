@@ -5,6 +5,7 @@ import { GenerateLinearGradientImage } from "./GenerateLinearGradientImage";
 import { GenerateRadialGradientImage } from "./GenerateRadialGradientTexture";
 import { NoiseTextureNode } from "./NoiseTextureNode";
 import { PerlinNoiseTextureNode } from "./PerlinNoiseTextureNode";
+import { ProceduralTextureNode } from "./ProceduralTextureNoise";
 
 
 export const GenerateImageNodes = [
@@ -15,4 +16,5 @@ export const GenerateImageNodes = [
     GenerateRadialGradientImage,
     NoiseTextureNode,
     PerlinNoiseTextureNode,
+    ProceduralTextureNode,
 ]
