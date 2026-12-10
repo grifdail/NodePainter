@@ -59,7 +59,7 @@ export const ModelUploadSetting: SettingComponent<MeshUploadSettingDefinition> =
 
         return (
             <Body>
-                {value === undefined && (
+                {!value && (
                     <div
                         className="file"
                         {...getRootProps()}>
@@ -67,7 +67,7 @@ export const ModelUploadSetting: SettingComponent<MeshUploadSettingDefinition> =
                         <IconFileUpload />
                     </div>
                 )}
-                {value != null && <div className="loaded">loaded {value.name}</div>}
+                {value && <div className="loaded">loaded {value.name}</div>}
 
                 <ButtonGroup hidden={value !== null}>
                     <Button
