@@ -1,0 +1,77 @@
+import { IconPhoto } from "@tabler/icons-react";
+import { SettingGenerator } from "../../../Components/Settings/SettingGenerator";
+import { ImageData } from "../../../Types/ImageData";
+import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
+import { PositioningMode } from "../../../Types/PositioningMode";
+import { readFromCacheWithVersion } from "../../../Utils/graph/execution/blackboardCache";
+import { computeResolution } from "../../../Utils/graph/execution/computeResolution";
+import { toHex } from "../../../Utils/math/colorUtils";
+import { vectorMultiplication } from "../../../Utils/math/vectorUtils";
+
+
+export const GenerateConicGradientImage: NodeDefinition = {
+    id: "Image/Generate/ConicGradient",
+    label: "Generate Conic Gradient Texture",
+    description: "Create an image based on a Conic gradients",
+    icon: IconPhoto,
+
+    dataInputs: [
+        Port.gradient("gradient"),
+        Port.vector2("center", [0.5, 0.5]),
+        Port.number("angle", 0),
+        Port.dropdown("position", PositioningMode, PositioningMode.Relative),
+        Port.Hidden.cacheId(),
+        Port.Hidden.version()
+    ],
+    dataOutputs: [
+        Port.image("output")
+    ],
+    tags: ["Image", "Color"],
+    settings: [
+        SettingGenerator.resolution("resolution", { mode: "static", width: 256, height: 256 })
+    ],
+    getData(portId, node, context) {
+        const resolution = computeResolution(context, context.getSetting(node, "resolution"));
+        const gradient = context.getInputValueGradient(node, "gradient");
+        const positioning = context.getInputValueNumber(node, "position");
+        const angle = context.getInputValueNumber(node, "angle");
+        const center = vectorMultiplication(context.getInputValueVector2(node, "center"), positioning === PositioningMode.Relative ? resolution : [1, 1]);
+
+        const data = readFromCacheWithVersion<[ImageData, CanvasRenderingContext2D]>(context, node, (previous) => {
+            if (!previous) {
+                const canvas = document.createElement("canvas");
+                canvas.width = resolution[0];
+                canvas.height = resolution[1];
+                const ctx = canvas.getContext("2d");
+                if (ctx === null) {
+                    throw new Error("Cannot create canvas");
+                }
+                const img = new ImageData({
+                    canvas: {
+                        elt: canvas,
+                        width: canvas.width,
+                        height: canvas.height
+                    }
+                })
+                previous = [img, ctx]
+            }
+            const [img, ctx] = previous;
+            ctx.clearRect(0, 0, resolution[0], resolution[1])
+            const ctxGrad = ctx.createConicGradient(angle, center[0], center[1]);
+            gradient.forEach((stop) => {
+                ctxGrad.addColorStop(stop.pos, toHex(stop.color, true));
+            });
+            ctx.fillStyle = ctxGrad;
+            ctx.fillRect(0, 0, resolution[0], resolution[1]);
+            ctx.fillStyle = "";
+            return [img, ctx]
+        })
+        const [img] = data;
+
+        return img;
+    },
+
+
+};
+
