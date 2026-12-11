@@ -19,7 +19,8 @@ export type NodeTags = "Math"
     | "Noise"
     | "Dictionary"
     | "PostProcess"
-    | "Geometry";
+    | "Geometry"
+    | "SDF";
 
 export const NodeTagPriority: { [key in NodeTags]?: number } = {
     Misc: 100,

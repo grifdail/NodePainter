@@ -14,6 +14,7 @@
         "@testing-library/jest-dom": "^5.17.0",
         "@testing-library/react": "^13.4.0",
         "@testing-library/user-event": "^13.5.0",
+        "@thi.ng/geom-isoline": "^2.1.234",
         "@types/d3-delaunay": "^6.0.4",
         "@types/jest": "^27.5.2",
         "@types/p5": "^1.7.4",

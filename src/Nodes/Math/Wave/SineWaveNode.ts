@@ -33,7 +33,6 @@ export const SineWaveNode: NodeDefinition = {
                 const frequency = node.dataInputs.frequency.ownValue as number
                 const amplitude = node.dataInputs.amplitude.ownValue as number
                 const positive = node.dataInputs.positive.ownValue as boolean
-                console.log(phase, frequency, amplitude, positive)
                 return sineWaveFunction(t, phase, frequency, positive, amplitude)
             }
         }

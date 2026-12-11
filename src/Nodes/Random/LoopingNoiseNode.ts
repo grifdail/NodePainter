@@ -18,6 +18,7 @@ export const LoopingNoiseNode: NodeDefinition = createMultiTypeNodeDefinition({
             Port.number("scale", 1),
             Port.vector2("offset", [0, 0]),
             Port.number("seed", 0),
+            Port.bool("positive", false)
         ],
         dataOutputs: [
             Port.number("result")
@@ -27,8 +28,10 @@ export const LoopingNoiseNode: NodeDefinition = createMultiTypeNodeDefinition({
             const scale = context.getInputValueNumber(node, "scale");
             const offset = context.getInputValueVector2(node, "offset");
             const seed = context.getInputValueNumber(node, "seed");
+            const positive = context.getInputValueBoolean(node, "positive");
 
-            return noise2D(seed, offset[0] + Math.cos(pos * Math.PI * 2) * scale, offset[1] + Math.sin(pos * Math.PI * 2) * scale)
+            const n = noise2D(seed, offset[0] + Math.cos(pos * Math.PI * 2) * scale, offset[1] + Math.sin(pos * Math.PI * 2) * scale)
+            return positive ? (n * 0.5 + 0.5) : n;
         },
     },
     vector2: {
@@ -37,6 +40,7 @@ export const LoopingNoiseNode: NodeDefinition = createMultiTypeNodeDefinition({
             Port.vector2("scale", [1, 1]),
             Port.vector4("offset", [0, 0, 0, 0]),
             Port.number("seed", 0),
+            Port.bool("positive", false)
         ],
         dataOutputs: [
             Port.number("result")
@@ -46,12 +50,15 @@ export const LoopingNoiseNode: NodeDefinition = createMultiTypeNodeDefinition({
             const scale = context.getInputValueVector2(node, "scale");
             const offset = context.getInputValueVector4(node, "offset");
             const seed = context.getInputValueNumber(node, "seed");
+            const positive = context.getInputValueBoolean(node, "positive");
 
-            return noise4D(seed,
+
+            const n = noise4D(seed,
                 offset[0] + Math.cos(pos[0] * Math.PI * 2) * scale[0],
                 offset[1] + Math.sin(pos[0] * Math.PI * 2) * scale[0],
                 offset[2] + Math.cos(pos[1] * Math.PI * 2) * scale[1],
                 offset[3] + Math.sin(pos[1] * Math.PI * 2) * scale[1])
+            return positive ? (n * 0.5 + 0.5) : n;
         }
 
     },

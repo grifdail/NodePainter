@@ -106,6 +106,17 @@ export function vectorScale<T extends Vector>(a: T, b: number): T {
 }
 
 /**
+ * Add a scalar value to every component of a vector
+ * @param a 
+ * @param b 
+ * @returns 
+ */
+
+export function vectorAddScalar<T extends Vector>(a: T, b: number): T {
+    return vectorMap(a, (value) => value + b);
+}
+
+/**
  * Restrict a vector magnitude so that it is never longer than 'magnitude'
  * @param a 
  * @param magnitude 

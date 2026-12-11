@@ -394,6 +394,9 @@ const UPGRADES: UpgradeFunction[] = [
     (sketch) => redefineNodes({
         "Procedural/NoiseTexture": "Image/Generate/NoiseTexture",
         "Procedural/PerlinNoiseTexture": "Image/Generate/PerlinTexture"
+    }, sketch),
+    (sketch) => redefineNodes({
+        "Math/SDF/Circle": "Math/SDF/Shape",
     }, sketch)
 
 ];
