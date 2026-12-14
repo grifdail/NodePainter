@@ -68,6 +68,7 @@ export type TreeStore = {
     setSketchName: (name: string) => void;
     freeSpace: (direction: EDirection, amount: number, offsetX: number, offsetY: number) => void;
     createBlackboardNode: (port: BlackboardPortData[], name: string, x: number, y: number, pairedNode: string) => void;
+    createDecomposeNode: (port: PortDefinition[], name: string, x: number, y: number) => void;
     dangerouselyUpdateNode: (nodeId: string, cb: (node: NodeData) => void) => void;
     sortAroundNode: (nodeId: string) => void;
     replaceInputs: (filter: (node: NodeData) => boolean, newPorts: PortDefinition[]) => void;

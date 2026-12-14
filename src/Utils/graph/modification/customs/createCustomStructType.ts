@@ -32,11 +32,7 @@ export function createCustomStructType(ports: PortDefinition[], name: string, st
         label: `Decompose ${name}`,
         tags: ["Custom"],
         dataInputs: [
-            {
-                id: "struct",
-                type: "struct",
-                defaultValue: PortTypeDefinitions["struct"].createDefaultValue(),
-            },
+            ...DecomposeStruct.dataInputs,
         ],
         dataOutputs: structuredClone(ports),
         settings: [...DecomposeStruct.settings, SettingGenerator.hidden("structId", name)],

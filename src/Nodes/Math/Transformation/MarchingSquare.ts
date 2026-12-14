@@ -40,6 +40,19 @@ const createIndexNode = ({ id, positionX, positionY }: NodeData): void => {
     }, 10);
 };
 
+const createStructNode = ({ id, positionX, positionY }: NodeData): void => {
+    setTimeout(() => {
+        useTree.getState().createDecomposeNode(
+            [
+                Port["array-vector2"]("lines")
+            ],
+            "Decompose Marching Cube Poligon",
+            positionX + 400,
+            positionY,
+        );
+    }, 10);
+};
+
 export const MarchingSquareNode: NodeDefinition = {
     id: "Math/Transformation/MarchingSquare",
     description: "Return a line that approximate a value on a field",
@@ -56,15 +69,25 @@ export const MarchingSquareNode: NodeDefinition = {
     ],
 
     codeBlockType: "expression",
-    settings: [{
-        id: "buttons",
-        type: "button",
-        button: {
-            label: "Create index node",
-            icon: IconPlus,
-            onClick: createIndexNode,
+    settings: [
+        {
+            id: "buttons",
+            type: "button",
+            button: {
+                label: "Create index node",
+                icon: IconPlus,
+                onClick: createIndexNode,
+            },
+        }, {
+            id: "buttons2",
+            type: "button",
+            button: {
+                label: "Create struct decompose node",
+                icon: IconPlus,
+                onClick: createStructNode,
+            },
         },
-    }
+
     ],
     getData: (portId, node, context) => {
         const size = context.getInputValueVector2(node, "size");

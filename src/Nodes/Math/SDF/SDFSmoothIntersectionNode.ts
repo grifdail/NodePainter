@@ -1,11 +1,13 @@
 import { IconLine } from "@tabler/icons-react";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
+import { smoothUnion } from "./SDFSmoothUnionNode";
 
-export const SDFSmoothUnionNode: NodeDefinition = {
-    id: "Math/SDF/SmoothUnion",
-    label: "SDF Smooth Union",
-    description: "Return the signed distance from the point to a circle",
+export const SDFSmoothIntersectionNode: NodeDefinition = {
+    id: "Math/SDF/SmoothIntersection",
+    alias: "Smooth Intersection SDF",
+    label: "Smooth Intersection",
+    description: "Approximate the maximum value of two value. Usefull in SDF.",
     icon: IconLine,
     featureLevel: 0,
     tags: ["Math", "Geometry", "SDF"],
@@ -13,7 +15,6 @@ export const SDFSmoothUnionNode: NodeDefinition = {
         Port.number("a", 0),
         Port.number("b", 0),
         Port.number("k", 0),
-
     ],
     dataOutputs: [
         Port.number("out"),
@@ -25,8 +26,6 @@ export const SDFSmoothUnionNode: NodeDefinition = {
         const b = context.getInputValueNumber(node, "b");
         let k = context.getInputValueNumber(node, "k");
 
-        k *= 2.0;
-        const x = b - a;
-        return 0.5 * (a + b - Math.sqrt(x * x + k * k));
+        return -smoothUnion(-a, -b, k)
     },
 };

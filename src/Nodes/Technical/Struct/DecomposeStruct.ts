@@ -1,6 +1,7 @@
 import { IconPackageImport } from "@tabler/icons-react";
 import { SettingGenerator } from "../../../Components/Settings/SettingGenerator";
 import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { Port } from "../../../Types/PortTypeGenerator";
 
 export const DecomposeStruct: NodeDefinition = {
     id: "Technical/Struct/Decompose",
@@ -9,10 +10,17 @@ export const DecomposeStruct: NodeDefinition = {
     hideInLibrary: true,
     icon: IconPackageImport,
     tags: [],
-    dataInputs: [],
+    dataInputs: [
+        Port.struct()
+    ],
     dataOutputs: [],
     settings: [
-        SettingGenerator.bool("disable check", false, { tooltip: "If this is true, this node will result in an error if the input struct isn't of the valid type" })
+        SettingGenerator.bool("disable check", false, {
+            tooltip: "If this is true, this node will result in an error if the input struct isn't of the valid type",
+            isVisible(node, value, settingDef, nodeDef) {
+                return node.settings.structId
+            },
+        })
     ],
     preventSnippet: true,
     getData: (portId, node, context) => {

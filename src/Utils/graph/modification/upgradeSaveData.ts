@@ -397,7 +397,13 @@ const UPGRADES: UpgradeFunction[] = [
     }, sketch),
     (sketch) => redefineNodes({
         "Math/SDF/Circle": "Math/SDF/Shape",
-    }, sketch)
+    }, sketch),
+    (sketch) => redefineNodes({
+        "Math/SDF/SmoothMinimum": "Math/SDF/SmoothUnion",
+    }, sketch),
+    (sketch) => redefineNodes({
+        "Math/SDF/SmoothMinimum": "Math/SDF/SmoothUnion",
+    }, sketch),
 
 ];
 

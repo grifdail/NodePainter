@@ -11,6 +11,7 @@ import { CustomFunction } from "../Nodes/Technical/CustomFunction/CustomFunction
 import { RenderShader } from "../Nodes/Technical/ImageEffectShader/RenderShader";
 import { ShaderMaterialNode } from "../Nodes/Technical/MaterialShader/ShaderMaterial";
 import { CustomSimulation } from "../Nodes/Technical/Simulation/CustomSimulation";
+import { DecomposeStruct } from "../Nodes/Technical/Struct/DecomposeStruct";
 import { BoundingBox } from "../Types/BoundingBox";
 import { EDirection } from "../Types/EDirection";
 import { NodeCollection } from "../Types/NodeCollection";
@@ -471,6 +472,21 @@ export const useTree = create<TreeStore>()((set, get) => {
             });
             newNodeData.pairedNode = pairedNode;
             newNodeData.settings.blackboardData = Object.fromEntries(ports.map((port) => [port.id, port]));
+            set((state) => ({ nodes: { ...state.nodes, [newNodeData.id]: newNodeData } }));
+        },
+        createDecomposeNode(ports, name, x, y) {
+            const newNodeData = createNodeData(get().getNodeTypeDefinition(DecomposeStruct.id), x, y);
+            newNodeData.graph = get().editedGraph;
+            newNodeData.label = name;
+            ports.forEach((element) => {
+                newNodeData.dataOutputs[element.id] = {
+                    id: element.id,
+                    label: element.label || element.id,
+                    type: element.type,
+                    defaultValue: PortTypeDefinitions[element.type].createDefaultValue(),
+                };
+            });
+
             set((state) => ({ nodes: { ...state.nodes, [newNodeData.id]: newNodeData } }));
         },
         dangerouselyUpdateNode(nodeId, cb) {

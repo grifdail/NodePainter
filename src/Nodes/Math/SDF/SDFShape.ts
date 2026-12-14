@@ -6,7 +6,7 @@ import { PortDefinition } from "../../../Types/PortDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 import { createVector2, createVector3, Vector2 } from "../../../Types/vectorDataType";
 import { clamp } from "../../../Utils/math/clamp01";
-import { vectorAbsolute, vectorAddScalar, vectorDotProduct, vectorMagnitude, vectorMax, vectorMultiplication, vectorScale, vectorSquareMagnitude, vectorSubstraction } from "../../../Utils/math/vectorUtils";
+import { vector2Rotate, vectorAbsolute, vectorAddScalar, vectorDotProduct, vectorMagnitude, vectorMax, vectorMultiplication, vectorScale, vectorSquareMagnitude, vectorSubstraction } from "../../../Utils/math/vectorUtils";
 
 const { abs, sign, sqrt, min, max, round } = Math;
 
@@ -137,6 +137,7 @@ const Shapes: Record<string, ShapeData> = {
 const BasePorts = [
     Port.vector2("pos", createVector2(0, 0)),
     Port.vector2("center", [0.5, 0.5]),
+    Port.number("angle", 0),
     Port.number("scale", 0),
 ]
 
@@ -160,10 +161,8 @@ export const SDFShapeNode: NodeDefinition = {
             options: Object.keys(Shapes),
             onChange(node, newValue, oldValue, definitions, nodeDef) {
                 const n = Shapes[newValue];
-                console.log(n);
                 if (n) {
                     const newPorts = [...BasePorts, ...n.inputs]
-                    console.log(newPorts);
                     useTree.getState().replaceInputs(n => n.id === node.id, newPorts)
                 }
             },
@@ -174,12 +173,14 @@ export const SDFShapeNode: NodeDefinition = {
         const pos = context.getInputValueVector2(node, "pos");
         const center = context.getInputValueVector2(node, "center");
         const scale = context.getInputValueNumber(node, "scale");
+        const angle = context.getInputValueNumber(node, "angle");
 
         const p = createVector2((center[0] - pos[0]) * scale, (center[1] - pos[1]) * scale);
+        const pr = vector2Rotate(p, angle)
         const n = Shapes[node.settings.shape];
         if (n) {
             const args = n.inputs.map(i => context.getInputValue(node, i.id, i.type));
-            return n.f(p, ...args) / scale;
+            return n.f(pr, ...args) / scale;
         } else {
             return 0;
         }

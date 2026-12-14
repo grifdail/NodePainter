@@ -254,6 +254,20 @@ export function vectorMin<T extends Vector>(a: T, b: T): T {
     return vectorBimap(a, b, (b, a) => Math.min(a, b))
 }
 
+/**
+ * Return a vector composed of the minimum of each of the two vector coordinate
+ *
+ * @param a 
+ * @param b 
+ */
+export function vector2Rotate(a: Vector2, b: number): Vector2 {
+    const cos = Math.cos(b);
+    const sin = Math.sin(b);
+    return createVector2(a[0] * cos - a[1] * sin, a[0] * sin + a[1] * cos);
+}
+
+
+
 export function vectorComponentSquareRoot<T extends Vector>(a: T): T {
     return vectorMap(a, (b, a) => Math.max(a, b))
 }
