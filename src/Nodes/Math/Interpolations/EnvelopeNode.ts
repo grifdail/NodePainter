@@ -1,9 +1,10 @@
 import { IconEaseInOut } from "@tabler/icons-react";
+import { EnvelopeSetting } from "../../../Components/Settings/EnvelopeSetting";
 import { createDefaultEnvelope, EnvelopeData, interpolateEnvelope } from "../../../Types/EnvelopeData";
-import { NodeDefinition } from "../../../Types/NodeDefinition";
+import { NodeDefinitionWithOwnSetting } from "../../../Types/NodeDefinition";
 import { Port } from "../../../Types/PortTypeGenerator";
 
-export const EnvelopeNode: NodeDefinition = {
+export const EnvelopeNode: NodeDefinitionWithOwnSetting = {
     id: "Math/Interpolation/Envelope",
     label: "Envelope",
     alias: "Curve",
@@ -17,7 +18,7 @@ export const EnvelopeNode: NodeDefinition = {
     settings: [
         {
             id: "envelope",
-            type: "envelope",
+            type: "own-setting",
             defaultValue: createDefaultEnvelope(),
         },
     ],
@@ -26,4 +27,6 @@ export const EnvelopeNode: NodeDefinition = {
         const pos = context.getInputValueNumber(node, "pos");
         return interpolateEnvelope(envelope, pos);
     },
+    SettingUI: EnvelopeSetting.SettingUI,
+    getSettingSize: EnvelopeSetting.getSettingSize
 };

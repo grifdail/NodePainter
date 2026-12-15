@@ -7,7 +7,7 @@ import { Easing, EasingFunctionType } from "../../libs/easing";
 import { EasingIcon } from "../../libs/EasingIcon";
 import { createDefaultEnvelopeStop, EnvelopeData, EnvelopeStop, interpolateEnvelope } from "../../Types/EnvelopeData";
 import { SettingComponent } from "../../Types/SettingComponent";
-import { EnvelopeSettingDefinition } from "../../Types/SettingDefinition";
+import { EnvelopeSettingDefinition, OwnSettingDefinition } from "../../Types/SettingDefinition";
 import { SettingProps } from "../../Types/SettingProps";
 import { moveUpArray } from "../../Utils/misc/moveUpArray";
 import { calculateSVGPathForMathFunction } from "../../Utils/ui/calculateSVGPathForMathFunction";
@@ -57,8 +57,8 @@ const ColorList = styled.ul`
   }
 `;
 
-export const EnvelopeSetting: SettingComponent<EnvelopeSettingDefinition> = {
-    UI: function GradientSetting({ onChange, value, def }: SettingProps<EnvelopeSettingDefinition>) {
+export const EnvelopeSetting: SettingComponent<OwnSettingDefinition> = {
+    SettingUI: function GradientSetting({ onChange, value, def }: SettingProps<OwnSettingDefinition>) {
         const list = value as EnvelopeData;
 
         function onChangeHeight(i: number, value: any): void {
@@ -136,7 +136,7 @@ export const EnvelopeSetting: SettingComponent<EnvelopeSettingDefinition> = {
             </div>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 32 * value.length + 50 + 108 + 10;
     }
 }

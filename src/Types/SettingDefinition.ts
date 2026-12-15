@@ -1,7 +1,6 @@
 import { Icon } from "@tabler/icons-react";
 import { EasingFunctionType } from "../libs/easing";
 import { AnimationSequenceData } from "../Utils/animationSequence/AnimationSequenceData";
-import { TimelineData } from "../Utils/timeline/TimelineData";
 import { ConstrainDeclaration } from "../Utils/ui/applyConstraints";
 import { CodeBlock } from "./CodeBlock/CodeBlock";
 import { JavascriptFunction } from "./CodeBlock/JavascriptFunction";
@@ -71,6 +70,7 @@ export type ImageUploadSettingDefinition = BaseSettingDefinition & {
 };
 export type ImagePreviewSettingDefinition = BaseSettingDefinition & {
     type: "image-preview";
+    getImage: (node: NodeData) => string
 };
 export type ImagePaintSettingDefinition = BaseSettingDefinition & {
     type: "image-paint";
@@ -178,16 +178,12 @@ export type SeedSettingDefinition = BaseSettingDefinition & {
     defaultValue: SeedSettingData;
 };
 
-export type TimelineSettingDefinition = BaseSettingDefinition & {
-    type: "timeline";
-    defaultValue: TimelineData;
-};
 
-export type GoogleFontSettingDefinition = BaseSettingDefinition & {
-    type: "google-font";
-    defaultValue: string;
-};
 
+export type OwnSettingDefinition = BaseSettingDefinition & {
+    type: "own-setting";
+    defaultValue?: any;
+};
 
 
 export type SettingDefinition =
@@ -195,35 +191,39 @@ export type SettingDefinition =
     | Vector2SettingDefinition
     | DropdownSettingDefinition
     | ImageSelectSettingDefinition
-    | PaletteSettingDefinition
-    | ColorPairingSettingDefinition
     | BoolSettingDefinition
-    | GradientSettingDefinition
-    | ImageUploadSettingDefinition
-    | ImagePaintSettingDefinition
-    | FlipbookAnimationSettingDefinition
     | ImagePreviewSettingDefinition
-    | EnvelopeSettingDefinition
     | StringSettingDefinition
     | TextAreaSettingDefinition
     | HiddenSettingDefinition
     | ButtonSettingDefinition
-    | TimelineSettingDefinition
-    | MeshUploadSettingDefinition
     | EasingPreviewSettingDefinition
-    | CodeBlockSettingDefinition
-    | JavascriptFunctionSettingDefinition
-    | PathSettingDefinition
-    | BezierPathSettingDefinition
     | GroupSettingDefinition
-    | GraphAreaSettingDefinition
-    | AnimationSequenceSettingDefinition
     | ResolutionSettingDefinition
     | SeedSettingDefinition
     | CurvePreviewSettingDefinition
-    | GoogleFontSettingDefinition
-    | PointsSettingDefinition;
-
+    | OwnSettingDefinition
+    //
+    /*
+    | ImageUploadSettingDefinition
+    | PaletteSettingDefinition
+    | ColorPairingSettingDefinition
+    | GradientSettingDefinition
+    | EnvelopeSettingDefinition
+    | MeshUploadSettingDefinition
+    | PathSettingDefinition
+    | BezierPathSettingDefinition
+    | GraphAreaSettingDefinition
+    | PointsSettingDefinition
+    //
+    | ImagePaintSettingDefinition
+    | FlipbookAnimationSettingDefinition
+    | TimelineSettingDefinition
+    | CodeBlockSettingDefinition
+    | JavascriptFunctionSettingDefinition
+    | AnimationSequenceSettingDefinition
+    */
+    ;
 export type SettingType = SettingDefinition["type"];
 
 

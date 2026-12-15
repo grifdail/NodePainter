@@ -1,9 +1,10 @@
 import { IconFileText } from "@tabler/icons-react";
+import { GoogleFontSetting } from "../../Components/Settings/GoogleFontSettingsComponents";
 import { SettingGenerator } from "../../Components/Settings/SettingGenerator";
-import { NodeDefinition } from "../../Types/NodeDefinition";
+import { NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 
-export const WebFontNode: NodeDefinition = {
+export const WebFontNode: NodeDefinitionWithOwnSetting = {
     id: "Text/WebFont",
     label: "Web Font",
     description: "Return the lenght of the text",
@@ -15,9 +16,12 @@ export const WebFontNode: NodeDefinition = {
     ],
     codeBlockType: "expression",
     settings: [
-        SettingGenerator["google-font"]("font", "roboto")
+        SettingGenerator["own-setting"]("font", "roboto")
+        //SettingGenerator["google-font"]("font", "roboto")
     ],
     getData: (portId, node, context) => {
         return context.getSetting(node, "font")
     },
+    getSettingSize: GoogleFontSetting.getSettingSize,
+    SettingUI: GoogleFontSetting.SettingUI
 };

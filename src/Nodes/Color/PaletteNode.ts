@@ -1,7 +1,8 @@
 import { IconColorSwatch } from "@tabler/icons-react";
+import { PaletteSetting } from "../../Components/Settings/PaletteSetting";
 import { useTree } from "../../Hooks/useTree";
 import { NodeData } from "../../Types/NodeData";
-import { ContextMenuData, NodeDefinition } from "../../Types/NodeDefinition";
+import { ContextMenuData, NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { PortDefinition } from "../../Types/PortDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 import { ColorPalette } from "../../Types/vectorDataType";
@@ -9,7 +10,7 @@ import { Black, White } from "../../Utils/math/colorUtils";
 
 const BASE_COLOR_PORT: PortDefinition = Port["array-color"]("color");
 
-export const PaletteNode: NodeDefinition = {
+export const PaletteNode: NodeDefinitionWithOwnSetting = {
     id: "Color/Palette",
     label: "Palette",
     description: "Pick a color from a palette",
@@ -20,7 +21,7 @@ export const PaletteNode: NodeDefinition = {
         BASE_COLOR_PORT,
     ],
     settings: [{
-        id: "palette", type: "palette", defaultValue: [Black(), White()], onChange(node, newValue, oldValue, definitions) {
+        id: "palette", type: "own-setting", defaultValue: [Black(), White()], onChange(node, newValue, oldValue, definitions) {
 
             refreshPort(newValue, node);
         },
@@ -49,6 +50,7 @@ export const PaletteNode: NodeDefinition = {
         return ctx;
 
     },
+    ...PaletteSetting
 };
 function refreshPort(newValue: any, node: NodeData) {
 

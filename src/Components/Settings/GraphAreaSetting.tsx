@@ -1,6 +1,6 @@
 import { SettingComponent } from "../../Types/SettingComponent";
 import { SettingProps } from "../../Types/SettingProps";
-import { GraphAreaSettingDefinition } from "../../Types/SettingDefinition";
+import { GraphAreaSettingDefinition, OwnSettingDefinition } from "../../Types/SettingDefinition";
 import { useCallback } from "react";
 import { Fieldset } from "../StyledComponents/Fieldset";
 import { BoolInput } from "../Generics/Inputs/BoolInput";
@@ -11,8 +11,8 @@ import { TextInput } from "../Generics/Inputs/TextInput";
 import { NODE_HEADER_HEIGHT, NODE_WIDTH } from "../Graph/NodeVisualConst";
 import { useTree } from "../../Hooks/useTree";
 
-export const GraphAreaSetting: SettingComponent<GraphAreaSettingDefinition> = {
-    UI: function GraphAreaSetting({ onChange, value, def, node }: SettingProps<GraphAreaSettingDefinition>) {
+export const GraphAreaSetting: SettingComponent<OwnSettingDefinition> = {
+    SettingUI: function GraphAreaSetting({ onChange, value, def, node }: SettingProps<OwnSettingDefinition>) {
         const area = value as GraphArea;
 
         const setWidth = useCallback(
@@ -81,10 +81,10 @@ export const GraphAreaSetting: SettingComponent<GraphAreaSettingDefinition> = {
             </div>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 150;
     },
-    initializeValue(clonedValue, setting) {
+    getInitialSettingValue(clonedValue, setting) {
         return ({ name: "", relative: true, x: -400, y: -400, width: 400, height: 400, color: [0, 0.3, 0.9, 0.8] });
     },
 };

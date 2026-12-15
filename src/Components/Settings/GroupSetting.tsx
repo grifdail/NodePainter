@@ -31,7 +31,7 @@ const RotatingIcon = styled(IconTriangle) <{ reversed?: boolean }>`
 `;
 
 export const GroupSetting: SettingComponent<GroupSettingDefinition> = {
-    UI: function ({ onChange, value, def, node, nodeDef: nodeDefinition }: SettingProps<GroupSettingDefinition>) {
+    SettingUI: function ({ onChange, value, def, node, nodeDef: nodeDefinition }: SettingProps<GroupSettingDefinition>) {
         const open = value._open;
 
         const toggle = () => onChange({ ...value, _open: !value._open });
@@ -67,13 +67,13 @@ export const GroupSetting: SettingComponent<GroupSettingDefinition> = {
             </MainDiv>
         );
     },
-    getSize: function (value, setting): number {
+    getSettingSize: function (value, setting): number {
         if (value._open) {
-            return 32 + setting.settings.reduce((prev, def) => prev + SettingComponents[def.type].getSize(value[def.id], def as any) + 4, 0);
+            return 32 + setting.settings.reduce((prev, def) => prev + SettingComponents[def.type].getSettingSize(value[def.id], def as any) + 4, 0);
         }
         return 32;
     },
-    initializeValue(clonedValue, setting) {
+    getInitialSettingValue(clonedValue, setting) {
         return { ...createSettingObjectForSettingDefinition(setting.settings), _open: false };
     },
 };

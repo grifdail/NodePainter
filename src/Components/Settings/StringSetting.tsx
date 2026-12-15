@@ -5,7 +5,7 @@ import { TextInput } from "../Generics/Inputs/TextInput";
 import { StringSettingDefinition } from "../../Types/SettingDefinition";
 
 export const StringSetting: SettingComponent<StringSettingDefinition> = {
-    UI: function ({ onChange, value, def }: SettingProps<StringSettingDefinition>) {
+    SettingUI: function ({ onChange, value, def }: SettingProps<StringSettingDefinition>) {
         return (
             <Fieldset
                 label={def.label || def.id}
@@ -15,7 +15,7 @@ export const StringSetting: SettingComponent<StringSettingDefinition> = {
                 passtrough={{ constrains: def.constrains }}></Fieldset>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 34;
     }
 };

@@ -7,8 +7,8 @@ import { Button } from "../Generics/Button";
 import { ButtonGroup } from "../StyledComponents/ButtonGroup";
 import { Vector2 } from "../../Types/vectorDataType";
 
-export const PointsSetting: SettingComponent<PointsSettingDefinition> = {
-    UI: function PathSetting({ onChange, value, def }: SettingProps<PointsSettingDefinition>) {
+export const PointsSetting: SettingComponent<any> = {
+    SettingUI: function PathSetting({ onChange, value }: SettingProps<any>) {
         const list = value as Vector2[];
 
         function onMouseUp(e: MouseEvent<SVGElement>) {
@@ -68,10 +68,10 @@ export const PointsSetting: SettingComponent<PointsSettingDefinition> = {
             </div>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 272 + 64;
     },
-    initializeValue(clonedValue, setting) {
+    getInitialSettingValue(clonedValue, setting) {
         return [];
     },
 };

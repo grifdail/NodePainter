@@ -2,13 +2,13 @@ import { MouseEvent, useState } from "react";
 import styled from "styled-components";
 import { BezierPathData } from "../../Types/PathData";
 import { SettingComponent } from "../../Types/SettingComponent";
-import { BezierPathSettingDefinition } from "../../Types/SettingDefinition";
+import { BezierPathSettingDefinition, OwnSettingDefinition } from "../../Types/SettingDefinition";
 import { SettingProps } from "../../Types/SettingProps";
 import { Button } from "../Generics/Button";
 import { ButtonGroup } from "../StyledComponents/ButtonGroup";
 
-export const BezierPathSetting: SettingComponent<BezierPathSettingDefinition> = {
-    UI: function PathSetting({ onChange, value, def }: SettingProps<BezierPathSettingDefinition>) {
+export const BezierPathSetting: SettingComponent<OwnSettingDefinition> = {
+    SettingUI: function PathSetting({ onChange, value, def }: SettingProps<OwnSettingDefinition>) {
         const list = value as BezierPathData;
         const [pointStart, setPointStart] = useState<[number, number] | null>(null);
         const [pointDelta, setPointDelta] = useState<[number, number] | null>(null);
@@ -92,10 +92,10 @@ export const BezierPathSetting: SettingComponent<BezierPathSettingDefinition> = 
             </div>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 272 + 64;
     },
-    initializeValue(clonedValue, setting) {
+    getInitialSettingValue(clonedValue, setting) {
         return [];
     },
 };

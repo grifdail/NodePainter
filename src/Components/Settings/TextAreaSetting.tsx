@@ -21,7 +21,7 @@ const ErrorDiv = styled.div`
 `;
 
 export const TextAreaSetting: SettingComponent<TextAreaSettingDefinition> = {
-    UI: function ({ onChange, value, def, node }: SettingProps<TextAreaSettingDefinition>) {
+    SettingUI: function ({ onChange, value, def, node }: SettingProps<TextAreaSettingDefinition>) {
         const error = useMemo(() => (def.validation && def.validation(value, node)) || null, [value, node, def]);
         return (
             <>
@@ -41,7 +41,7 @@ export const TextAreaSetting: SettingComponent<TextAreaSettingDefinition> = {
             </>
         );
     },
-    getSize: function (value, def, node): number {
+    getSettingSize: function (value, def, node): number {
         const error = (def.validation && node && def.validation(value, node)) || null;
         return 134 + (error ? 30 : 0);
     }

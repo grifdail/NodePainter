@@ -1,7 +1,8 @@
 import { IconPackageExport } from "@tabler/icons-react";
 import { Group } from "three";
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { NodeDefinition } from "../../Types/NodeDefinition";
+import { ModelUploadSetting } from "../../Components/Settings/ModelUploadSetting";
+import { NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 import { createVector3 } from "../../Types/vectorDataType";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
@@ -12,7 +13,7 @@ type GltfCache = {
     scene: Group | null;
 };
 
-export const UploadModel: NodeDefinition = {
+export const UploadModel: NodeDefinitionWithOwnSetting = {
     id: "UploadModel",
     label: "Upload Model",
     icon: IconPackageExport,
@@ -28,7 +29,7 @@ export const UploadModel: NodeDefinition = {
     ],
     tags: ["3D"],
 
-    settings: [{ id: "model", type: "mesh-upload" }],
+    settings: [{ id: "model", type: "own-setting" }],
     getData(portId, node, context) {
         if (node.settings.model != null) {
             const rotation = context.getInputValueQuaternion(node, "rotation");
@@ -64,4 +65,5 @@ export const UploadModel: NodeDefinition = {
 
         return;
     },
+    ...ModelUploadSetting
 };

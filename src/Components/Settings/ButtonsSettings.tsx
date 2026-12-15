@@ -6,7 +6,7 @@ import { useTree } from "../../Hooks/useTree";
 import { ButtonSettingDefinition } from "../../Types/SettingDefinition";
 
 export const ButtonsSettings: SettingComponent<ButtonSettingDefinition> = {
-    UI: function ({ onChange, value, def, node }: SettingProps<ButtonSettingDefinition>) {
+    SettingUI: function ({ onChange, value, def, node }: SettingProps<ButtonSettingDefinition>) {
         if (def.button.hide && def.button.hide(node)) {
             return <></>;
         }
@@ -21,7 +21,7 @@ export const ButtonsSettings: SettingComponent<ButtonSettingDefinition> = {
             </ButtonGroup>
         );
     },
-    getSize: function (value, def, node): number {
+    getSettingSize: function (value, def, node): number {
         if (def.button.hide && node && def.button.hide(node)) {
             return 0;
         }

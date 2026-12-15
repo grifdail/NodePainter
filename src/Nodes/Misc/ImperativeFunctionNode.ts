@@ -1,4 +1,6 @@
-import { IconCodeDots } from "@tabler/icons-react";
+import { IconCode, IconCodeDots } from "@tabler/icons-react";
+import { generateModalOwnSetting } from "../../Components/Settings/Generators/ModalSettingGenerator";
+import { useCodeBlockModal } from "../../Hooks/useCodeBlockModal";
 import { useTree } from "../../Hooks/useTree";
 import { CodeBlock } from "../../Types/CodeBlock/CodeBlock";
 import { NodeDefinition } from "../../Types/NodeDefinition";
@@ -17,7 +19,7 @@ export const ImperativeFunctionNode: NodeDefinition = {
     settings: [
         {
             id: "code",
-            type: "code-block",
+            type: "own-setting",
             defaultValue: createDefaultCodeBlock(),
             onChange(node, newValue, oldValue) {
                 const tree = useTree.getState();
@@ -42,4 +44,9 @@ export const ImperativeFunctionNode: NodeDefinition = {
         }
         return state[portId].value;
     },
+    ...generateModalOwnSetting(({ node, onChange, value }) => {
+        useCodeBlockModal.getState().open(value, (newCodeBlock: CodeBlock) => {
+            onChange(newCodeBlock);
+        })
+    }, "Edit", IconCode)
 };

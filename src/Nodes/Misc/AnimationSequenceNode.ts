@@ -1,13 +1,15 @@
 import { IconKeyframes } from "@tabler/icons-react";
+import { openAnimationSequenceModal } from "../../Actions/navigationAction";
+import { generateModalOwnSetting } from "../../Components/Settings/Generators/ModalSettingGenerator";
 import { useTree } from "../../Hooks/useTree";
-import { NodeDefinition } from "../../Types/NodeDefinition";
+import { NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 import { AnimationSequenceData } from "../../Utils/animationSequence/AnimationSequenceData";
 import { AnimationSequenceRunner, createAnimationSequenceRunner } from "../../Utils/animationSequence/createAnimationSequenceRunner";
 import { createDefaultAnimationSequence } from "../../Utils/animationSequence/createDefaultAnimationSequence";
 import { readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 
-export const AnimationSequenceNode: NodeDefinition = {
+export const AnimationSequenceNode: NodeDefinitionWithOwnSetting = {
     id: "Misc/AnimationSequence",
     description: "Define an series of animation that define some properties",
     icon: IconKeyframes,
@@ -23,7 +25,7 @@ export const AnimationSequenceNode: NodeDefinition = {
     settings: [
         {
             id: "animation",
-            type: "animation-sequence",
+            type: "own-setting",
             defaultValue: createDefaultAnimationSequence(),
             onChange(node, newValue) {
                 const data = newValue as AnimationSequenceData;
@@ -51,5 +53,6 @@ export const AnimationSequenceNode: NodeDefinition = {
         }
         return result[portId].value;
     },
+    ...generateModalOwnSetting(({ node }) => openAnimationSequenceModal(node.id))
 };
 

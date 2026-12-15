@@ -39,7 +39,7 @@ const ImprovedMenuItem = styled.span`
 `;
 
 export const ImageSelectSetting: SettingComponent<ImageSelectSettingDefinition> = {
-    UI: function ImageSelectSetting({ onChange, value, def }: SettingProps<ImageSelectSettingDefinition>) {
+    SettingUI: function ImageSelectSetting({ onChange, value, def }: SettingProps<ImageSelectSettingDefinition>) {
         if (value == null) {
             value = def.options[0];
         }
@@ -76,10 +76,10 @@ export const ImageSelectSetting: SettingComponent<ImageSelectSettingDefinition> 
             </Body>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 32 + 180 + 5;
     },
-    initializeValue(clonedValue, setting) {
+    getInitialSettingValue(clonedValue, setting) {
         return setting.options[0] as any;
     },
 };

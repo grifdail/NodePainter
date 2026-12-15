@@ -1,10 +1,11 @@
 import { IconColorSwatch } from "@tabler/icons-react";
-import { NodeDefinition } from "../../Types/NodeDefinition";
+import { ColorPairingSetting } from "../../Components/Settings/ColorPairingSetting";
+import { NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 import { ColorPairing } from "../../Types/vectorDataType";
 import { Black, White } from "../../Utils/math/colorUtils";
 
-export const ColorPairingNode: NodeDefinition = {
+export const ColorPairingNode: NodeDefinitionWithOwnSetting = {
     id: "Color/Pairing",
     label: "Color Pairing",
     description: "Use a color from a Pairing",
@@ -15,7 +16,7 @@ export const ColorPairingNode: NodeDefinition = {
         Port.color("A"),
         Port.color("B")],
     hideInLibrary: true,
-    settings: [{ id: "pairing", type: "color-pairing", defaultValue: [Black(), White()] }],
+    settings: [{ id: "pairing", type: "own-setting", defaultValue: [Black(), White()] }],
     getData: (portId, node, context) => {
         const pairing = context.getSetting<ColorPairing>(node, "pairing") || [[Black(), White()]]
         if (portId === "A") {
@@ -24,4 +25,6 @@ export const ColorPairingNode: NodeDefinition = {
             return pairing[1]
         }
     },
+    SettingUI: ColorPairingSetting.SettingUI,
+    getSettingSize: ColorPairingSetting.getSettingSize
 };

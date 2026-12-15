@@ -5,7 +5,7 @@ import { SettingComponent } from "../../Types/SettingComponent";
 import { SettingProps } from "../../Types/SettingProps";
 
 export const Vector2Setting: SettingComponent<Vector2SettingDefinition> = {
-    UI: function ({ onChange, value, def }: SettingProps<Vector2SettingDefinition>) {
+    SettingUI: function ({ onChange, value, def }: SettingProps<Vector2SettingDefinition>) {
         return (
             <Fieldset
                 label={def.label || def.id}
@@ -15,7 +15,7 @@ export const Vector2Setting: SettingComponent<Vector2SettingDefinition> = {
                 constrains={def.constrains}></Fieldset>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 34;
     }
 };

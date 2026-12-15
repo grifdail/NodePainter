@@ -1,15 +1,16 @@
 import { IconMessage } from "@tabler/icons-react";
 import { NODE_WIDTH } from "../../Components/Graph/NodeVisualConst";
+import { GraphAreaSetting } from "../../Components/Settings/GraphAreaSetting";
 import { useSelection } from "../../Hooks/useSelection";
 import { BoundingBox } from "../../Types/BoundingBox";
 import { GraphArea } from "../../Types/GraphArea";
 import { NodeData } from "../../Types/NodeData";
-import { ContextMenuData, NodeDefinition } from "../../Types/NodeDefinition";
+import { ContextMenuData, NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { TreeStore } from "../../Types/TreeStore";
 import { getNodesInBoundingBox } from "../../Utils/graph/modification/getNodesInBoundingBox";
 import { buildBoundingBoxAroundTreeNodes } from "../../Utils/ui/buildBoundingBox";
 
-export const AreaCommentNode: NodeDefinition = {
+export const AreaCommentNode: NodeDefinitionWithOwnSetting = {
     id: "Misc/AreaComment",
     featureLevel: 10,
     description: "Leave a comment associated with a specific area of your graph.",
@@ -17,7 +18,7 @@ export const AreaCommentNode: NodeDefinition = {
     tags: ["Misc"],
     dataInputs: [],
     dataOutputs: [],
-    settings: [{ id: "grapharea", type: "graph-area" }],
+    settings: [{ id: "grapharea", type: "own-setting" }],
     getData() { },
     contextMenu() {
         const options: ContextMenuData = {
@@ -37,6 +38,7 @@ export const AreaCommentNode: NodeDefinition = {
         }
         return options;
     },
+    ...GraphAreaSetting
 };
 export function selectNodeInAreas(area: GraphArea, node: NodeData, includeSelf?: boolean) {
     const areaBoundingBox = !area.relative ? new BoundingBox(area.y, area.x + area.width, area.y + area.height, area.x) : new BoundingBox(area.y + node.positionY, area.x + node.positionX + NODE_WIDTH * 0.5 + area.width, area.y + node.positionY + area.height, area.x + node.positionX + NODE_WIDTH * 0.5);

@@ -5,7 +5,7 @@ import { CurvePreviewSettingDefinition } from "../../Types/SettingDefinition";
 import { FunctionPreview } from "./FunctionPreview";
 
 export const CurvePreviewSetting: SettingComponent<CurvePreviewSettingDefinition> = {
-    UI: function CurvePreviewSettingSetting({ onChange, value, def, node }: SettingProps<CurvePreviewSettingDefinition>) {
+    SettingUI: function CurvePreviewSettingSetting({ onChange, value, def, node }: SettingProps<CurvePreviewSettingDefinition>) {
 
 
         const fn = useMemo(() => (x: number) => def.getValue(x, node), [def, node]);
@@ -21,7 +21,7 @@ export const CurvePreviewSetting: SettingComponent<CurvePreviewSettingDefinition
             </div>
         );
     },
-    getSize: function (value, def, node): number {
+    getSettingSize: function (value, def, node): number {
         return 8 + 32 + 10 + def.height;
     }
 };

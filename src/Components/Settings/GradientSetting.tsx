@@ -12,7 +12,7 @@ import { Button } from "../Generics/Button";
 import { EditableGradientPreview } from "./ChildComponents/EditableGradientPreview";
 import { ColorInput } from "../Generics/Inputs/ColorInput";
 import { NumberInput } from "../Generics/Inputs/NumberInput";
-import { GradientSettingDefinition } from "../../Types/SettingDefinition";
+import { GradientSettingDefinition, OwnSettingDefinition } from "../../Types/SettingDefinition";
 import { camelCaseToWords } from "../../Utils/ui/camelCaseToWords";
 
 const ColorList = styled.ul`
@@ -53,8 +53,8 @@ const ColorList = styled.ul`
   }
 `;
 
-export const GradientSetting: SettingComponent<GradientSettingDefinition> = {
-    UI: function ({ onChange, value, def }: SettingProps<GradientSettingDefinition>) {
+export const GradientSetting: SettingComponent<OwnSettingDefinition> = {
+    SettingUI: function ({ onChange, value }: SettingProps<OwnSettingDefinition>) {
         const list = value as Gradient;
 
         function onChangeColor(i: number, color: any): void {
@@ -191,7 +191,7 @@ export const GradientSetting: SettingComponent<GradientSettingDefinition> = {
             </div>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 32 * value.length + 70 + 64 + 10;
     }
 }

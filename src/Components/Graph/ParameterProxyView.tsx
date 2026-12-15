@@ -193,7 +193,7 @@ function SettingInput({ proxy, node }: { proxy: ParameterProxy, node: NodeData }
     const value = useMemo(() => getSettingValue(node, setting, globalSettings), [node, setting, globalSettings]);
     const changeMethod = (value: any) => setNodeSetting(node.id, setting.id, value);
 
-    return (<DefinedComponent.UI
+    return (<DefinedComponent.SettingUI
         value={value}
         def={setting}
         onChange={changeMethod}

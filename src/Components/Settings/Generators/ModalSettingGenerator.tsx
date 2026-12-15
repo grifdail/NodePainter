@@ -5,6 +5,7 @@ import { ButtonGroup } from "../../StyledComponents/ButtonGroup";
 import { SettingComponent } from "../../../Types/SettingComponent";
 import { SettingProps } from "../../../Types/SettingProps";
 import styled from "styled-components";
+import { NodeDefinitionWithOwnSetting } from "../../../Types/NodeDefinition";
 
 const Body = styled.div`
   width: 100%;
@@ -32,9 +33,9 @@ const Body = styled.div`
   }
 `;
 
-export function ModalSettingGenerator<T extends SettingDefinition>(onClick: (args: SettingProps<T>) => void, label: string = "Edit", icon: Icon = IconEdit) {
-    const Setting: SettingComponent<T> = {
-        UI: function (props: SettingProps<T>) {
+export function generateModalOwnSetting(onClick: (args: SettingProps<any>) => void, label: string = "Edit", icon: Icon = IconEdit) {
+    const Setting: Pick<NodeDefinitionWithOwnSetting, "getSettingSize" | "SettingUI"> = {
+        SettingUI: function (props: SettingProps<any>) {
             return (
                 <Body>
                     <ButtonGroup>
@@ -49,7 +50,7 @@ export function ModalSettingGenerator<T extends SettingDefinition>(onClick: (arg
                 </Body>
             );
         },
-        getSize: function (): number {
+        getSettingSize: function (): number {
             return 60;
         }
     };

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import styled from "styled-components";
 import { SettingComponent } from "../../Types/SettingComponent";
-import { GoogleFontSettingDefinition } from "../../Types/SettingDefinition";
 import { SettingProps } from "../../Types/SettingProps";
 import { DropdownInput } from "../Generics/Inputs/DropdownInput";
 import { Fieldset } from "../StyledComponents/Fieldset";
@@ -35,8 +34,8 @@ const StyledDiv = styled.div`
 `
 
 
-export const GoogleFontSetting: SettingComponent<GoogleFontSettingDefinition> = {
-    UI: function GradientSetting({ onChange, value, def }: SettingProps<GoogleFontSettingDefinition>) {
+export const GoogleFontSetting: SettingComponent<any> = {
+    SettingUI: function GradientSetting({ onChange, value, def }: SettingProps<any>) {
         const fontName = value as string;
 
         const [allFonts, setAllFonts] = useState<fontFamilyData[]>();
@@ -78,7 +77,7 @@ export const GoogleFontSetting: SettingComponent<GoogleFontSettingDefinition> = 
             </StyledDiv>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 128;
     }
 }

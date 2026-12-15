@@ -8,7 +8,7 @@ import { EasingDropdownFieldset } from "../Generics/EasingDropdownFieldset";
 import { FunctionPreview } from "./FunctionPreview";
 
 export const EasingSetting: SettingComponent<EasingPreviewSettingDefinition> = {
-    UI: function GradientSetting({ onChange, value, def, node }: SettingProps<EasingPreviewSettingDefinition>) {
+    SettingUI: function GradientSetting({ onChange, value, def, node }: SettingProps<EasingPreviewSettingDefinition>) {
         const functionName = value as EasingFunctionType;
 
         const fn = useMemo(() => (x: number) => evaluate(functionName, x), [functionName]);
@@ -25,7 +25,7 @@ export const EasingSetting: SettingComponent<EasingPreviewSettingDefinition> = {
             </div>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 108 + 32 + 10;
     }
 };

@@ -30,7 +30,7 @@ const Body = styled.div`
 `;
 
 export const ImagePreviewSetting: SettingComponent<ImagePreviewSettingDefinition> = {
-    UI: function ImagePreviewSetting({ value }: SettingProps<ImagePreviewSettingDefinition>) {
+    SettingUI: function ImagePreviewSetting({ value }: SettingProps<ImagePreviewSettingDefinition>) {
 
 
         return (
@@ -50,7 +50,7 @@ export const ImagePreviewSetting: SettingComponent<ImagePreviewSettingDefinition
             </Body>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 200;
     }
 };

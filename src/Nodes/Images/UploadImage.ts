@@ -1,9 +1,10 @@
 import { IconCameraUp } from "@tabler/icons-react";
+import { ImageUploadSetting } from "../../Components/Settings/ImageUploadSetting";
 import { ImageData } from "../../Types/ImageData";
-import { NodeDefinition } from "../../Types/NodeDefinition";
+import { NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 
-export const UploadImage: NodeDefinition = {
+export const UploadImage: NodeDefinitionWithOwnSetting = {
     id: "Image/Upload",
     label: "Upload Image",
     icon: IconCameraUp,
@@ -13,7 +14,7 @@ export const UploadImage: NodeDefinition = {
     dataOutputs: [
         Port.image()
     ],
-    settings: [{ id: "image", type: "image-upload" }],
+    settings: [{ id: "image", type: "own-setting" }],
     getData(portId, data, context) {
         if (data.settings.image != null) {
             const key = `${data.id}-image-cache`;
@@ -28,4 +29,5 @@ export const UploadImage: NodeDefinition = {
 
         return;
     },
+    ...ImageUploadSetting
 };

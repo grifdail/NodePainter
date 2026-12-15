@@ -1,12 +1,14 @@
-import { IconCodeDots } from "@tabler/icons-react";
+import { IconCode, IconCodeDots } from "@tabler/icons-react";
+import { generateModalOwnSetting } from "../../Components/Settings/Generators/ModalSettingGenerator";
+import { useJavascriptFunctionModal } from "../../Hooks/useJavascriptFunctionModal";
 import { useTree } from "../../Hooks/useTree";
-import { NodeDefinition } from "../../Types/NodeDefinition";
+import { NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 import { readFromCacheStatic, readFromCacheWithVersion } from "../../Utils/graph/execution/blackboardCache";
 import { createDefaultJavascriptFunction } from "../../Utils/JavascriptFunction/createDefaultJavascriptFunction";
 import { evalFunction } from "../../Utils/JavascriptFunction/javascriptFunctionGlobalScope";
 
-export const JavascriptFunctionNode: NodeDefinition = {
+export const JavascriptFunctionNode: NodeDefinitionWithOwnSetting = {
     id: "Misc/JavascriptFunction",
     description: "Execute a javascript function",
     icon: IconCodeDots,
@@ -21,7 +23,7 @@ export const JavascriptFunctionNode: NodeDefinition = {
     settings: [
         {
             id: "code",
-            type: "js-function",
+            type: "own-setting",
             defaultValue: createDefaultJavascriptFunction(),
             onChange(node, newValue) {
                 const tree = useTree.getState();
@@ -56,4 +58,9 @@ export const JavascriptFunctionNode: NodeDefinition = {
         }
         return result[portId];
     },
+    ...generateModalOwnSetting(({ node, onChange, value }) => {
+        useJavascriptFunctionModal.getState().open(value, (newCodeBlock: any) => {
+            onChange(newCodeBlock);
+        })
+    }, "Edit", IconCode)
 };

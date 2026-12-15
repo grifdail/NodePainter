@@ -1,3 +1,4 @@
+import { SwizzleData } from "../../../Components/Settings/SwizzleSetting";
 import { NodeLibrary } from "../../../Nodes/Nodes";
 import { NodeData } from "../../../Types/NodeData";
 import { Port } from "../../../Types/PortTypeGenerator";
@@ -404,6 +405,19 @@ const UPGRADES: UpgradeFunction[] = [
     (sketch) => redefineNodes({
         "Math/SDF/SmoothMinimum": "Math/SDF/SmoothUnion",
     }, sketch),
+    (sketch) => {
+        Object.entries(sketch.nodes).forEach(([id, node]) => {
+            if (node.type === "Math/Vector/Swizzle") {
+                const n: SwizzleData = {
+                    output: node.selectedType || "vector2",
+                    components: node.settings.swizzle.split("")
+                }
+                node.settings.swizzle = n;
+            }
+        })
+
+        return sketch
+    },
 
 ];
 

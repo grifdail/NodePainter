@@ -1,9 +1,10 @@
 import { IconRoute } from "@tabler/icons-react";
-import { NodeDefinition } from "../../Types/NodeDefinition";
+import { BezierPathSetting } from "../../Components/Settings/BezierPathSetting";
+import { NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { interpolateBezierPath, interpolateBezierPathDir, PathData } from "../../Types/PathData";
 import { Port } from "../../Types/PortTypeGenerator";
 
-export const RecordBezierPathNode: NodeDefinition = {
+export const RecordBezierPathNode: NodeDefinitionWithOwnSetting = {
     id: "Input/RecordBezierPath",
     label: "Record Bezier Path",
     description: "Replay a handdrawn bezier path",
@@ -19,7 +20,8 @@ export const RecordBezierPathNode: NodeDefinition = {
     settings: [
         {
             id: "path",
-            type: "bezier-path",
+            type: "own-setting",
+            defaultValue: []
         },
     ],
     getData: (portId, node, context) => {
@@ -30,4 +32,6 @@ export const RecordBezierPathNode: NodeDefinition = {
         const pp = portId === "dir" ? interpolateBezierPathDir(path, pos) : interpolateBezierPath(path, pos);
         return [pp[0] * scale[0], pp[1] * scale[1]];
     },
+    SettingUI: BezierPathSetting.SettingUI,
+    getSettingSize: BezierPathSetting.getSettingSize
 };

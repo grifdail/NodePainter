@@ -5,7 +5,8 @@ import { NodeData } from "./NodeData";
 import { NodeTags } from "./NodeTags";
 import { PortDefinition } from "./PortDefinition";
 import { PortType } from "./PortType";
-import { SettingDefinition } from "./SettingDefinition";
+import { SettingComponent } from "./SettingComponent";
+import { OwnSettingDefinition, SettingDefinition } from "./SettingDefinition";
 import { TreeStore } from "./TreeStore";
 
 export type ContextMenuData = {
@@ -67,4 +68,6 @@ export type LogicNodeDefinition = {
 };
 
 export type NodeDefinition = BaseNodeDefinition & LogicNodeDefinition;
+
+export type NodeDefinitionWithOwnSetting = NodeDefinition & SettingComponent<OwnSettingDefinition>
 

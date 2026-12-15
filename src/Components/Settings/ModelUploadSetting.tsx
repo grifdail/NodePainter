@@ -5,7 +5,7 @@ import styled from "styled-components";
 import { IconFileUpload } from "@tabler/icons-react";
 import { useDropzone } from "react-dropzone";
 import { Button } from "../Generics/Button";
-import { MeshUploadSettingDefinition } from "../../Types/SettingDefinition";
+import { MeshUploadSettingDefinition, OwnSettingDefinition } from "../../Types/SettingDefinition";
 
 const Body = styled.div`
   width: 100%;
@@ -35,8 +35,8 @@ const Body = styled.div`
   }
 `;
 
-export const ModelUploadSetting: SettingComponent<MeshUploadSettingDefinition> = {
-    UI: function ({ onChange, value, def }: SettingProps<MeshUploadSettingDefinition>) {
+export const ModelUploadSetting: SettingComponent<OwnSettingDefinition> = {
+    SettingUI: function ({ onChange, value, def }: SettingProps<OwnSettingDefinition>) {
         const { getRootProps, getInputProps } = useDropzone({
             onDrop: (acceptedFiles, fileRejection) => {
                 if (acceptedFiles.length >= 1) {
@@ -77,7 +77,7 @@ export const ModelUploadSetting: SettingComponent<MeshUploadSettingDefinition> =
             </Body>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 250;
     }
 };

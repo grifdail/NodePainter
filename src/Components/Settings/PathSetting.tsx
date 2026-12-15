@@ -1,15 +1,15 @@
 import { SettingComponent } from "../../Types/SettingComponent";
 import { SettingProps } from "../../Types/SettingProps";
 import styled from "styled-components";
-import { PathSettingDefinition } from "../../Types/SettingDefinition";
+import { OwnSettingDefinition, PathSettingDefinition } from "../../Types/SettingDefinition";
 import { PathData } from "../../Types/PathData";
 import { MouseEvent, useState } from "react";
 import { Fieldset } from "../StyledComponents/Fieldset";
 import { BoolInput } from "../Generics/Inputs/BoolInput";
 import { generateSVGPath } from "../../Utils/ui/generateSVGPath";
 
-export const PathSetting: SettingComponent<PathSettingDefinition> = {
-    UI: function PathSetting({ onChange, value, def }: SettingProps<PathSettingDefinition>) {
+export const PathSetting: SettingComponent<OwnSettingDefinition> = {
+    SettingUI: function PathSetting({ onChange, value }: SettingProps<OwnSettingDefinition>) {
         const list = value as PathData;
         const [drawingStart, setDrawingStart] = useState<number | null>(null);
         const [onProgressPath, setOnProgressPath] = useState<PathData>([]);
@@ -73,10 +73,10 @@ export const PathSetting: SettingComponent<PathSettingDefinition> = {
             </div>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 272 + 50;
     },
-    initializeValue(clonedValue, setting) {
+    getInitialSettingValue(clonedValue, setting) {
         return [];
     },
 

@@ -3,7 +3,7 @@ import { SettingProps } from "../../Types/SettingProps";
 import styled from "styled-components";
 import { ColorPairing } from "../../Types/vectorDataType";
 import { ColorInput } from "../Generics/Inputs/ColorInput";
-import { ColorPairingSettingDefinition } from "../../Types/SettingDefinition";
+import { ColorPairingSettingDefinition, OwnSettingDefinition } from "../../Types/SettingDefinition";
 
 const ColorList = styled.ul`
   display: flex;
@@ -43,8 +43,8 @@ const ColorList = styled.ul`
   }
 `;
 
-export const ColorPairingSetting: SettingComponent<ColorPairingSettingDefinition> = {
-    UI: function ({ onChange, value }: SettingProps<ColorPairingSettingDefinition>) {
+export const ColorPairingSetting: SettingComponent<OwnSettingDefinition> = {
+    SettingUI: function ({ onChange, value }: SettingProps<OwnSettingDefinition>) {
         const list = value as ColorPairing;
 
 
@@ -64,7 +64,7 @@ export const ColorPairingSetting: SettingComponent<ColorPairingSettingDefinition
             </div>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 32 * value.length + 20;
     }
 };

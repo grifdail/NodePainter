@@ -68,10 +68,10 @@ function SketchButton({ onClick, value, onDelete, name, onChange, isSelected }: 
                 <Button onClick={onClick} label="Edit" />
                 <Button onClick={onDelete} label="Delete" />
             </StyledButton>
-            {isSelected && <GradientSetting.UI
+            {isSelected && <GradientSetting.SettingUI
                 value={value}
                 onChange={onChange}
-                def={{ id: "colorPreset", defaultValue: [], type: "gradient" }}
+                def={{ id: "colorPreset", defaultValue: [], type: "own-setting" }}
                 node={null as unknown as NodeData}
                 nodeDef={null as unknown as NodeDefinition}
             />}

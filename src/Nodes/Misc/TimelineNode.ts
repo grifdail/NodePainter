@@ -1,13 +1,15 @@
 import { IconKeyframes } from "@tabler/icons-react";
+import { openTimelineModal } from "../../Actions/navigationAction";
+import { generateModalOwnSetting } from "../../Components/Settings/Generators/ModalSettingGenerator";
 import { useTree } from "../../Hooks/useTree";
 import { interpolateAnimation } from "../../Types/AnimationTrack";
-import { NodeDefinition } from "../../Types/NodeDefinition";
+import { NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { PortDefinition } from "../../Types/PortDefinition";
 import { PortTypeDefinitions } from "../../Types/PortTypeDefinitions";
 import { Port } from "../../Types/PortTypeGenerator";
 import { TimelineData } from "../../Utils/timeline/TimelineData";
 
-export const TimelineNode: NodeDefinition = {
+export const TimelineNode: NodeDefinitionWithOwnSetting = {
     id: "Misc/Timeline",
     description: "Interpolate between keyframe",
     icon: IconKeyframes,
@@ -21,7 +23,7 @@ export const TimelineNode: NodeDefinition = {
     settings: [
         {
             id: "timeline",
-            type: "timeline",
+            type: "own-setting",
             defaultValue: {},
             onChange(node, newValue, oldValue, definitions) {
                 const data = newValue as TimelineData;
@@ -50,5 +52,9 @@ export const TimelineNode: NodeDefinition = {
         }
         return interpolateAnimation(timeline[portId], t);
     },
+    ...generateModalOwnSetting(({ node }) => {
+        openTimelineModal(node.id);
+    })
+
 };
 

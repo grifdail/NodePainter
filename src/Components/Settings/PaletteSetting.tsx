@@ -9,7 +9,7 @@ import { Button } from "../Generics/Button";
 import { Menu, MenuItem } from "@szhsin/react-menu";
 import { useListManipulator } from "../../Hooks/useListManipulator";
 import { ColorInput } from "../Generics/Inputs/ColorInput";
-import { PaletteSettingDefinition } from "../../Types/SettingDefinition";
+import { OwnSettingDefinition, PaletteSettingDefinition } from "../../Types/SettingDefinition";
 
 const ColorList = styled.ul`
   display: flex;
@@ -49,8 +49,8 @@ const ColorList = styled.ul`
   }
 `;
 
-export const PaletteSetting: SettingComponent<PaletteSettingDefinition> = {
-    UI: function ({ onChange, value }: SettingProps<PaletteSettingDefinition>) {
+export const PaletteSetting: SettingComponent<OwnSettingDefinition> = {
+    SettingUI: function ({ onChange, value }: SettingProps<OwnSettingDefinition>) {
         const list = value as Array<any>;
 
         const { change: onChangeColor, remove: removeColor, move, addNew: addNewColor } = useListManipulator(list, onChange, createColor, false);
@@ -102,7 +102,7 @@ export const PaletteSetting: SettingComponent<PaletteSettingDefinition> = {
             </div>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 32 * value.length + 70;
     }
 };

@@ -1,5 +1,6 @@
 import { IconRoute } from "@tabler/icons-react";
-import { NodeDefinition } from "../../Types/NodeDefinition";
+import { PointsSetting } from "../../Components/Settings/PointsSetting";
+import { NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 import { Vector2 } from "../../Types/vectorDataType";
 import { vectorMultiplication, vectorSubstraction } from "../../Utils/math/vectorUtils";
@@ -9,7 +10,7 @@ enum PointsOrigin {
     topLeft,
 }
 
-export const RecordPoints: NodeDefinition = {
+export const RecordPoints: NodeDefinitionWithOwnSetting = {
     id: "Input/RecordPoints",
     label: "Record Points",
     description: "Replay a handdrawn bezier path",
@@ -30,7 +31,8 @@ export const RecordPoints: NodeDefinition = {
         },
         {
             id: "path",
-            type: "points",
+            type: "own-setting",
+            defaultValue: []
         },
     ],
     getData: (portId, node, context) => {
@@ -39,4 +41,6 @@ export const RecordPoints: NodeDefinition = {
         const useOrigin = node.settings["origin"] === "origin";
         return points.map(a => useOrigin ? vectorMultiplication(vectorSubstraction(a, [0.5, 0.5]), scale) : vectorMultiplication(a, scale))
     },
+    SettingUI: PointsSetting.SettingUI,
+    getSettingSize: PointsSetting.getSettingSize
 };

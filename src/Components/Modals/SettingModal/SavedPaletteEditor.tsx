@@ -93,10 +93,10 @@ function SketchButton({ onClick, value, onDelete, name, onChange, isSelected }: 
                     <Button onClick={onDelete} label="Delete" /></ButtonGroup>
 
             </StyledButton>
-            {isSelected && <PaletteSetting.UI
+            {isSelected && <PaletteSetting.SettingUI
                 value={value}
                 onChange={onChange}
-                def={{ id: "colorPreset", defaultValue: [], type: "palette" }}
+                def={{ id: "colorPreset", defaultValue: [], type: "own-setting" }}
                 node={null as unknown as NodeData}
                 nodeDef={null as unknown as NodeDefinition}
             />}

@@ -5,7 +5,7 @@ import { SettingComponent } from "../../Types/SettingComponent";
 import { SettingProps } from "../../Types/SettingProps";
 
 export const NumberSetting: SettingComponent<NumberSettingDefinition> = {
-    UI: function ({ onChange, value, def }: SettingProps<NumberSettingDefinition>) {
+    SettingUI: function ({ onChange, value, def }: SettingProps<NumberSettingDefinition>) {
         return (
             <Fieldset
                 label={def.label || def.id}
@@ -15,7 +15,7 @@ export const NumberSetting: SettingComponent<NumberSettingDefinition> = {
                 constrains={def.constrains}></Fieldset>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 34;
     }
 };

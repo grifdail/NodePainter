@@ -1,15 +1,17 @@
 import { IconBrush } from "@tabler/icons-react";
 import { Graphics } from "p5";
+import { openPaintAnimationModal } from "../../Actions/navigationAction";
+import { generateModalOwnSetting } from "../../Components/Settings/Generators/ModalSettingGenerator";
 import { SettingGenerator } from "../../Components/Settings/SettingGenerator";
 import { createDefaultFlipbook, Flipbook } from "../../Types/FlipBook";
 import { ImageData } from "../../Types/ImageData";
-import { NodeDefinition } from "../../Types/NodeDefinition";
+import { NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
 import { computeResolution } from "../../Utils/graph/execution/computeResolution";
 import { toP5Color } from "../../Utils/math/colorUtils";
 import { Constraints } from "../../Utils/ui/applyConstraints";
 
-export const FlipbookNode: NodeDefinition = {
+export const FlipbookNode: NodeDefinitionWithOwnSetting = {
     id: "Image/Flipbook",
     icon: IconBrush,
     description: "Paint a flipbook animation",
@@ -22,7 +24,7 @@ export const FlipbookNode: NodeDefinition = {
     tags: ["Image"],
 
     settings: [
-        { id: "flipbook", type: "flipbook", defaultValue: createDefaultFlipbook() },
+        { id: "flipbook", type: "own-setting", defaultValue: createDefaultFlipbook() },
         SettingGenerator.resolution("resolution", { mode: "original" })
     ],
     getData(portId, data, context) {
@@ -46,7 +48,11 @@ export const FlipbookNode: NodeDefinition = {
 
         return img;
     },
+    ...generateModalOwnSetting(({ node }) => {
+        openPaintAnimationModal("node", node.id)
+    }, "Paint", IconBrush)
 };
+
 function drawFrame(p5: Graphics, flipbook: Flipbook, imageId: number) {
     const frame = flipbook[imageId];
     p5.clear();

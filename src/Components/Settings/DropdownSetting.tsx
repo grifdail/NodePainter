@@ -5,7 +5,7 @@ import { DropdownInput } from "../Generics/Inputs/DropdownInput";
 import { DropdownSettingDefinition } from "../../Types/SettingDefinition";
 
 export const DropdownSetting: SettingComponent<DropdownSettingDefinition> = {
-    UI: function DropdownSetting({ onChange, value, def }: SettingProps<DropdownSettingDefinition>) {
+    SettingUI: function DropdownSetting({ onChange, value, def }: SettingProps<DropdownSettingDefinition>) {
         return (
             <Fieldset
                 input={DropdownInput}
@@ -16,7 +16,7 @@ export const DropdownSetting: SettingComponent<DropdownSettingDefinition> = {
             />
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 32;
     }
 };

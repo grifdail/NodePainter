@@ -1,9 +1,10 @@
 import { IconRoute } from "@tabler/icons-react";
-import { NodeDefinition } from "../../Types/NodeDefinition";
+import { PathSetting } from "../../Components/Settings/PathSetting";
+import { NodeDefinitionWithOwnSetting } from "../../Types/NodeDefinition";
 import { interpolatePath, PathData } from "../../Types/PathData";
 import { Port } from "../../Types/PortTypeGenerator";
 
-export const RecordPathNode: NodeDefinition = {
+export const RecordPathNode: NodeDefinitionWithOwnSetting = {
     id: "Input/RecordPath",
     label: "Record Path",
     description: "Replay a handdrawn path",
@@ -19,7 +20,8 @@ export const RecordPathNode: NodeDefinition = {
     settings: [
         {
             id: "path",
-            type: "path",
+            type: "own-setting",
+            defaultValue: []
         },
     ],
     getData: (portId, node, context) => {
@@ -29,4 +31,6 @@ export const RecordPathNode: NodeDefinition = {
         const pp = interpolatePath(path, pos);
         return [pp[0] * scale[0], pp[1] * scale[1]];
     },
+    SettingUI: PathSetting.SettingUI,
+    getSettingSize: PathSetting.getSettingSize
 };

@@ -5,7 +5,7 @@ import { SettingComponent } from "../../Types/SettingComponent";
 import { SettingProps } from "../../Types/SettingProps";
 
 export const BoolSetting: SettingComponent<BoolSettingDefinition> = {
-    UI: function ({ onChange, value, def }: SettingProps<BoolSettingDefinition>) {
+    SettingUI: function ({ onChange, value, def }: SettingProps<BoolSettingDefinition>) {
         return (
             <Fieldset
                 label={def.label || def.id}
@@ -14,7 +14,7 @@ export const BoolSetting: SettingComponent<BoolSettingDefinition> = {
                 input={BoolInput}></Fieldset>
         );
     },
-    getSize: (value, def) => {
+    getSettingSize: (value, def) => {
         return 48;
     }
 };

@@ -8,7 +8,7 @@ export function createSettingObjectForSettingDefinition(def: SettingDefinition[]
         const base = "defaultValue" in setting ? structuredClone(setting.defaultValue) : undefined;
 
 
-        const initializer = SettingComponents[setting.type].initializeValue || identity
+        const initializer = SettingComponents[setting.type].getInitialSettingValue || identity
         old[setting.id] = initializer(base, setting as any);
         return old;
     }, {});

@@ -1,4 +1,6 @@
 import { IconBrush } from "@tabler/icons-react";
+import { generateModalOwnSetting } from "../../Components/Settings/Generators/ModalSettingGenerator";
+import { usePainting } from "../../Hooks/usePainting";
 import { ImageData } from "../../Types/ImageData";
 import { NodeDefinition } from "../../Types/NodeDefinition";
 import { Port } from "../../Types/PortTypeGenerator";
@@ -13,7 +15,7 @@ export const PaintImage: NodeDefinition = {
     dataOutputs: [
         Port.image()
     ],
-    settings: [{ id: "image", type: "image-paint" }],
+    settings: [{ id: "image", type: "own-setting" }],
     getData(portId, data, context) {
         if (data.settings.image != null) {
             const key = `${data.id}-image-cache`;
@@ -28,4 +30,7 @@ export const PaintImage: NodeDefinition = {
 
         return;
     },
+    ...generateModalOwnSetting(({ value, onChange }) => {
+        usePainting.getState().open(value, onChange)
+    }, "Paint", IconBrush)
 };

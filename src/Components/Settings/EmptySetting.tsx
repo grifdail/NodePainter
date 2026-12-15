@@ -1,9 +1,10 @@
+import { SettingComponent } from "../../Types/SettingComponent";
 import { HiddenSettingDefinition, SettingDefinition } from "../../Types/SettingDefinition";
 import { SettingProps } from "../../Types/SettingProps";
 
-export const EmptySetting = {
-    UI: ({ onChange, value, def }: SettingProps<HiddenSettingDefinition>) => {
+export const EmptySetting: SettingComponent<HiddenSettingDefinition> = {
+    SettingUI: ({ onChange, value, def }: SettingProps<HiddenSettingDefinition>) => {
         return null;
     },
-    getSize: (value: any, def: SettingDefinition) => 0
+    getSettingSize: (value: any, def: SettingDefinition) => 0
 };

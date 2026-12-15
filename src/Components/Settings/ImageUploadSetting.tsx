@@ -5,7 +5,7 @@ import styled from "styled-components";
 import { IconFileUpload } from "@tabler/icons-react";
 import { useDropzone } from "react-dropzone";
 import { Button } from "../Generics/Button";
-import { ImageUploadSettingDefinition } from "../../Types/SettingDefinition";
+import { ImageUploadSettingDefinition, OwnSettingDefinition } from "../../Types/SettingDefinition";
 
 const Body = styled.div`
   width: 100%;
@@ -32,8 +32,8 @@ const Body = styled.div`
   }
 `;
 
-export const ImageUploadSetting: SettingComponent<ImageUploadSettingDefinition> = {
-    UI: function PaletteSetting({ onChange, value, def }: SettingProps<ImageUploadSettingDefinition>) {
+export const ImageUploadSetting: SettingComponent<OwnSettingDefinition> = {
+    SettingUI: function PaletteSetting({ onChange, value, def }: SettingProps<OwnSettingDefinition>) {
         const { getRootProps, getInputProps } = useDropzone({
             onDrop: (acceptedFiles) => {
                 if (acceptedFiles.length >= 1) {
@@ -76,7 +76,7 @@ export const ImageUploadSetting: SettingComponent<ImageUploadSettingDefinition> 
             </Body>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         return 250;
     }
 };

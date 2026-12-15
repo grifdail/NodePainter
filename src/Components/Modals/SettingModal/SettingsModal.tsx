@@ -62,10 +62,10 @@ const DefaultPaletteEdition = () => {
 
     return (
         <div className="setting-tab-content">
-            <PaletteSetting.UI
+            <PaletteSetting.SettingUI
                 value={colorPreset}
                 onChange={setColorPreset}
-                def={{ id: "colorPreset", defaultValue: [], type: "palette" }}
+                def={{ id: "colorPreset", defaultValue: [], type: "own-setting" }}
                 node={null as unknown as NodeData}
                 nodeDef={null as unknown as NodeDefinition} />
         </div>

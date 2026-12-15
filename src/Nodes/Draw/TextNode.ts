@@ -42,18 +42,18 @@ export const TextNode: NodeDefinition = {
         Port.dropdown("vertical-align", VerticalAlign),
         {
             ...Port.string("font", "sans-serif"),
-            options: [
-                "serif",
-                "sans-serif",
-                "monospace",
-                "cursive",
-                "fantasy",
-                "system-ui",
-                "ui-serif",
-                "ui-sans-serif",
-                "ui-monospace",
-                "ui-rounded",
-            ]
+            options: {
+                "serif": "serif",
+                "sans-serif": "sans-serif",
+                "monospace": "monospace",
+                "cursive": "cursive",
+                "fantasy": "fantasy",
+                "system-ui": "system-ui",
+                "ui-serif": "ui-serif",
+                "ui-sans-serif": "ui-sans-serif",
+                "ui-monospace": "ui-monospace",
+                "ui-rounded": "ui-rounded",
+            }
         }
 
     ],

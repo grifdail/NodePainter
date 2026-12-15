@@ -22,5 +22,5 @@ export function getSettingHeight(node: NodeData, nodeDef: NodeDefinition, value:
             return 0;
         }
     }
-    return SettingComponents[settings.type].getSize(value, settings as any, node, nodeDef);
+    return SettingComponents[settings.type].getSettingSize(value, settings as any, node, nodeDef);
 }

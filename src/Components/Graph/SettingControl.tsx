@@ -7,10 +7,10 @@ import { NodeDefinition } from "../../Types/NodeDefinition";
 
 export const SettingControl = memo(({ y, value, def, onChange, nodeData, nodeDef, useHTML }: { y: number; useHTML?: boolean; value: any; nodeData: NodeData; def: SettingDefinition; onChange: (params: any) => void, nodeDef: NodeDefinition }) => {
     const DefinedComponent = SettingComponents[def.type] as SettingComponent<any>;
-    const height = DefinedComponent.getSize(value, def, nodeData, nodeDef);
+    const height = DefinedComponent.getSettingSize(value, def, nodeData, nodeDef);
     if (useHTML) {
         return (
-            <DefinedComponent.UI
+            <DefinedComponent.SettingUI
                 value={value}
                 def={def}
                 onChange={onChange}
@@ -25,7 +25,7 @@ export const SettingControl = memo(({ y, value, def, onChange, nodeData, nodeDef
                 x="14"
                 height={height}
                 width="274">
-                <DefinedComponent.UI
+                <DefinedComponent.SettingUI
                     value={value}
                     def={def}
                     nodeDef={nodeDef}

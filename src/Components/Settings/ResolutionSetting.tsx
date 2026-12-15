@@ -12,7 +12,7 @@ import { Constraints } from "../../Utils/ui/applyConstraints";
 
 
 export const ResolutionSetting: SettingComponent<ResolutionSettingDefinition> = {
-    UI: function ({ onChange, value }: SettingProps<ResolutionSettingDefinition>) {
+    SettingUI: function ({ onChange, value }: SettingProps<ResolutionSettingDefinition>) {
         const resolutionData = value as ResolutionSettingData;
 
         const changeMode = useCallback((newMode: ResolutionSettingData["mode"]) => {
@@ -71,7 +71,7 @@ export const ResolutionSetting: SettingComponent<ResolutionSettingDefinition> = 
             </div>
         );
     },
-    getSize: function (value, def): number {
+    getSettingSize: function (value, def): number {
         const resolutionData = value as ResolutionSettingData;
         const extra = resolutionData.mode === "scaled" ? 1 : (resolutionData.mode === "static" ? 2 : 0)
         return 32 * extra + 30;
