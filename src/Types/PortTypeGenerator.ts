@@ -40,6 +40,10 @@ const PortPlusUtils = {
         ...defaultPort.number(id, defaultValue, tooltip, [Constraints.Clamp(min, max)]),
         alternateInput: "slider"
     }),
+    randomNumber: (id: string | [string, string] = "seed", defaultValue: number = 0, tooltip?: string) => ({
+        ...defaultPort.number(id, defaultValue, tooltip),
+        alternateInput: "random"
+    }),
     dropdown: (id: string, options: Record<string, number>, defaultValue?: number, tooltip?: string) => ({
         ...defaultPort.number(id, defaultValue === undefined ? Object.values(options)[0] : defaultValue, tooltip), options
     }),

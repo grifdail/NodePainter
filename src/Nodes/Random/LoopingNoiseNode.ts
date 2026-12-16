@@ -17,7 +17,7 @@ export const LoopingNoiseNode: NodeDefinition = createMultiTypeNodeDefinition({
             Port.number("pos", 0),
             Port.number("scale", 1),
             Port.vector2("offset", [0, 0]),
-            Port.number("seed", 0),
+            Port.randomNumber("seed"),
             Port.bool("positive", false)
         ],
         dataOutputs: [
@@ -39,7 +39,7 @@ export const LoopingNoiseNode: NodeDefinition = createMultiTypeNodeDefinition({
             Port.vector2("pos", [0, 0]),
             Port.vector2("scale", [1, 1]),
             Port.vector4("offset", [0, 0, 0, 0]),
-            Port.number("seed", 0),
+            Port.randomNumber("seed"),
             Port.bool("positive", false)
         ],
         dataOutputs: [

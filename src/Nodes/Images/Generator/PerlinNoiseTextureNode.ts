@@ -24,7 +24,7 @@ export const PerlinNoiseTextureNode: NodeDefinition = {
         Port.number("influence", 2),
         Port.bool("loop", false),
         Port.gradient(),
-        Port.number("seed"),
+        Port.randomNumber("seed"),
         Port.Hidden.cacheId(),
         Port.Hidden.version(),
     ],

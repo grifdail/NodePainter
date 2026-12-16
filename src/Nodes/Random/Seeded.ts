@@ -18,7 +18,7 @@ export const SeededNode: NodeDefinition = {
     icon: IconMathXPlusY,
     tags: ["Math", "Vector", "Random"],
     dataInputs: [
-        Port.vector2("seed")
+        Port.randomNumber("seed"),
     ],
     dataOutputs: [
         Port.number("out"),

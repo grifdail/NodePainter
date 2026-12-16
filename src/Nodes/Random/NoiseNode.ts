@@ -15,7 +15,7 @@ export const NoiseNode: NodeDefinition = {
     dataInputs: [
         Port.vector2("pos", createVector2()),
         Port.vector2("scale", createVector2(1, 1)),
-        Port.number(["time", "seed"]),
+        Port.randomNumber(["time", "seed"]),
         Port.bool("positive", false)
     ],
     dataOutputs: [

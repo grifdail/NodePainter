@@ -6,6 +6,7 @@ import { ColorInput } from "../Components/Generics/Inputs/ColorInput";
 import { MaterialInput } from "../Components/Generics/Inputs/MaterialInput";
 import { NumberInput } from "../Components/Generics/Inputs/NumberInput";
 import { QuaternionInput } from "../Components/Generics/Inputs/QuaternionInput";
+import { RandomNumberInput } from "../Components/Generics/Inputs/RandomNumberInput";
 import { SliderInputFromConstraint } from "../Components/Generics/Inputs/SliderInput";
 import { TextInput } from "../Components/Generics/Inputs/TextInput";
 import { VectorInput } from "../Components/Generics/Inputs/VectorInput";
@@ -32,7 +33,8 @@ const BasePortTypeDefinitions: { [key in BasePortType]: PortTypeDefinition } = {
         icon: IconNumbers,
         inlineInput: NumberInput,
         alternateInput: {
-            slider: SliderInputFromConstraint
+            slider: SliderInputFromConstraint,
+            random: RandomNumberInput
         },
         smallIcon: IconNumbers,
         createDefaultValue: () => 0,

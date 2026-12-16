@@ -19,7 +19,7 @@ export const NoiseTextureNode: NodeDefinition = {
     description: "Generate a static random noise texture",
     dataInputs: [
         Port.gradient(),
-        Port.number("seed")
+        Port.randomNumber("seed"),
     ],
     dataOutputs: [
         Port.image(),

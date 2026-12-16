@@ -1,5 +1,6 @@
 import { original } from "immer";
 import { copyInputPortsValues } from "../../../../Hooks/copyInputPortsValues";
+import { copyNodePosition } from "../../../../Hooks/copyNodePosition";
 import { ShaderMaterialEnd } from "../../../../Nodes/Technical/MaterialShader/ShaderMaterialEnd";
 import { ShaderMaterialStart } from "../../../../Nodes/Technical/MaterialShader/ShaderMaterialStart";
 import { NodeDefinition } from "../../../../Types/NodeDefinition";
@@ -51,6 +52,8 @@ export function createCustomShaderMaterial(def: NodeDefinition, state: TreeStore
     state.customNodes[end] = endNodeDef;
     const newStartNode = createNodeData(startNodeDef, 0, 0, start, def.id);
     const newEndNode = createNodeData(endNodeDef, 600, 0, end, def.id);
+    copyNodePosition(state.nodes[end], newEndNode);
+    copyNodePosition(state.nodes[start], newStartNode);
     copyInputPortsValues(state.nodes[end], newEndNode);
     state.nodes[start] = newStartNode;
     state.nodes[end] = newEndNode;

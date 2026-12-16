@@ -1,5 +1,6 @@
 import { original } from "immer";
 import { copyInputPortsValues } from "../../../../Hooks/copyInputPortsValues";
+import { copyNodePosition } from "../../../../Hooks/copyNodePosition";
 import { CustomFunctionEnd } from "../../../../Nodes/Technical/CustomFunction/CustomFunctionEnd";
 import { CustomFunctionStart } from "../../../../Nodes/Technical/CustomFunction/CustomFunctionStart";
 import { NodeDefinition } from "../../../../Types/NodeDefinition";
@@ -39,6 +40,8 @@ export function createCustomFunction(def: NodeDefinition, state: TreeStore) {
     state.customNodes[end] = endNodeDef;
     const newStartNode = createNodeData(startNodeDef, 0, 0, start, def.id);
     const newEndNode = createNodeData(endNodeDef, 600, 0, end, def.id);
+    copyNodePosition(state.nodes[end], newEndNode);
+    copyNodePosition(state.nodes[start], newStartNode);
     copyInputPortsValues(state.nodes[end], newEndNode);
     state.nodes[start] = newStartNode;
     state.nodes[end] = newEndNode;
