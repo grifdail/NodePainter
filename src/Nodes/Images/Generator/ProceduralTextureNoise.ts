@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/rules-of-hooks */
+ 
 import { IconGridDots, IconPlus, IconWaveSine } from "@tabler/icons-react";
 import { DoubleIconGen } from "../../../Components/Generics/DoubleIcon";
 import { SettingGenerator } from "../../../Components/Settings/SettingGenerator";
@@ -61,7 +61,7 @@ export const ProceduralTextureNode: NodeDefinition = {
     ],
     getData(portId, node, context) {
         return readFromCacheWithVersion(context, node, () => {
-            var dim = computeResolution(context, node.settings.dimension)
+            const dim = computeResolution(context, node.settings.dimension)
 
             const canvas = document.createElement("canvas");
             const width = canvas.width = Math.floor(dim[0]);

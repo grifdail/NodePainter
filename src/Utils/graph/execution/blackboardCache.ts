@@ -16,7 +16,7 @@ export function readFromCacheStatic<T>(context: ExecutionContext, nodeData: Node
 }
 
 
-export function readFromCacheWithVersion<T>(context: ExecutionContext, nodeData: NodeData, get: (previous: T | undefined) => T, overrideVersion?: string, storageId: string = ""): T {
+export function readFromCacheWithVersion<T>(context: ExecutionContext, nodeData: NodeData, get: (previous: T | undefined) => T | undefined, overrideVersion?: string, storageId: string = ""): T {
     const rawReset = "reset" in nodeData.dataInputs ? context.getInputValueBoolean(nodeData, "reset") : false;
     let version = "version" in nodeData.dataInputs ? context.getInputValueString(nodeData, "version") : "";
     version = overrideVersion || version
@@ -39,7 +39,7 @@ export function readFromCacheWithVersion<T>(context: ExecutionContext, nodeData:
             context.blackboard[cacheKeyVersion] = version;
         }
     }
-    return value;
+    return value as T;
 }
 
 

@@ -418,7 +418,7 @@ const UPGRADES: UpgradeFunction[] = [
 
         return sketch
     },
-
+    s => addMissingNodePort(["3D/Geometry/BoxGeometry"], s)
 ];
 
 export const SAVE_VERSION = UPGRADES.length;

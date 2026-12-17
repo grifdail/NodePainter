@@ -8,7 +8,7 @@ export function getVisibleSettings(nodeDefinition: NodeDefinition, node: NodeDat
 
 export function getAllSettingValue(nodeDefinition: NodeDefinition, node: NodeData, globalSettings: { [key: string]: any; }): Record<string, any> {
     return nodeDefinition.settings.reduce((old, settingDef, i) => {
-        let value: any = getSettingValue(node, settingDef, globalSettings);
+        const value: any = getSettingValue(node, settingDef, globalSettings);
         return { ...old, [settingDef.id]: value };
     }, {}) as Record<string, any>;
 }

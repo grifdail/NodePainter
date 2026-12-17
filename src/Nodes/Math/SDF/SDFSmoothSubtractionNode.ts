@@ -24,7 +24,7 @@ export const SDFSmoothSubtractionNode: NodeDefinition = {
     getData: (portId, node, context) => {
         const a = context.getInputValueNumber(node, "a");
         const b = context.getInputValueNumber(node, "b");
-        let k = context.getInputValueNumber(node, "k");
+        const k = context.getInputValueNumber(node, "k");
 
         return -smoothUnion(a, -b, k)
     },

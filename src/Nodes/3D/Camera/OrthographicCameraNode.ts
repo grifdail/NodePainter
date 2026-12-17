@@ -31,12 +31,15 @@ export const OrthographicCameraNode: NodeDefinition = {
             const self = new OrthographicCamera(-width * 0.5, width * 0.5, -height * 0.5, height * 0.5);
             return self;
         })
-        camera.position.set(...position);
-        camera.quaternion.set(...rotation);
-        camera.left = -width * 0.5;
-        camera.right = width * 0.5;
-        camera.top = -height * 0.5;
-        camera.bottom = height * 0.5;
-        return camera;
+        if (camera) {
+            camera.position.set(...position);
+            camera.quaternion.set(...rotation);
+            camera.left = -width * 0.5;
+            camera.right = width * 0.5;
+            camera.top = -height * 0.5;
+            camera.bottom = height * 0.5;
+            return camera;
+        }
+
     },
 };

@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/rules-of-hooks */
+ 
 import { IconGridDots, IconWaveSine } from "@tabler/icons-react";
 import Rand from "rand-seed";
 import { DoubleIconGen } from "../../../Components/Generics/DoubleIcon";
@@ -30,7 +30,7 @@ export const NoiseTextureNode: NodeDefinition = {
     ],
     getData(portId, node, context) {
         return readFromCacheWithVersion(context, node, () => {
-            var dim = computeResolution(context, node.settings.dimension)
+            const dim = computeResolution(context, node.settings.dimension)
             const gradient = context.getInputValueGradient(node, "gradient");
             const seed = context.getInputValueNumber(node, "seed");
             const canvas = generateNoiseTexture(dim, gradient, seed)

@@ -14,6 +14,8 @@ export const BoxGeometryNode: NodeDefinition = {
         "Mesh"
     ],
     dataInputs: [
+        Port.Hidden.vector3("scale", [1, 1, 1]),
+        Port.Hidden.vector3("details", [1, 1, 1]),
         Port.Hidden.cacheId(0),
         Port.Hidden.version(),
     ],
@@ -23,7 +25,9 @@ export const BoxGeometryNode: NodeDefinition = {
     settings: [],
     getData(portId, node, context) {
         const geo = readFromCacheWithVersion(context, node, () => {
-            return new BoxGeometry(1, 1, 1)
+            const scale = context.getInputValueVector3(node, "scale");
+            const details = context.getInputValueVector3(node, "details");
+            return new BoxGeometry(...scale, ...details)
         })
         return geo;
     },
